@@ -1,0 +1,13 @@
+Metric,Value,Unit
+"Bytes moved per transpose (2 x N x N x 4, N = 4096)",134217728.0,bytes
+"Speedup, uncoalesced / coalesced (by hand)",1.892,x
+"Uncoalesced bandwidth (by hand, from rounded time)",169.7,GB/s
+"Coalesced bandwidth (by hand, from rounded time)",321.1,GB/s
+Uncoalesced bandwidth as % of 448 GB/s peak,37.9,%
+Coalesced bandwidth as % of 448 GB/s peak,71.6,%
+"Naive matmul floating-point operations (2 x N^3, N = 1024)",2147483648.0,FLOP
+"Naive matmul GFLOPS (by hand, from rounded time)",1576.7,GFLOPS
+Naive matmul as % of 23.7 TFLOP/s FP32 peak,6.7,%
+Global loads per thread in naive matmul (2 x N),2048.0,loads
+Bytes requested by all loads in naive matmul (2 x N^3 x 4),8589934592.0,bytes
+Request rate if every load went to DRAM (bytes / time),6307.0,GB/s

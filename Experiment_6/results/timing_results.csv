@@ -1,0 +1,7 @@
+Source,GPU,Runs_recorded,Kernel,Matrix_size_N,Time_ms,Bandwidth_GB_s,GFLOPS,Result
+Measured (this experiment),NVIDIA GeForce RTX 5060 Ti,1,Transpose uncoalesced,4096,0.791,169.6,,PASS
+Measured (this experiment),NVIDIA GeForce RTX 5060 Ti,1,Transpose coalesced,4096,0.418,320.9,,PASS
+Measured (this experiment),NVIDIA GeForce RTX 5060 Ti,1,Naive matrix multiplication,1024,1.362,,1576.8,PASS
+Lab manual sample (illustrative),Tesla T4,-,Transpose uncoalesced,4096,1.850,145.1,,PASS
+Lab manual sample (illustrative),Tesla T4,-,Transpose coalesced,4096,0.720,372.8,,PASS
+Lab manual sample (illustrative),Tesla T4,-,Naive matrix multiplication,1024,3.900,,550.6,PASS

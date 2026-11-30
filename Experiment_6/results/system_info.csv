@@ -1,0 +1,16 @@
+Item,Value,Source
+GPU,NVIDIA GeForce RTX 5060 Ti (16311 MiB),nvidia-smi (screenshots 01-02)
+Compute capability,12.0,program output (screenshot 04)
+GPU architecture flag used,sm_120,nvcc -O2 -arch=sm_120 (screenshots 03-04)
+NVIDIA driver,616.92 (WDDM),nvidia-smi (screenshots 01-02)
+CUDA version reported by the driver,13.4,nvidia-smi (screenshots 01-02)
+CUDA Toolkit (nvcc),release 13.4 V13.4.92,nvcc --version (screenshots 01 and 03)
+nvcc location,C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin\nvcc.exe,where nvcc (screenshots 01 and 03)
+Command prompt,Visual Studio 2026 Developer Command Prompt v18.12.0 (-arch=x64),screenshot 02
+C++ compiler (cl.exe),Microsoft C/C++ Optimizing Compiler 19.52.37029 for x64 (MSVC tools 14.52.37025),screenshot 02
+Compile flags,-O2 -arch=sm_120,screenshots 03-04
+Working folder,C:\Users\PowerX\Documents\Experiment6_CUDA,screenshots 03-04
+Date,28 November 2026 (08:47 - 09:00),nvidia-smi time stamps and screenshot file names
+CPU model,Not captured,-
+Peak memory bandwidth (spec sheet),448 GB/s (128-bit GDDR7 at 28 Gbps),NVIDIA RTX 5060 Ti specification (not measured)
+Peak FP32 compute (spec sheet),about 23.7 TFLOP/s (4608 CUDA cores x 2 x 2.572 GHz boost),NVIDIA RTX 5060 Ti specification (not measured)

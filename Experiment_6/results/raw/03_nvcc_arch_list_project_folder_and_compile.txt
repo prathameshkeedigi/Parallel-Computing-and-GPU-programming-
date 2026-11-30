@@ -1,0 +1,33 @@
+Transcribed from screenshots/03_nvcc_arch_list_project_folder_and_compile.png (28 Nov 2026)
+
+C:\Windows\System32>nvcc --version
+Cuda compilation tools, release 13.4, V13.4.92
+
+C:\Windows\System32>where nvcc
+C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin\nvcc.exe
+
+C:\Windows\System32>nvcc --list-gpu-arch
+compute_75
+compute_80
+compute_86
+compute_87
+compute_88
+compute_89
+compute_90
+compute_100
+compute_110
+compute_103
+compute_120
+compute_121
+compute_107
+
+C:\Windows\System32>cd /d "%USERPROFILE%\Documents"
+C:\Users\PowerX\Documents>mkdir Experiment6_CUDA
+C:\Users\PowerX\Documents>cd Experiment6_CUDA
+C:\Users\PowerX\Documents\Experiment6_CUDA>notepad exp6.cu
+C:\Users\PowerX\Documents\Experiment6_CUDA>notepad exp6.cu
+C:\Users\PowerX\Documents\Experiment6_CUDA>cd /d "%USERPROFILE%\Documents\Experiment6_CUDA"
+C:\Users\PowerX\Documents\Experiment6_CUDA>nvcc -O2 -arch=sm_120 exp6.cu -o exp6.exe
+exp6.cu
+exp6.cu(73): ... instance of overloaded function "cudaEventCreate" matches the argument list ...
+   (this last line is cut off at the bottom of the screenshot; only the part above is readable)

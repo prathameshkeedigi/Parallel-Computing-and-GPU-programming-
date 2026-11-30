@@ -1,0 +1,27 @@
+Transcribed from screenshots/01_powershell_nvidia_smi_nvcc_version.png (28 Nov 2026, PowerShell)
+(The process list of nvidia-smi is shortened: 17 Windows desktop processes, all type C+G, GPU memory N/A.)
+
+PS C:\WINDOWS\System32> nvidia-smi
+Sat Nov 28 08:47:11 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 616.92                 KMD Version: 616.92        CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5060 Ti    WDDM |   00000000:01:00.0  On |                  N/A |
+|  0%   39C    P0             25W /  180W |     800MiB /  16311MiB |      0%      Default |
++-----------------------------------------+------------------------+----------------------+
+
+PS C:\WINDOWS\System32> nvcc --version
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Sun_Sep_01_02:23:07_Pacific_Standard_Time_2026
+Cuda compilation tools, release 13.4, V13.4.92
+Build cuda_13.4.r13.4/compiler.38855100_0
+PS C:\WINDOWS\System32> where.exe nvcc
+C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.4\bin\nvcc.exe
+PS C:\WINDOWS\System32> where.exe cl
+INFO: Could not find files for the given pattern(s).
+PS C:\WINDOWS\System32> Get-ChildItem "C:\Program Files (x86)\Microsoft Visual Studio" -Filter VsDevCmd.bat -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
+PS C:\WINDOWS\System32> Get-ChildItem "C:\Program Files\Microsoft Visual Studio\18\Community\Common7\Tools" -Force

@@ -1,0 +1,23 @@
+Transcribed from screenshots/02_dev_prompt_cl_check_and_nvidia_smi.png (28 Nov 2026)
+(The process list of nvidia-smi is shortened.)
+
+PS C:\WINDOWS\System32> cmd.exe /k '"C:\Program Files\Microsoft Visual Studio\18\Community\Common7\Tools\VsDevCmd.bat" -arch=x64'
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.12.0
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+
+C:\Windows\System32>where cl
+C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\cl.exe
+
+C:\Windows\System32>cl
+Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37029 for x64
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+usage: cl [ option... ] filename... [ /link linkoption... ]
+
+C:\Windows\System32>nvidia-smi
+Sat Nov 28 08:50:41 2026
+| NVIDIA-SMI 616.92                 KMD Version: 616.92        CUDA UMD Version: 13.4     |
+|   0  NVIDIA GeForce RTX 5060 Ti    WDDM |   00000000:01:00.0  On |                  N/A |
+|  0%   39C    P8             11W /  180W |     793MiB /  16311MiB |      2%      Default |
