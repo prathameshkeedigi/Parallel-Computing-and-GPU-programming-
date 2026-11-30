@@ -1,0 +1,4 @@
+Transcribed from screenshots/01_python_3_14_10_installed.png (28 Nov 2026, 09:05)
+
+Python 3.14.10 (64-bit) Setup
+Setup was successful

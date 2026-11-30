@@ -1,0 +1,6 @@
+Kernel,Operation,Calls,Total_ms,Per_call_ms,FLOPs_per_call,Bytes_per_call,AI_FLOP_per_byte,Ridge_point,Label_from_AI,Analyzer_label,Achieved_GFLOPS,Pct_of_FP32_peak,Achieved_GB_per_s,Pct_of_bandwidth_peak
+GEMM,y = y @ w,30,58.86,1.962,34359738368,138412032,248.242,52.9,compute-bound,compute-bound,17512.6,73.9,70.5,15.7
+add,y.add_(1.0),30,10.45,0.348,16777216,134217728,0.125,52.9,memory-bound,memory-bound,48.2,0.2,385.3,86.0
+mul,y.mul_(0.5),30,10.31,0.344,16777216,134217728,0.125,52.9,memory-bound,memory-bound,48.8,0.2,390.5,87.2
+relu,torch.relu(y),30,9.78,0.326,16777216,134217728,0.125,52.9,memory-bound,memory-bound,51.5,0.2,411.7,91.9
+sum,y.sum(dim=1),10,1.37,0.137,16777216,67174400,0.25,52.9,memory-bound,memory-bound,122.5,0.5,490.3,109.4

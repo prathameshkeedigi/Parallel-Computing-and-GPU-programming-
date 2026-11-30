@@ -1,0 +1,3 @@
+Mode,Batches,Batch_size_MB,Total_time_s,Per_batch_ms,Throughput_batches_per_s,Checksum
+baseline,200,67,3.934,19.67,50.8,4.198830e+09
+optimized,200,67,1.949,9.74,102.6,4.198830e+09

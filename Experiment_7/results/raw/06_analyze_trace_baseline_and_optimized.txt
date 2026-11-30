@@ -1,0 +1,45 @@
+Transcribed from screenshots/06_analyze_trace_baseline_and_optimized.png and 07_comparison_summary_and_output_files.png (28 Nov 2026, 09:28)
+
+C:\Users\PowerX\Documents\Experiment7_GPU_Profiling>python analyze_trace.py trace_baseline.json trace_optimized.json
+
+(trace_baseline.json section: identical to 04_analyze_trace_baseline.txt)
+
+===========================================================================
+trace_optimized.json
+===========================================================================
+Profiled window             :    105.07 ms
+Kernel busy time            :     91.68 ms
+GPU utilization (busy/span) :      87.3 %
+Copy busy time              :     49.88 ms
+Copy/kernel overlap         :     39.45 ms
+Idle gaps > 50 us          :         0 (total 0.00 ms)
+
+KERNELS
+  Calls     Total ms Classification   Name
+     30        59.27 compute-bound    _ZN7cutlass7Kernel2I43cutlass_80_simt_sgemm_128x128_8x4_nn_a
+     30        10.65 memory-bound     _ZN2at6native29vectorized_elementwise_kernelILi4ENS0_21CUDAF
+     30        10.43 memory-bound     _ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13AUnar
+     30         9.97 memory-bound     _ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_49_G
+     10         1.37 memory-bound     _ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_14
+
+MEMORY COPIES
+  Calls     Total ms Name
+     10        49.81 Memcpy HtoD (Pinned -> Device)
+     10         0.07 Memcpy DtoH (Device -> Pinned)
+
+===========================================================================
+COMPARISON SUMMARY
+===========================================================================
+File                        Window ms    Util %   Overlap ms    Gaps
+trace_baseline.json            192.53      47.1         0.00       9
+trace_optimized.json           105.07      87.3        39.45       0
+
+C:\Users\PowerX\Documents\Experiment7_GPU_Profiling>dir
+ Directory of C:\Users\PowerX\Documents\Experiment7_GPU_Profiling
+28-11-2026  09:13             5,261 analyze_trace.py
+28-11-2026  09:13             6,448 gpu_workload.py
+28-11-2026  09:25             3,871 smi_baseline.csv
+28-11-2026  09:26             2,844 smi_optimized.csv
+28-11-2026  09:25           336,479 trace_baseline.json
+28-11-2026  09:26           358,334 trace_optimized.json
+               6 File(s)        713,237 bytes

@@ -1,0 +1,14 @@
+Item,Value,Source
+GPU,NVIDIA GeForce RTX 5060 Ti (16311 MiB; 36 SMs; compute capability 12.0),program output (screenshots 03 and 05) and deviceProperties in the trace files
+NVIDIA driver,616.92 (WDDM),nvidia-smi on the same PC the same morning (Experiment 6 screenshots 01-02)
+CUDA version reported by the driver,13.4,nvidia-smi (Experiment 6 screenshots 01-02)
+Python,3.14.10 (64-bit),installer (screenshot 01)
+PyTorch version,Not captured,-
+torch.cuda.is_available() check (manual Step 0),Not captured,-
+Profiler,torch.profiler (Chrome trace JSON),screenshots 03 and 05
+Working folder,C:\Users\PowerX\Documents\Experiment7_GPU_Profiling,screenshots 02-07
+Date,28 November 2026 (09:05 - 09:28),screenshot file names and profiler time stamps
+Workload settings,200 batches; 16384 x 1024 floats per batch (67.1 MB); reps = 3; 10 profiled batches,program defaults (screenshots 03 and 05)
+CPU model,Not captured,-
+Peak memory bandwidth (spec sheet),448 GB/s,NVIDIA RTX 5060 Ti specification (not measured)
+Peak FP32 compute (spec sheet),about 23.7 TFLOP/s,NVIDIA RTX 5060 Ti specification (not measured)

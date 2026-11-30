@@ -1,0 +1,11 @@
+Transcribed from screenshots/02_nvidia_smi_utilization_logging.png (28 Nov 2026)
+Second terminal: GPU utilization logged every 100 ms while each workload ran (stopped with Ctrl+C).
+The logs are saved as results/raw/smi_baseline.csv and results/raw/smi_optimized.csv.
+
+Microsoft Windows [Version 10.0.26300.10075]
+
+C:\Users\PowerX>cd /d "%USERPROFILE%\Documents\Experiment7_GPU_Profiling"
+
+C:\Users\PowerX\Documents\Experiment7_GPU_Profiling>nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv -lms 100 > smi_baseline.csv
+
+C:\Users\PowerX\Documents\Experiment7_GPU_Profiling>nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv -lms 100 > smi_optimized.csv

@@ -1,0 +1,26 @@
+Transcribed from screenshots/04_analyze_trace_baseline.png (28 Nov 2026)
+
+C:\Users\PowerX\Documents\Experiment7_GPU_Profiling>python analyze_trace.py trace_baseline.json
+
+===========================================================================
+trace_baseline.json
+===========================================================================
+Profiled window             :    192.53 ms
+Kernel busy time            :     90.77 ms
+GPU utilization (busy/span) :      47.1 %
+Copy busy time              :     96.47 ms
+Copy/kernel overlap         :      0.00 ms
+Idle gaps > 50 us          :         9 (total 88.11 ms)
+
+KERNELS
+  Calls     Total ms Classification   Name
+     30        58.86 compute-bound    _ZN7cutlass7Kernel2I43cutlass_80_simt_sgemm_128x128_8x4_nn_a
+     30        10.45 memory-bound     _ZN2at6native29vectorized_elementwise_kernelILi4ENS0_21CUDAF
+     30        10.31 memory-bound     _ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13AUnar
+     30         9.78 memory-bound     _ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_49_G
+     10         1.37 memory-bound     _ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_14
+
+MEMORY COPIES
+  Calls     Total ms Name
+     10        96.40 Memcpy HtoD (Pageable -> Device)
+     10         0.07 Memcpy DtoH (Device -> Pageable)

@@ -1,0 +1,11 @@
+Mode,Kernel,Operation,Calls,Total_ms,Analyzer_label
+baseline,GEMM (cutlass_80_simt_sgemm_128x128),y = y @ w,30,58.86,compute-bound
+baseline,add (vectorized_elementwise CUDAFunctorOnSelf_add),y.add_(1.0),30,10.45,memory-bound
+baseline,mul (vectorized_elementwise MulFunctor),y.mul_(0.5),30,10.31,memory-bound
+baseline,relu (vectorized_elementwise launch_clamp_scalar),torch.relu(y),30,9.78,memory-bound
+baseline,sum (reduce_kernel sum_functor),y.sum(dim=1),10,1.37,memory-bound
+optimized,GEMM (cutlass_80_simt_sgemm_128x128),y = y @ w,30,59.27,compute-bound
+optimized,add (vectorized_elementwise CUDAFunctorOnSelf_add),y.add_(1.0),30,10.65,memory-bound
+optimized,mul (vectorized_elementwise MulFunctor),y.mul_(0.5),30,10.43,memory-bound
+optimized,relu (vectorized_elementwise launch_clamp_scalar),torch.relu(y),30,9.97,memory-bound
+optimized,sum (reduce_kernel sum_functor),y.sum(dim=1),10,1.37,memory-bound

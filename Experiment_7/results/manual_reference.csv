@@ -1,0 +1,9 @@
+Metric,Baseline,Optimized,Note
+Total time (s),4.76,2.62,sample GPU: about 12.7 TFLOP/s FP32 and 360 GB/s
+Time per batch (ms),23.8,13.1,
+Throughput (batches/s),42,76,
+GPU-Util nvidia-smi average (%),55,96,approximate
+Kernel busy / window (%),52,94,analyzer
+Idle gaps > 50 us,9,0,
+Copy overlapped with kernels (ms),0,50,approximate
+H2D copy per batch (ms),11,5.6,approximate

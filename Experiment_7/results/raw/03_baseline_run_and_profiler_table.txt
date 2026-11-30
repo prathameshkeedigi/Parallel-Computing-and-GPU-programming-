@@ -1,0 +1,31 @@
+Transcribed from screenshots/03_baseline_run_and_profiler_table.png (28 Nov 2026, 09:25)
+
+C:\Users\PowerX\Documents\Experiment7_GPU_Profiling>python gpu_workload.py --mode baseline --profile
+GPU             : NVIDIA GeForce RTX 5060 Ti
+Mode            : baseline
+Batch size      : 67 MB
+Batches         : 200
+Total time      : 3.934 s
+Per batch       : 19.67 ms
+Throughput      : 50.8 batches/s
+Checksum        : 4.198830e+09
+
+Collecting CUDA profiler trace...
+USDT:2026-11-28 09:25:41 ... SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-11-28 09:25:42 ... SyncActivityProfilerHandler.cpp:46] profiler_stop
+Trace saved     : trace_baseline.json
+
+PyTorch profiler table (sorted by CUDA time, 10 profiled batches), main rows:
+Name                                                    Self CUDA   Self CUDA %   CUDA total   CUDA time avg   # of Calls
+aten::to                                                0.000us     0.00%         96.469ms     4.823ms         20
+aten::_to_copy                                          0.000us     0.00%         96.469ms     4.823ms         20
+aten::copy_                                             96.469ms    51.52%        96.469ms     4.823ms         20
+Memcpy HtoD (Pageable -> Device)                        96.400ms    51.49%        96.400ms     9.640ms         10
+aten::matmul                                            0.000us     0.00%         58.861ms     1.962ms         30
+aten::mm                                                58.861ms    31.44%        58.861ms     1.962ms         30
+_ZN7cutlass7Kernel2I43cutlass_80_simt_sgemm_128x128_... 58.861ms    31.44%        58.861ms     1.962ms         30
+aten::add_                                              10.454ms    5.58%         10.454ms     348.478us       30
+_ZN2at6native29vectorized_elementwise_kernelILi4ENS0... 10.454ms    5.58%         10.454ms     348.478us       30
+aten::mul_                                              10.305ms    5.50%         10.305ms     343.516us       30
+Self CPU time total: 193.080ms
+Self CUDA time total: 187.236ms

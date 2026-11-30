@@ -1,0 +1,3 @@
+Mode,Profiled_window_ms,Kernel_busy_ms,GPU_utilization_pct,Copy_busy_ms,Copy_kernel_overlap_ms,Idle_gaps_over_50us,Idle_gaps_total_ms,H2D_copy_name,H2D_copy_total_ms,H2D_copy_calls
+baseline,192.53,90.77,47.1,96.47,0.00,9,88.11,Memcpy HtoD (Pageable -> Device),96.40,10
+optimized,105.07,91.68,87.3,49.88,39.45,0,0.00,Memcpy HtoD (Pinned -> Device),49.81,10

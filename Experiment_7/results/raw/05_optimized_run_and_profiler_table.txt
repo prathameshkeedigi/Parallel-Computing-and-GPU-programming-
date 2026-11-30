@@ -1,0 +1,31 @@
+Transcribed from screenshots/05_optimized_run_and_profiler_table.png (28 Nov 2026, 09:26)
+
+C:\Users\PowerX\Documents\Experiment7_GPU_Profiling>python gpu_workload.py --mode optimized --profile
+GPU             : NVIDIA GeForce RTX 5060 Ti
+Mode            : optimized
+Batch size      : 67 MB
+Batches         : 200
+Total time      : 1.949 s
+Per batch       : 9.74 ms
+Throughput      : 102.6 batches/s
+Checksum        : 4.198830e+09
+
+Collecting CUDA profiler trace...
+USDT:2026-11-28 09:26:42 ... SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-11-28 09:26:42 ... SyncActivityProfilerHandler.cpp:46] profiler_stop
+Trace saved     : trace_optimized.json
+
+PyTorch profiler table (sorted by CUDA time, 10 profiled batches), main rows:
+Name                                                    Self CUDA   Self CUDA %   CUDA total   CUDA time avg   # of Calls
+aten::matmul                                            0.000us     0.00%         59.265ms     1.976ms         30
+aten::mm                                                59.265ms    41.87%        59.265ms     1.976ms         30
+_ZN7cutlass7Kernel2I43cutlass_80_simt_sgemm_128x128_... 59.265ms    41.87%        59.265ms     1.976ms         30
+aten::copy_                                             49.877ms    35.23%        49.877ms     2.494ms         20
+Memcpy HtoD (Pinned -> Device)                          49.808ms    35.19%        49.808ms     4.981ms         10
+aten::add_                                              10.646ms    7.52%         10.646ms     354.854us       30
+_ZN2at6native29vectorized_elementwise_kernelILi4ENS0... 10.646ms    7.52%         10.646ms     354.854us       30
+aten::mul_                                              10.434ms    7.37%         10.434ms     347.790us       30
+_ZN2at6native29vectorized_elementwise_kernelILi4ENS0... 10.434ms    7.37%         10.434ms     347.790us       30
+aten::relu                                              0.000us     0.00%         9.972ms      332.410us       30
+Self CPU time total: 104.928ms
+Self CUDA time total: 141.559ms

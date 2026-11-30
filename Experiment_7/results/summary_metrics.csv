@@ -1,0 +1,18 @@
+Metric,Value,Unit
+Speedup (baseline total time / optimized total time),2.018,x
+Per-batch time saved,9.93,ms
+Throughput increase,102.0,%
+Checksums equal,True,
+Analyzer GPU utilization change,40.2,points
+"nvidia-smi average GPU-Util during timed run, baseline",72.7,%
+"nvidia-smi average GPU-Util during timed run, optimized",100.0,%
+"H2D copy per batch, pageable (baseline)",9.64,ms
+"H2D copy per batch, pinned (optimized)",4.981,ms
+"H2D copy speed, pageable",6.96,GB/s
+"H2D copy speed, pinned",13.47,GB/s
+Pinned copy speed / pageable copy speed,1.94,x
+Share of H2D copy time hidden behind kernels (optimized),79.1,%
+"Kernel time per batch, baseline (kernel busy / 10)",9.08,ms
+"Kernel time per batch, optimized (kernel busy / 10)",9.17,ms
+"Element-wise kernels (relu + mul + add) share of kernel time, baseline",33.6,%
+Ridge point of RTX 5060 Ti (23.7 TFLOP/s / 448 GB/s),52.9,FLOP/byte
