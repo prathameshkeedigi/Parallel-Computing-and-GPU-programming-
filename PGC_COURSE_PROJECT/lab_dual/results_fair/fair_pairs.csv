@@ -1,0 +1,4 @@
+a,b,seeds,a_lower,b_lower,ties,mean_diff_a_minus_b_s,sign_test_p,question,verdict
+befifo,qssf,10,1,9,0,4.881,0.0215,,
+befifo,pbf,10,0,10,0,6.103,0.002,yes,pbf wins
+qssf,pbf,10,5,5,0,1.222,1.0,yes,no significant difference

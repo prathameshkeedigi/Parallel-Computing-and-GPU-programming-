@@ -32,7 +32,9 @@ Last updated: **2026-12-16**.
   EASY backfill, QSSF (from paper P12) and a Kueue-style BestEffortFIFO (industry default).
 - **Main finding so far (Helios, fair test, 4 months):** Kueue-style BestEffortFIFO, which uses no runtime
   prediction, beat PBF in all 4 test months. On this cluster, prediction did not add value over BestEffortFIFO.
-- **Next step:** a fair lab rerun on the dual-GPU machine (package `lab_fair.zip`, section 8).
+- **Fair lab rerun (dual GPU, 10 seeds, 2026-12-16):** the opposite: PBF had lower avg JCT than BestEffortFIFO on
+  10 of 10 seeds; PBF vs QSSF no significant difference (section 6.4). Lab predictions were far more accurate than
+  on Helios. The project conclusion is still open (team lead, section 8).
 
 ---
 
@@ -45,7 +47,7 @@ Last updated: **2026-12-16**.
 | Simulator (TDD) | Done, 83 tests + 69 blind tests pass | `simulator/REQUIREMENTS.md`, `simulator/tests*/` |
 | Dual-GPU lab (E6–E8) | Done (first run, 2026-12-13) | `lab_dual/results_dual/OBSERVATIONS.md` |
 | Helios experiments (E5, E10–E14) | Done | `simulator/RESULTS_v3.md` |
-| Fair lab rerun (Option A) | **Code ready and tested, not yet run in the lab** | `lab_fair.zip`, `lab_dual/LAB_STEPS_FAIR.md` |
+| Fair lab rerun (Option A) | Done, 2026-12-16 (30/30 runs) | `results_fair_seeds1-10/`, `lab_dual/results_fair/fair_summary.csv`, `fair_pairs.csv` |
 | Project conclusion | **Not decided** (team lead) | — |
 | Final write-up / report | **Not started** | — |
 
@@ -62,7 +64,8 @@ Tests (run 2026-12-16): `simulator/tests` 83 passed, `simulator/tests_blind` 69 
    before the code.
 4. `simulator/RESULTS_v3.md`: all Helios results, with limits.
 5. `lab_dual/REQUIREMENTS_POLICY.md`: our policy PBF (R18–R21) and the fair rerun (R22–R27).
-6. `lab_dual/results_dual/OBSERVATIONS.md`: the dual-GPU lab results.
+6. `lab_dual/results_dual/OBSERVATIONS.md`: the dual-GPU lab results (first run). The fair rerun results are in
+   section 6.4 of this README (no separate observations file yet).
 7. `presentation/PGC_Project23_Progress_Review.pptx`: 7-slide progress deck. Known gap: slide 4 does not say
    that SJF and backfill used exact runtimes there.
 
@@ -83,6 +86,8 @@ Tests (run 2026-12-16): `simulator/tests` 83 passed, `simulator/tests_blind` 69 
 | `lab_dual/results_dual/` | First dual-GPU run: `profile_gpu.csv` (E6), `scaling.csv` (E7), `trace_seed*.csv`, `history_seed*.csv`, `sched_<policy>_seed*.csv` (E8), `run_log.txt`, `figures/gantt_seed*.png`, `OBSERVATIONS.md` |
 | `lab_dual.zip` | Package used for the first dual-GPU run |
 | `lab_fair.zip` | Package for the fair rerun (Option A); verified from a fresh unzip on 2026-12-16 |
+| `results_fair_seeds1-10/` | Raw fair-rerun results from the lab: `sched_befifo_seed*.csv`, `sched_qssf_r18_seed*.csv`, `sched_pbf_r18_seed*.csv` (30 files, 30 jobs each), `trace_seed1-10.csv`, `history_seed1-10.csv`, `run_log.txt`, `env_nvidia_smi.txt`. Placed at the project root, not in `lab_dual/` as `LAB_STEPS_FAIR.md` says (D19) |
+| `lab_dual/results_fair/` | Fair-rerun analysis written by `analyse_fair.py`: `fair_summary.csv` (per seed and policy), `fair_pairs.csv` (per pair) |
 | `presentation/` | Progress deck and its generator `build_deck.js` |
 | `traces/` | **Not in the repo** (362 MB, files over GitHub's 100 MB limit). See section 10 |
 
@@ -130,6 +135,7 @@ Tests (run 2026-12-16): `simulator/tests` 83 passed, `simulator/tests_blind` 69 
 | 12-16 | Independent review (Antigravity, S2): findings F1–F4. E12: online baselines, QSSF, held-out tuning | `e12_*.csv` |
 | 12-16 | Kueue-style BestEffortFIFO added; E13 (September) and E14 (June–September): BestEffortFIFO beats PBF | `e13_*`, `e14_*` |
 | 12-16 | Fair lab rerun redesigned (QSSF + BestEffortFIFO in the lab, trace safety F4 fixed, analysis rule fixed); plan reduced to Option A (one machine, 60–90 min) | `lab_fair.zip` |
+| 12-16 | Fair lab rerun run on the dual-GPU PC (30 runs, 92.1 min) and analysed: PBF beats BestEffortFIFO on avg JCT 10/10 seeds; PBF vs QSSF no significant difference | `results_fair_seeds1-10/`, `lab_dual/results_fair/` |
 
 ---
 
@@ -213,6 +219,39 @@ Setup (all experiments): per-VC queues, VC quota on the first day of the month, 
   Limits: one cluster; the interval is too narrow (jobs are not independent); Kueue simplified; tuning unstable
   (August grid 17,706–24,220 s); both policies leave some jobs waiting about 20 days (max wait 1.7–2.5 million s).
 
+### 6.4 Dual-GPU lab, fair rerun (Option A), 2026-12-16 (`results_fair_seeds1-10/`, `lab_dual/results_fair/`)
+Hardware: same PC as 6.2, 2 × NVIDIA RTX 4500 Ada, driver 582.16, PyTorch 2.11.0+cu128, 2-GPU mode DataParallel
+(`run_log.txt`, `env_nvidia_smi.txt`). 30 runs (3 policies × seeds 1–10), 92.1 min, no errors in `run_log.txt`;
+30 jobs in every schedule file (900 real job executions). Policy order rotated inside each seed (R26).
+- **Fairness:** QSSF and PBF both used only the R18 predictor; BestEffortFIFO uses no runtime. No policy was given
+  the true or profiled runtime (the flaw of 6.2 is removed).
+- **Job lists:** made by `lab_dual/trace_gen.py` exactly as in 6.2; `trace_seed1-3.csv` are byte-identical to the
+  first run (checked with `cmp`).
+- **Prediction accuracy (PBF runs, 300 jobs):** 79.7 % within 2× of the actual run time; 17.0 % under-predicted
+  (< 0.5×). Computed from `pred_s` and `end_s − start_s` in `sched_pbf_r18_seed*.csv`.
+
+| Policy (mean of 10 seeds) | Avg JCT | Wait of 2-GPU jobs | Max wait | Makespan |
+|---|---|---|---|---|
+| BestEffortFIFO | 42.46 s | 73.33 s | 96.58 s | 179.49 s |
+| QSSF (R18) | 37.58 s | 56.12 s | 130.78 s | 186.93 s |
+| PBF (R18) | 36.36 s | 53.78 s | 129.45 s | 185.64 s |
+
+Questions fixed before the run (R27, D15; metric avg JCT; win = lower on ≥ 9 of 10 seeds; `fair_pairs.csv`):
+
+| Pair | Seeds PBF lower | Seeds other lower | Ties | Mean difference | Sign test p | Verdict |
+|---|---|---|---|---|---|---|
+| PBF vs BestEffortFIFO | 10 | 0 | 0 | 6.10 s | 0.002 | **PBF wins** |
+| PBF vs QSSF | 5 | 5 | 0 | 1.22 s | 1.0 | **No significant difference** |
+
+- **Not pre-registered (read from `fair_summary.csv`, D20):** BestEffortFIFO had lower makespan than PBF on 10 of 10
+  seeds and lower max wait on 9 of 10; QSSF had lower avg JCT than BestEffortFIFO on 9 of 10 (p = 0.021).
+- **Reading:** ordering by predicted GPU-time (QSSF and PBF) lowers avg JCT in the lab; the backfill part of PBF adds
+  no measurable gain over QSSF. BestEffortFIFO protects the worst-waiting job and finishes the batch slightly sooner.
+- **Contrast with Helios (6.3, E14):** there BestEffortFIFO beat PBF. Lab predictions were 79.7 % within 2×, Helios
+  about 53 %. A likely explanation is prediction quality, but this was **not tested**; it is a hypothesis.
+- **Limits:** 30 synthetic jobs per seed from 8 model/batch combinations, 2 GPUs, one machine; GPU 0 also drove the
+  display (969 MiB in use at start, same for all policies); sign test treats seeds as independent.
+
 ---
 
 ## 7. Decision log (every choice, who made it, why)
@@ -237,16 +276,18 @@ Setup (all experiments): per-VC queues, VC quota on the first day of the month, 
 | D16 | Policy order rotated inside each seed | Our choice | Spread machine drift over policies (R26.2) |
 | D17 | Repo excludes `traces/`, `literature_survey/papers/`, `literature_survey/markdown_papers/` | Our recommendation, team lead pushes | Size limit; copyright |
 | D18 | Project conclusion | **Open: team lead decides** | — |
+| D19 | Fair-rerun results kept at `results_fair_seeds1-10/` (project root), analysed by `python analyse_fair.py ../results_fair_seeds1-10` from `lab_dual/`; folder not moved | Team lead placed it; not moved by the agent | Same results either way; `analyse_fair.py` accepts a folder argument |
+| D20 | Makespan, max wait and QSSF vs BestEffortFIFO counts reported as extra, not as verdicts | Our choice | Only the two R27 questions were fixed before the run (rule 6) |
 
 ---
 
 ## 8. What remains (open items)
 
-1. **Fair lab rerun (Option A)**: run `lab_fair.zip` on the same dual-GPU PC (steps in `lab_dual/LAB_STEPS_FAIR.md`),
-   then on the laptop extract `results_fair_seeds1-10.zip` into `lab_dual/results_fair_seeds1-10/` and run
-   `python analyse_fair.py` in `lab_dual/`. The code has passed only tests and dry runs; it has not run on a real
-   GPU yet. Questions: (i) PBF vs BestEffortFIFO; (ii) PBF vs QSSF.
-2. **Project conclusion** (team lead): e.g. "prediction did not help on Venus", or test more clusters first.
+1. Fair lab rerun: **done** (section 6.4). Open: the fair-rerun code and results are not yet reviewed by the second
+   agent (Antigravity); the simulator has not been compared with the fair-rerun runs.
+2. **Project conclusion** (team lead): the lab (PBF beats BestEffortFIFO) and Helios (BestEffortFIFO beats PBF)
+   disagree. Options include "prediction helps only when predictions are accurate" (would need a test, e.g. Helios
+   with better predictions) or reporting both results side by side.
 3. E14 on other Helios clusters (Saturn, Uranus): not run.
 4. Course deliverables not done (review PGC-S2-F2): measured serial-vs-parallel speed-up of the simulator runs,
    JCT plots; fair-share scheduling and p95 waits not decided. Faculty scope not confirmed.
@@ -260,14 +301,19 @@ Setup (all experiments): per-VC queues, VC quota on the first day of the month, 
 ### What can and cannot be claimed today
 - **Can:** a tested simulator checked on two real GPU set-ups (13.5 % and 6.4 % avg JCT error; 18/18 ranking pairs);
   P12 SJF reproduced within 2 %; PBF designed and tested fairly with held-out tuning over 4 months; Kueue-style
-  BestEffortFIFO beat it (a negative result).
-- **Cannot:** "PBF beats SJF in the lab" (not significant, biased test); "our method beats industry or P12";
+  BestEffortFIFO beat it (a negative result). In the fair dual-GPU lab rerun (10 seeds, pre-registered rule), PBF had
+  lower avg JCT than Kueue-style BestEffortFIFO on 10/10 seeds; PBF and QSSF were not significantly different.
+- **Cannot:** "PBF beats SJF in the lab" (not significant, biased test; SJF was not in the fair rerun); "backfill
+  improves on QSSF" (5/5 split); "PBF is better than BestEffortFIFO" in general (Helios says the opposite); "the
+  difference is caused by prediction accuracy" (not tested); "our method beats industry or P12";
   "results hold across Helios" (one cluster); "we measured parallel speed-up"; "ML was used in the lab" (R18 only).
 
 ---
 
 ## 9. Change log of this file
 - 2026-12-16: first version (single source of truth for the team).
+- 2026-12-16: corrected the source of the 15,793 s isolation result (6.3).
+- 2026-12-16: fair lab rerun results added (sections 1, 2, 3, 5, 6.4, 7 D19–D20, 8).
 
 ---
 
