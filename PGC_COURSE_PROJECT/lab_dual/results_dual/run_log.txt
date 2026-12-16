@@ -1,0 +1,26 @@
+[15:08:22] torch version, CUDA available, GPU count | names: 2.11.0+cu128 True 2 | NVIDIA RTX 4500 Ada Generation, NVIDIA RTX 4500 Ada Generation
+[15:08:25] GPU 0 alone OK: NVIDIA RTX 4500 Ada Generation 7.315 ms/iter
+[15:08:28] GPU 1 alone OK: NVIDIA RTX 4500 Ada Generation 7.466 ms/iter
+[15:08:31] 2-GPU job OK with mode=dataparallel: 5.77 ms/iter
+[15:08:31] 2-GPU mode = dataparallel
+[15:08:31] CHECK PASSED. Now run: python run_dual.py
+[15:08:38] torch version, CUDA available, GPU count | names: 2.11.0+cu128 True 2 | NVIDIA RTX 4500 Ada Generation, NVIDIA RTX 4500 Ada Generation
+[15:08:41] GPU 0 alone OK: NVIDIA RTX 4500 Ada Generation 7.488 ms/iter
+[15:08:43] GPU 1 alone OK: NVIDIA RTX 4500 Ada Generation 7.489 ms/iter
+[15:08:46] 2-GPU job OK with mode=dataparallel: 5.698 ms/iter
+[15:08:46] 2-GPU mode = dataparallel
+[15:08:46] RUN C:\Users\PowerX\Desktop\lab_dual\profile_dual.py
+[15:11:34] RUN C:\Users\PowerX\Desktop\lab_dual\scaling.py
+[15:14:44] RUN C:\Users\PowerX\Desktop\lab_dual\dual_scheduler.py --policy fifo --seed 1
+[15:18:07] RUN C:\Users\PowerX\Desktop\lab_dual\dual_scheduler.py --policy fifo --seed 2
+[15:20:25] RUN C:\Users\PowerX\Desktop\lab_dual\dual_scheduler.py --policy fifo --seed 3
+[15:23:12] RUN C:\Users\PowerX\Desktop\lab_dual\dual_scheduler.py --policy sjf --seed 1
+[15:26:29] RUN C:\Users\PowerX\Desktop\lab_dual\dual_scheduler.py --policy sjf --seed 2
+[15:29:02] RUN C:\Users\PowerX\Desktop\lab_dual\dual_scheduler.py --policy sjf --seed 3
+[15:31:41] RUN C:\Users\PowerX\Desktop\lab_dual\dual_scheduler.py --policy backfill --seed 1
+[15:34:56] RUN C:\Users\PowerX\Desktop\lab_dual\dual_scheduler.py --policy backfill --seed 2
+[15:37:14] RUN C:\Users\PowerX\Desktop\lab_dual\dual_scheduler.py --policy backfill --seed 3
+[15:39:43] RUN C:\Users\PowerX\Desktop\lab_dual\dual_scheduler.py --policy pbf --seed 1
+[15:43:00] RUN C:\Users\PowerX\Desktop\lab_dual\dual_scheduler.py --policy pbf --seed 2
+[15:45:27] RUN C:\Users\PowerX\Desktop\lab_dual\dual_scheduler.py --policy pbf --seed 3
+[15:48:02] ALL DONE in 39.3 min

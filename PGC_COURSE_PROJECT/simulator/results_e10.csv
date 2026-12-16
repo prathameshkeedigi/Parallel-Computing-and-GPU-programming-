@@ -1,0 +1,5 @@
+policy,jobs,avg_jct_s,avg_queue_s,queued_jobs,avg_queue_1gpu_s,avg_queue_multigpu_s,head_delayed_jobs,sim_seconds
+fifo,25416,73652,62065,14586,56644,69342,0,36
+sjf,25416,21514,9926,8327,8897,11308,0,11
+backfill,25416,20714,9127,7129,3400,16814,0,21
+pbf,25416,36724,25137,6043,4330,53071,4513,62

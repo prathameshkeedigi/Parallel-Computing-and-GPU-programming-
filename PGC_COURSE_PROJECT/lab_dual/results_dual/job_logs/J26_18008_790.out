@@ -1,0 +1,1 @@
+{"job": "J26", "model": "transformer", "batch": 128, "iters": 266, "gpus": 2, "dp_mode": "dataparallel", "ms_per_iter": 25.376, "peak_mem_mb": 1372.5, "device": "NVIDIA RTX 4500 Ada Generation + NVIDIA RTX 4500 Ada Generation", "t_start": 1797156891.862, "t_end": 1797156901.164, "wall_s": 9.302}

@@ -1,0 +1,1 @@
+{"job": "cnn_b128_g1_r1", "model": "cnn", "batch": 128, "iters": 200, "gpus": 1, "dp_mode": "single", "ms_per_iter": 32.373, "peak_mem_mb": 987.8, "device": "NVIDIA RTX 4500 Ada Generation", "t_start": 1797154837.94, "t_end": 1797154846.848, "wall_s": 8.908}

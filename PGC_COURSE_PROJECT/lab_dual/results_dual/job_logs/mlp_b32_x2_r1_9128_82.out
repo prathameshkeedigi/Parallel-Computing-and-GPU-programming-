@@ -1,0 +1,1 @@
+{"job": "mlp_b32_x2_r1", "model": "mlp", "batch": 32, "iters": 200, "gpus": 2, "dp_mode": "dataparallel", "ms_per_iter": 29.67, "peak_mem_mb": 470.0, "device": "NVIDIA RTX 4500 Ada Generation + NVIDIA RTX 4500 Ada Generation", "t_start": 1797154908.362, "t_end": 1797154916.745, "wall_s": 8.383}

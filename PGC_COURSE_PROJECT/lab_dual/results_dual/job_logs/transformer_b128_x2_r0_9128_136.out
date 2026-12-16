@@ -1,0 +1,1 @@
+{"job": "transformer_b128_x2_r0", "model": "transformer", "batch": 128, "iters": 200, "gpus": 2, "dp_mode": "dataparallel", "ms_per_iter": 25.003, "peak_mem_mb": 1372.5, "device": "NVIDIA RTX 4500 Ada Generation + NVIDIA RTX 4500 Ada Generation", "t_start": 1797155068.527, "t_end": 1797155076.017, "wall_s": 7.49}

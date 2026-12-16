@@ -1,0 +1,61 @@
+August training rows 77381, VCs 17; September training rows 99474, VCs 16
+[214 s] ('aug', 'qssf', 'GBDT', 0.5, 0.0) 19673 s avg JCT (run took 140.8 s)
+[217 s] ('aug', 'qssf', 'GBDT', 0.5, 0.5) 24220 s avg JCT (run took 143.2 s)
+[217 s] ('aug', 'pbf', 'GBDT', 0.5, 0.0) 19704 s avg JCT (run took 143.6 s)
+[217 s] ('aug', 'sjf', 'GBDT', 0.5, 0.0) 26106 s avg JCT (run took 143.9 s)
+[218 s] ('aug', 'sjf', 'GBDT', 0.5, 0.5) 25323 s avg JCT (run took 144.4 s)
+[219 s] ('aug', 'pbf', 'GBDT', 0.5, 0.5) 24220 s avg JCT (run took 145.7 s)
+[224 s] ('aug', 'qssf', 'GBDT', 0.5, 1.0) 19267 s avg JCT (run took 7.4 s)
+[225 s] ('aug', 'pbf', 'GBDT', 0.5, 1.0) 18798 s avg JCT (run took 10.5 s)
+[227 s] ('aug', 'sjf', 'GBDT', 0.5, 1.0) 23177 s avg JCT (run took 9.7 s)
+[242 s] ('aug', 'backfill', 'GBDT', 0.5, 0.5) 40005 s avg JCT (run took 168.6 s)
+[243 s] ('aug', 'backfill', 'GBDT', 0.5, 0.0) 35268 s avg JCT (run took 169.7 s)
+[250 s] ('aug', 'backfill', 'GBDT', 0.5, 1.0) 40094 s avg JCT (run took 32.6 s)
+[311 s] ('aug', 'qssf', 'GBDT', 0.75, 0.0) 17706 s avg JCT (run took 92.5 s)
+[312 s] ('aug', 'pbf', 'GBDT', 0.75, 0.0) 17706 s avg JCT (run took 94.4 s)
+[314 s] ('aug', 'sjf', 'GBDT', 0.75, 0.0) 21867 s avg JCT (run took 90.6 s)
+[319 s] ('aug', 'qssf', 'GBDT', 0.75, 1.0) 20991 s avg JCT (run took 6.9 s)
+[321 s] ('aug', 'pbf', 'GBDT', 0.75, 1.0) 20574 s avg JCT (run took 9.5 s)
+[321 s] ('aug', 'pbf', 'GBDT', 0.75, 0.5) 17715 s avg JCT (run took 94.7 s)
+[326 s] ('aug', 'sjf', 'GBDT', 0.75, 1.0) 21993 s avg JCT (run took 11.7 s)
+[333 s] ('aug', 'qssf', 'GBDT', 0.75, 0.5) 17715 s avg JCT (run took 91.3 s)
+[341 s] ('aug', 'sjf', 'GBDT', 0.75, 0.5) 22161 s avg JCT (run took 97.6 s)
+[343 s] ('aug', 'backfill', 'GBDT', 0.75, 0.0) 37735 s avg JCT (run took 117.9 s)
+[351 s] ('aug', 'backfill', 'GBDT', 0.75, 1.0) 35563 s avg JCT (run took 31.6 s)
+[367 s] ('aug', 'backfill', 'GBDT', 0.75, 0.5) 37122 s avg JCT (run took 117.1 s)
+[414 s] ('aug', 'qssf', 'GBDT', 0.9, 0.0) 22614 s avg JCT (run took 92.2 s)
+[416 s] ('aug', 'pbf', 'GBDT', 0.9, 0.0) 22634 s avg JCT (run took 94.9 s)
+[425 s] ('aug', 'qssf', 'GBDT', 0.9, 1.0) 22415 s avg JCT (run took 9.2 s)
+[427 s] ('aug', 'pbf', 'GBDT', 0.9, 1.0) 22415 s avg JCT (run took 13.6 s)
+[430 s] ('aug', 'sjf', 'GBDT', 0.9, 0.0) 24996 s avg JCT (run took 103.3 s)
+[436 s] ('aug', 'qssf', 'GBDT', 0.9, 0.5) 22373 s avg JCT (run took 93.0 s)
+[438 s] ('aug', 'pbf', 'GBDT', 0.9, 0.5) 22414 s avg JCT (run took 96.9 s)
+[440 s] ('aug', 'sjf', 'GBDT', 0.9, 1.0) 25243 s avg JCT (run took 14.8 s)
+[445 s] ('aug', 'sjf', 'GBDT', 0.9, 0.5) 22699 s avg JCT (run took 94.6 s)
+[445 s] ('aug', 'backfill', 'GBDT', 0.9, 0.0) 32864 s avg JCT (run took 112.2 s)
+[453 s] ('aug', 'backfill', 'GBDT', 0.9, 1.0) 35070 s avg JCT (run took 26.1 s)
+[470 s] ('aug', 'backfill', 'GBDT', 0.9, 0.5) 34478 s avg JCT (run took 103.5 s)
+chosen on August: {'QSSF': {'q': 0.75, 'lam': 0.0}, 'PBF': {'q': 0.75, 'lam': 0.0}, 'SJF (online)': {'q': 0.75, 'lam': 0.0}, 'Backfill (online)': {'q': 0.9, 'lam': 0.0}}
+[529 s] ('sep', 'sjf', 'exact', '-', '-') 21514 s avg JCT (run took 58.4 s)
+[543 s] ('sep', 'backfill', 'exact', '-', '-') 20714 s avg JCT (run took 73.0 s)
+[561 s] ('sep', 'fifo', 'exact', '-', '-') 73652 s avg JCT (run took 90.1 s)
+[590 s] ('sep', 'qssf', 'R18', '-', '-') 38309 s avg JCT (run took 119.0 s)
+[603 s] ('sep', 'sjf', 'R18', '-', '-') 51334 s avg JCT (run took 132.9 s)
+[611 s] ('sep', 'pbf', 'R18', '-', '-') 38283 s avg JCT (run took 140.6 s)
+[652 s] ('sep', 'qssf', 'GBDT', 0.75, 0.0) 22093 s avg JCT (run took 123.6 s)
+[655 s] ('sep', 'pbf', 'GBDT', 0.75, 0.0) 21983 s avg JCT (run took 184.6 s)
+[674 s] ('sep', 'sjf', 'GBDT', 0.75, 0.0) 43010 s avg JCT (run took 130.9 s)
+[753 s] ('sep', 'backfill', 'GBDT', 0.9, 0.0) 48963 s avg JCT (run took 192.5 s)
+[767 s] ('sep', 'backfill', 'R18', '-', '-') 87418 s avg JCT (run took 296.4 s)
+{'run': 'FIFO', 'predictor': 'exact', 'lam': '-', 'jobs': 25416, 'avg_jct_s': 73652, 'avg_wait_s': 62065, 'wait_1gpu_s': 56644, 'wait_multi_s': 69342, 'queued_jobs': 14586, 'p99_wait_s': 670095, 'task_s': 90.1}
+{'run': 'SJF (exact runtime, upper bound)', 'predictor': 'exact', 'lam': '-', 'jobs': 25416, 'avg_jct_s': 21514, 'avg_wait_s': 9926, 'wait_1gpu_s': 8897, 'wait_multi_s': 11308, 'queued_jobs': 8327, 'p99_wait_s': 174601, 'task_s': 58.4}
+{'run': 'Backfill (exact runtime, upper bound)', 'predictor': 'exact', 'lam': '-', 'jobs': 25416, 'avg_jct_s': 20714, 'avg_wait_s': 9127, 'wait_1gpu_s': 3400, 'wait_multi_s': 16814, 'queued_jobs': 7129, 'p99_wait_s': 162994, 'task_s': 73.0}
+{'run': 'PBF', 'predictor': 'R18', 'lam': '-', 'jobs': 25416, 'avg_jct_s': 38283, 'avg_wait_s': 26696, 'wait_1gpu_s': 4398, 'wait_multi_s': 56631, 'queued_jobs': 6119, 'p99_wait_s': 831303, 'task_s': 140.6}
+{'run': 'QSSF', 'predictor': 'R18', 'lam': '-', 'jobs': 25416, 'avg_jct_s': 38309, 'avg_wait_s': 26722, 'wait_1gpu_s': 4398, 'wait_multi_s': 56691, 'queued_jobs': 6119, 'p99_wait_s': 831390, 'task_s': 119.0}
+{'run': 'SJF (online)', 'predictor': 'R18', 'lam': '-', 'jobs': 25416, 'avg_jct_s': 51334, 'avg_wait_s': 39747, 'wait_1gpu_s': 24511, 'wait_multi_s': 60201, 'queued_jobs': 8707, 'p99_wait_s': 805150, 'task_s': 132.9}
+{'run': 'Backfill (online)', 'predictor': 'R18', 'lam': '-', 'jobs': 25416, 'avg_jct_s': 87418, 'avg_wait_s': 75831, 'wait_1gpu_s': 85337, 'wait_multi_s': 63070, 'queued_jobs': 14663, 'p99_wait_s': 444769, 'task_s': 296.4}
+{'run': 'PBF', 'predictor': 'GBDT q=0.75', 'lam': 0.0, 'jobs': 25416, 'avg_jct_s': 21983, 'avg_wait_s': 10396, 'wait_1gpu_s': 2074, 'wait_multi_s': 21568, 'queued_jobs': 5422, 'p99_wait_s': 178329, 'task_s': 184.6}
+{'run': 'QSSF', 'predictor': 'GBDT q=0.75', 'lam': 0.0, 'jobs': 25416, 'avg_jct_s': 22093, 'avg_wait_s': 10506, 'wait_1gpu_s': 2074, 'wait_multi_s': 21825, 'queued_jobs': 5428, 'p99_wait_s': 178329, 'task_s': 123.6}
+{'run': 'SJF (online)', 'predictor': 'GBDT q=0.75', 'lam': 0.0, 'jobs': 25416, 'avg_jct_s': 43010, 'avg_wait_s': 31423, 'wait_1gpu_s': 12463, 'wait_multi_s': 56876, 'queued_jobs': 6912, 'p99_wait_s': 821672, 'task_s': 130.9}
+{'run': 'Backfill (online)', 'predictor': 'GBDT q=0.9', 'lam': 0.0, 'jobs': 25416, 'avg_jct_s': 48963, 'avg_wait_s': 37376, 'wait_1gpu_s': 25196, 'wait_multi_s': 53728, 'queued_jobs': 13612, 'p99_wait_s': 441096, 'task_s': 192.5}
+done in 767 s with 8 workers

@@ -1,0 +1,122 @@
+[57 s] ('tune', 'may', 'pbf', 0.75, 1.0) 15044 s avg JCT (run took 52.6 s)
+[59 s] ('tune', 'may', 'pbf', 0.5, 1.0) 17079 s avg JCT (run took 55.1 s)
+[66 s] ('tune', 'may', 'pbf', 0.9, 1.0) 15742 s avg JCT (run took 8.8 s)
+[108 s] ('tune', 'may', 'pbf', 0.75, 0.5) 14498 s avg JCT (run took 103.8 s)
+[108 s] ('tune', 'may', 'pbf', 0.9, 0.5) 14640 s avg JCT (run took 103.9 s)
+[110 s] ('tune', 'may', 'pbf', 0.75, 0.0) 15605 s avg JCT (run took 105.8 s)
+[111 s] ('tune', 'may', 'pbf', 0.9, 0.0) 14630 s avg JCT (run took 106.3 s)
+[111 s] ('tune', 'may', 'pbf', 0.5, 0.0) 14710 s avg JCT (run took 106.8 s)
+[113 s] ('tune', 'may', 'pbf', 0.5, 0.5) 17649 s avg JCT (run took 109.2 s)
+[115 s] ('tune', 'may', 'qssf_be', 0.5, 1.0) 14675 s avg JCT (run took 7.0 s)
+[117 s] ('tune', 'may', 'qssf_be', 0.75, 1.0) 14617 s avg JCT (run took 6.4 s)
+[117 s] ('tune', 'may', 'qssf_be', 0.5, 0.0) 15663 s avg JCT (run took 57.9 s)
+[121 s] ('tune', 'may', 'qssf_be', 0.9, 1.0) 14204 s avg JCT (run took 6.0 s)
+[124 s] ('tune', 'may', 'qssf_be', 0.5, 0.5) 14219 s avg JCT (run took 57.9 s)
+[165 s] ('tune', 'may', 'qssf_be', 0.75, 0.5) 14684 s avg JCT (run took 55.2 s)
+[167 s] ('tune', 'may', 'qssf_be', 0.75, 0.0) 15021 s avg JCT (run took 58.7 s)
+[167 s] ('tune', 'may', 'qssf_be', 0.9, 0.0) 14328 s avg JCT (run took 56.3 s)
+[171 s] ('tune', 'may', 'qssf_be', 0.9, 0.5) 14083 s avg JCT (run took 57.0 s)
+[180 s] ('tune', 'jun', 'pbf', 0.5, 1.0) 18226 s avg JCT (run took 59.3 s)
+[189 s] ('tune', 'jun', 'pbf', 0.9, 1.0) 14770 s avg JCT (run took 8.9 s)
+[225 s] ('tune', 'jun', 'pbf', 0.75, 1.0) 16054 s avg JCT (run took 58.0 s)
+[227 s] ('tune', 'jun', 'pbf', 0.5, 0.5) 16550 s avg JCT (run took 109.9 s)
+[228 s] ('tune', 'jun', 'pbf', 0.5, 0.0) 17737 s avg JCT (run took 110.4 s)
+[232 s] ('tune', 'jun', 'pbf', 0.75, 0.0) 14412 s avg JCT (run took 108.2 s)
+[233 s] ('tune', 'jun', 'qssf_be', 0.5, 1.0) 14139 s avg JCT (run took 5.2 s)
+[240 s] ('tune', 'jun', 'qssf_be', 0.75, 1.0) 14395 s avg JCT (run took 7.6 s)
+[247 s] ('tune', 'jun', 'qssf_be', 0.5, 0.0) 13855 s avg JCT (run took 57.4 s)
+[273 s] ('tune', 'jun', 'pbf', 0.75, 0.5) 14805 s avg JCT (run took 107.7 s)
+[278 s] ('tune', 'jun', 'pbf', 0.9, 0.0) 14217 s avg JCT (run took 110.9 s)
+[281 s] ('tune', 'jun', 'qssf_be', 0.9, 1.0) 14021 s avg JCT (run took 7.5 s)
+[281 s] ('tune', 'jun', 'pbf', 0.9, 0.5) 14959 s avg JCT (run took 110.3 s)
+[289 s] ('tune', 'jun', 'qssf_be', 0.5, 0.5) 13889 s avg JCT (run took 63.4 s)
+[290 s] ('tune', 'jun', 'qssf_be', 0.75, 0.0) 13879 s avg JCT (run took 62.8 s)
+[291 s] ('tune', 'jun', 'qssf_be', 0.75, 0.5) 14621 s avg JCT (run took 59.3 s)
+[302 s] ('tune', 'jun', 'qssf_be', 0.9, 0.0) 14406 s avg JCT (run took 61.6 s)
+[306 s] ('tune', 'jun', 'qssf_be', 0.9, 0.5) 14089 s avg JCT (run took 59.0 s)
+[345 s] ('tune', 'jul', 'pbf', 0.5, 1.0) 16082 s avg JCT (run took 64.4 s)
+[358 s] ('tune', 'jul', 'pbf', 0.9, 1.0) 13237 s avg JCT (run took 12.8 s)
+[366 s] ('tune', 'jul', 'pbf', 0.75, 1.0) 19336 s avg JCT (run took 74.7 s)
+[410 s] ('tune', 'jul', 'pbf', 0.5, 0.5) 17012 s avg JCT (run took 129.4 s)
+[412 s] ('tune', 'jul', 'pbf', 0.5, 0.0) 21760 s avg JCT (run took 133.9 s)
+[417 s] ('tune', 'jul', 'pbf', 0.75, 0.0) 18103 s avg JCT (run took 128.6 s)
+[418 s] ('tune', 'jul', 'qssf_be', 0.5, 1.0) 12665 s avg JCT (run took 7.7 s)
+[425 s] ('tune', 'jul', 'pbf', 0.9, 0.0) 12840 s avg JCT (run took 123.3 s)
+[428 s] ('tune', 'jul', 'qssf_be', 0.5, 0.0) 12616 s avg JCT (run took 70.3 s)
+[429 s] ('tune', 'jul', 'pbf', 0.9, 0.5) 13182 s avg JCT (run took 122.9 s)
+[429 s] ('tune', 'jul', 'qssf_be', 0.75, 1.0) 12414 s avg JCT (run took 11.1 s)
+[430 s] ('tune', 'jul', 'pbf', 0.75, 0.5) 20445 s avg JCT (run took 139.8 s)
+[436 s] ('tune', 'jul', 'qssf_be', 0.9, 1.0) 12548 s avg JCT (run took 7.4 s)
+[442 s] ('tune', 'jul', 'qssf_be', 0.5, 0.5) 12411 s avg JCT (run took 75.8 s)
+[490 s] ('tune', 'jul', 'qssf_be', 0.75, 0.0) 12410 s avg JCT (run took 77.5 s)
+[492 s] ('tune', 'jul', 'qssf_be', 0.75, 0.5) 12334 s avg JCT (run took 74.7 s)
+[499 s] ('tune', 'jul', 'qssf_be', 0.9, 0.0) 12554 s avg JCT (run took 73.8 s)
+[503 s] ('tune', 'jul', 'qssf_be', 0.9, 0.5) 12559 s avg JCT (run took 74.2 s)
+[503 s] ('tune', 'aug', 'pbf', 0.5, 1.0) 18798 s avg JCT (run took 67.2 s)
+[523 s] ('tune', 'aug', 'pbf', 0.9, 1.0) 22415 s avg JCT (run took 20.0 s)
+[556 s] ('tune', 'aug', 'pbf', 0.75, 1.0) 20574 s avg JCT (run took 64.5 s)
+[568 s] ('tune', 'aug', 'pbf', 0.5, 0.0) 19704 s avg JCT (run took 138.6 s)
+[572 s] ('tune', 'aug', 'pbf', 0.5, 0.5) 24220 s avg JCT (run took 142.0 s)
+[576 s] ('tune', 'aug', 'qssf_be', 0.5, 1.0) 18745 s avg JCT (run took 8.0 s)
+[584 s] ('tune', 'aug', 'pbf', 0.75, 0.0) 17706 s avg JCT (run took 142.4 s)
+[592 s] ('tune', 'aug', 'qssf_be', 0.75, 1.0) 18939 s avg JCT (run took 7.6 s)
+[609 s] ('tune', 'aug', 'qssf_be', 0.5, 0.0) 18858 s avg JCT (run took 85.5 s)
+[634 s] ('tune', 'aug', 'pbf', 0.75, 0.5) 17715 s avg JCT (run took 144.7 s)
+[645 s] ('tune', 'aug', 'pbf', 0.9, 0.0) 22634 s avg JCT (run took 146.0 s)
+[647 s] ('tune', 'aug', 'pbf', 0.9, 0.5) 22414 s avg JCT (run took 144.8 s)
+[648 s] ('tune', 'aug', 'qssf_be', 0.5, 0.5) 18849 s avg JCT (run took 91.7 s)
+[649 s] ('tune', 'aug', 'qssf_be', 0.9, 1.0) 18554 s avg JCT (run took 14.4 s)
+[662 s] ('tune', 'aug', 'qssf_be', 0.75, 0.0) 19070 s avg JCT (run took 89.9 s)
+[663 s] ('tune', 'aug', 'qssf_be', 0.75, 0.5) 18978 s avg JCT (run took 87.2 s)
+[674 s] ('tune', 'aug', 'qssf_be', 0.9, 0.0) 18486 s avg JCT (run took 82.5 s)
+[682 s] ('tune', 'aug', 'qssf_be', 0.9, 0.5) 18475 s avg JCT (run took 73.2 s)
+chosen on aug for sep: PBF q=0.75 lam=0.0
+chosen on aug for sep: Predicted order + BestEffort fill (qssf_be) q=0.9 lam=0.5
+chosen on jul for aug: PBF q=0.9 lam=0.0
+chosen on jul for aug: Predicted order + BestEffort fill (qssf_be) q=0.75 lam=0.5
+chosen on jun for jul: PBF q=0.9 lam=0.0
+chosen on jun for jul: Predicted order + BestEffort fill (qssf_be) q=0.5 lam=0.0
+chosen on may for jun: PBF q=0.75 lam=0.5
+chosen on may for jun: Predicted order + BestEffort fill (qssf_be) q=0.9 lam=0.5
+[685 s] ('test', 'jun', 'befifo', '-', '-') 14003 s avg JCT (run took 3.2 s)
+[686 s] ('test', 'jun', 'backfill', '-', '-') 14594 s avg JCT (run took 4.1 s)
+[687 s] ('test', 'jun', 'fifo', '-', '-') 26451 s avg JCT (run took 4.6 s)
+[688 s] ('test', 'jul', 'befifo', '-', '-') 12534 s avg JCT (run took 6.0 s)
+[688 s] ('test', 'jul', 'fifo', '-', '-') 17428 s avg JCT (run took 6.2 s)
+[693 s] ('test', 'aug', 'befifo', '-', '-') 18520 s avg JCT (run took 4.2 s)
+[695 s] ('test', 'aug', 'backfill', '-', '-') 17169 s avg JCT (run took 6.8 s)
+[695 s] ('test', 'jul', 'backfill', '-', '-') 13676 s avg JCT (run took 13.3 s)
+[700 s] ('test', 'aug', 'fifo', '-', '-') 35165 s avg JCT (run took 13.2 s)
+[746 s] ('test', 'jun', 'qssf_be', 0.9, 0.5) 14089 s avg JCT (run took 63.9 s)
+[747 s] ('test', 'jun', 'pbf', 0.75, 0.5) 14805 s avg JCT (run took 64.5 s)
+[761 s] ('test', 'jul', 'qssf_be', 0.5, 0.0) 12616 s avg JCT (run took 74.8 s)
+[765 s] ('test', 'jul', 'pbf', 0.9, 0.0) 12840 s avg JCT (run took 79.9 s)
+[774 s] ('test', 'sep', 'backfill', '-', '-') 20714 s avg JCT (run took 74.5 s)
+[784 s] ('test', 'aug', 'qssf_be', 0.75, 0.5) 18978 s avg JCT (run took 89.0 s)
+[787 s] ('test', 'aug', 'pbf', 0.9, 0.0) 22634 s avg JCT (run took 94.8 s)
+[788 s] ('test', 'sep', 'fifo', '-', '-') 73652 s avg JCT (run took 92.7 s)
+[808 s] ('test', 'sep', 'befifo', '-', '-') 21383 s avg JCT (run took 61.6 s)
+[889 s] ('test', 'sep', 'pbf', 0.75, 0.0) 21983 s avg JCT (run took 142.0 s)
+[907 s] ('test', 'sep', 'qssf_be', 0.9, 0.5) 46305 s avg JCT (run took 145.7 s)
+{'test_month': 'jun', 'run': 'FIFO', 'q': '-', 'lam': '-', 'jobs': 15612, 'avg_jct_s': 26451, 'avg_wait_s': 14017, 'wait_1gpu_s': 14084, 'wait_multi_s': 13938, 'queued_jobs': 3603, 'p99_wait_s': 183108, 'big_jobs': 5465, 'wait_big_s': 8733, 'p99_wait_big_s': 164791, 'max_wait_s': 565001, 'task_s': 4.6}
+{'test_month': 'jun', 'run': 'Backfill (exact runtime, upper bound)', 'q': '-', 'lam': '-', 'jobs': 15612, 'avg_jct_s': 14594, 'avg_wait_s': 2160, 'wait_1gpu_s': 1916, 'wait_multi_s': 2448, 'queued_jobs': 2184, 'p99_wait_s': 46615, 'big_jobs': 5465, 'wait_big_s': 2042, 'p99_wait_big_s': 57301, 'max_wait_s': 565001, 'task_s': 4.1}
+{'test_month': 'jun', 'run': 'Kueue-style BestEffortFIFO', 'q': '-', 'lam': '-', 'jobs': 15612, 'avg_jct_s': 14003, 'avg_wait_s': 1569, 'wait_1gpu_s': 1556, 'wait_multi_s': 1583, 'queued_jobs': 1282, 'p99_wait_s': 33665, 'big_jobs': 5465, 'wait_big_s': 1469, 'p99_wait_big_s': 41827, 'max_wait_s': 565001, 'task_s': 3.2}
+{'test_month': 'jun', 'run': 'PBF', 'q': 0.75, 'lam': 0.5, 'jobs': 15612, 'avg_jct_s': 14805, 'avg_wait_s': 2371, 'wait_1gpu_s': 1267, 'wait_multi_s': 3669, 'queued_jobs': 1682, 'p99_wait_s': 50815, 'big_jobs': 5465, 'wait_big_s': 3801, 'p99_wait_big_s': 63834, 'max_wait_s': 597545, 'task_s': 64.5}
+{'test_month': 'jun', 'run': 'Predicted order + BestEffort fill (qssf_be)', 'q': 0.9, 'lam': 0.5, 'jobs': 15612, 'avg_jct_s': 14089, 'avg_wait_s': 1655, 'wait_1gpu_s': 1143, 'wait_multi_s': 2256, 'queued_jobs': 1335, 'p99_wait_s': 40974, 'big_jobs': 5465, 'wait_big_s': 2468, 'p99_wait_big_s': 53343, 'max_wait_s': 723959, 'task_s': 63.9}
+{'test_month': 'jul', 'run': 'FIFO', 'q': '-', 'lam': '-', 'jobs': 18688, 'avg_jct_s': 17428, 'avg_wait_s': 6060, 'wait_1gpu_s': 5039, 'wait_multi_s': 7419, 'queued_jobs': 5287, 'p99_wait_s': 65838, 'big_jobs': 5379, 'wait_big_s': 7450, 'p99_wait_big_s': 50124, 'max_wait_s': 182832, 'task_s': 6.2}
+{'test_month': 'jul', 'run': 'Backfill (exact runtime, upper bound)', 'q': '-', 'lam': '-', 'jobs': 18688, 'avg_jct_s': 13676, 'avg_wait_s': 2308, 'wait_1gpu_s': 1730, 'wait_multi_s': 3079, 'queued_jobs': 3552, 'p99_wait_s': 28508, 'big_jobs': 5379, 'wait_big_s': 3763, 'p99_wait_big_s': 31523, 'max_wait_s': 126560, 'task_s': 13.3}
+{'test_month': 'jul', 'run': 'Kueue-style BestEffortFIFO', 'q': '-', 'lam': '-', 'jobs': 18688, 'avg_jct_s': 12534, 'avg_wait_s': 1166, 'wait_1gpu_s': 1140, 'wait_multi_s': 1200, 'queued_jobs': 2594, 'p99_wait_s': 19802, 'big_jobs': 5379, 'wait_big_s': 1127, 'p99_wait_big_s': 35310, 'max_wait_s': 126560, 'task_s': 6.0}
+{'test_month': 'jul', 'run': 'PBF', 'q': 0.9, 'lam': 0.0, 'jobs': 18688, 'avg_jct_s': 12840, 'avg_wait_s': 1472, 'wait_1gpu_s': 1341, 'wait_multi_s': 1646, 'queued_jobs': 2899, 'p99_wait_s': 25810, 'big_jobs': 5379, 'wait_big_s': 1956, 'p99_wait_big_s': 45980, 'max_wait_s': 1858816, 'task_s': 79.9}
+{'test_month': 'jul', 'run': 'Predicted order + BestEffort fill (qssf_be)', 'q': 0.5, 'lam': 0.0, 'jobs': 18688, 'avg_jct_s': 12616, 'avg_wait_s': 1248, 'wait_1gpu_s': 1224, 'wait_multi_s': 1281, 'queued_jobs': 2559, 'p99_wait_s': 22839, 'big_jobs': 5379, 'wait_big_s': 1289, 'p99_wait_big_s': 36603, 'max_wait_s': 176655, 'task_s': 74.8}
+{'test_month': 'aug', 'run': 'FIFO', 'q': '-', 'lam': '-', 'jobs': 21651, 'avg_jct_s': 35165, 'avg_wait_s': 20727, 'wait_1gpu_s': 15987, 'wait_multi_s': 25273, 'queued_jobs': 7996, 'p99_wait_s': 279438, 'big_jobs': 7775, 'wait_big_s': 14934, 'p99_wait_big_s': 281217, 'max_wait_s': 537455, 'task_s': 13.2}
+{'test_month': 'aug', 'run': 'Backfill (exact runtime, upper bound)', 'q': '-', 'lam': '-', 'jobs': 21651, 'avg_jct_s': 17169, 'avg_wait_s': 2731, 'wait_1gpu_s': 955, 'wait_multi_s': 4435, 'queued_jobs': 4189, 'p99_wait_s': 60244, 'big_jobs': 7775, 'wait_big_s': 4406, 'p99_wait_big_s': 75115, 'max_wait_s': 530100, 'task_s': 6.8}
+{'test_month': 'aug', 'run': 'Kueue-style BestEffortFIFO', 'q': '-', 'lam': '-', 'jobs': 21651, 'avg_jct_s': 18520, 'avg_wait_s': 4082, 'wait_1gpu_s': 248, 'wait_multi_s': 7759, 'queued_jobs': 2384, 'p99_wait_s': 40671, 'big_jobs': 7775, 'wait_big_s': 9800, 'p99_wait_big_s': 61016, 'max_wait_s': 1829931, 'task_s': 4.2}
+{'test_month': 'aug', 'run': 'PBF', 'q': 0.9, 'lam': 0.0, 'jobs': 21651, 'avg_jct_s': 22634, 'avg_wait_s': 8196, 'wait_1gpu_s': 2655, 'wait_multi_s': 13510, 'queued_jobs': 3061, 'p99_wait_s': 131721, 'big_jobs': 7775, 'wait_big_s': 14643, 'p99_wait_big_s': 260819, 'max_wait_s': 2152960, 'task_s': 94.8}
+{'test_month': 'aug', 'run': 'Predicted order + BestEffort fill (qssf_be)', 'q': 0.75, 'lam': 0.5, 'jobs': 21651, 'avg_jct_s': 18978, 'avg_wait_s': 4541, 'wait_1gpu_s': 87, 'wait_multi_s': 8812, 'queued_jobs': 2315, 'p99_wait_s': 54846, 'big_jobs': 7775, 'wait_big_s': 11611, 'p99_wait_big_s': 131576, 'max_wait_s': 1933967, 'task_s': 89.0}
+{'test_month': 'sep', 'run': 'FIFO', 'q': '-', 'lam': '-', 'jobs': 25416, 'avg_jct_s': 73652, 'avg_wait_s': 62065, 'wait_1gpu_s': 56644, 'wait_multi_s': 69342, 'queued_jobs': 14586, 'p99_wait_s': 670095, 'big_jobs': 7384, 'wait_big_s': 79676, 'p99_wait_big_s': 826756, 'max_wait_s': 884189, 'task_s': 92.7}
+{'test_month': 'sep', 'run': 'Backfill (exact runtime, upper bound)', 'q': '-', 'lam': '-', 'jobs': 25416, 'avg_jct_s': 20714, 'avg_wait_s': 9127, 'wait_1gpu_s': 3400, 'wait_multi_s': 16814, 'queued_jobs': 7129, 'p99_wait_s': 162994, 'big_jobs': 7384, 'wait_big_s': 23456, 'p99_wait_big_s': 365323, 'max_wait_s': 652392, 'task_s': 74.5}
+{'test_month': 'sep', 'run': 'Kueue-style BestEffortFIFO', 'q': '-', 'lam': '-', 'jobs': 25416, 'avg_jct_s': 21383, 'avg_wait_s': 9795, 'wait_1gpu_s': 2189, 'wait_multi_s': 20007, 'queued_jobs': 5237, 'p99_wait_s': 144610, 'big_jobs': 7384, 'wait_big_s': 29012, 'p99_wait_big_s': 518864, 'max_wait_s': 1708268, 'task_s': 61.6}
+{'test_month': 'sep', 'run': 'PBF', 'q': 0.75, 'lam': 0.0, 'jobs': 25416, 'avg_jct_s': 21983, 'avg_wait_s': 10396, 'wait_1gpu_s': 2074, 'wait_multi_s': 21568, 'queued_jobs': 5422, 'p99_wait_s': 178329, 'big_jobs': 7384, 'wait_big_s': 30967, 'p99_wait_big_s': 639085, 'max_wait_s': 2515105, 'task_s': 142.0}
+{'test_month': 'sep', 'run': 'Predicted order + BestEffort fill (qssf_be)', 'q': 0.9, 'lam': 0.5, 'jobs': 25416, 'avg_jct_s': 46305, 'avg_wait_s': 34718, 'wait_1gpu_s': 1752, 'wait_multi_s': 78974, 'queued_jobs': 4756, 'p99_wait_s': 1442769, 'big_jobs': 7384, 'wait_big_s': 115803, 'p99_wait_big_s': 1449030, 'max_wait_s': 1852209, 'task_s': 145.7}
+September PBF: q=0.75 lam=0.0 avg JCT 21983 s (E12/E13: q=0.75 lam=0.0, 21983 s)
+done in 911 s with 8 workers

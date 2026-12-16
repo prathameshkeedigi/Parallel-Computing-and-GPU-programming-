@@ -1,0 +1,11 @@
+A,B,scope,jobs,avg_jct_A_s,avg_jct_B_s,mean_diff_s,ci95_lo_s,ci95_hi_s,vc_wins_A,vc_wins_B,vc_count,decision
+pbf,befifo,jun,15612,14805,14003,802,527,1113,4,8,18,
+pbf,befifo,jul,18688,12840,12534,306,157,533,4,8,15,
+pbf,befifo,aug,21651,22634,18520,4114,3289,4988,2,9,17,
+pbf,befifo,sep,25416,21983,21383,601,-347,1503,8,5,16,
+pbf,befifo,all 4 months,81367,,,1506,1125,1898,18,30,,"B better (months won A 0, B 4)"
+qssf_be,befifo,jun,15612,14089,14003,86,-128,312,5,5,18,
+qssf_be,befifo,jul,18688,12616,12534,82,33,135,6,5,15,
+qssf_be,befifo,aug,21651,18978,18520,458,264,656,5,6,17,
+qssf_be,befifo,sep,25416,46305,21383,24922,22597,27254,8,4,16,
+qssf_be,befifo,all 4 months,81367,,,7942,7229,8689,24,20,,"B better (months won A 0, B 4)"

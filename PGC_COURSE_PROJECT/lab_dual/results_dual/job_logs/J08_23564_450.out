@@ -1,0 +1,1 @@
+{"job": "J08", "model": "lstm", "batch": 128, "iters": 86, "gpus": 1, "dp_mode": "single", "ms_per_iter": 7.391, "peak_mem_mb": 390.3, "device": "NVIDIA RTX 4500 Ada Generation", "t_start": 1797155966.823, "t_end": 1797155969.793, "wall_s": 2.97}

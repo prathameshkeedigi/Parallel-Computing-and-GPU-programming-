@@ -1,0 +1,1 @@
+{"job": "J04", "model": "cnn", "batch": 32, "iters": 158, "gpus": 2, "dp_mode": "dataparallel", "ms_per_iter": 6.536, "peak_mem_mb": 297.3, "device": "NVIDIA RTX 4500 Ada Generation + NVIDIA RTX 4500 Ada Generation", "t_start": 1797156470.742, "t_end": 1797156474.059, "wall_s": 3.317}

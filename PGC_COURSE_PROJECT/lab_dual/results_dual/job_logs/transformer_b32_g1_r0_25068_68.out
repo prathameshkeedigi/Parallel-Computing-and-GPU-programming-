@@ -1,0 +1,1 @@
+{"job": "transformer_b32_g1_r0", "model": "transformer", "batch": 32, "iters": 200, "gpus": 1, "dp_mode": "single", "ms_per_iter": 9.228, "peak_mem_mb": 357.8, "device": "NVIDIA RTX 4500 Ada Generation", "t_start": 1797154862.896, "t_end": 1797154866.942, "wall_s": 4.046}

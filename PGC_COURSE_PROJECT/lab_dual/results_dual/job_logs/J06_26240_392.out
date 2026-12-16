@@ -1,0 +1,1 @@
+{"job": "J06", "model": "mlp", "batch": 32, "iters": 3408, "gpus": 1, "dp_mode": "single", "ms_per_iter": 1.411, "peak_mem_mb": 178.3, "device": "NVIDIA RTX 4500 Ada Generation", "t_start": 1797155820.037, "t_end": 1797155826.943, "wall_s": 6.906}

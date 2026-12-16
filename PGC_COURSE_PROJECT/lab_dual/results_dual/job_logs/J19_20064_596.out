@@ -1,0 +1,1 @@
+{"job": "J19", "model": "transformer", "batch": 32, "iters": 89, "gpus": 1, "dp_mode": "single", "ms_per_iter": 8.746, "peak_mem_mb": 357.8, "device": "NVIDIA RTX 4500 Ada Generation", "t_start": 1797156388.84, "t_end": 1797156391.846, "wall_s": 3.006}

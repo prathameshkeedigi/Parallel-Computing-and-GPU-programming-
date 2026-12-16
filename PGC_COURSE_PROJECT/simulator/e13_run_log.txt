@@ -1,0 +1,15 @@
+[64 s] Kueue-style BestEffortFIFO: 21383 s avg JCT (run took 60.4 s)
+[71 s] Backfill (exact runtime, upper bound): 20714 s avg JCT (run took 67.2 s)
+[86 s] FIFO: 73652 s avg JCT (run took 82.4 s)
+[137 s] QSSF: 22093 s avg JCT (run took 133.1 s)
+[150 s] PBF: 21983 s avg JCT (run took 145.8 s)
+{'run': 'FIFO', 'predictor': 'exact', 'lam': '-', 'jobs': 25416, 'avg_jct_s': 73652, 'avg_wait_s': 62065, 'wait_1gpu_s': 56644, 'wait_multi_s': 69342, 'queued_jobs': 14586, 'p99_wait_s': 670095, 'big_jobs': 7384, 'wait_big_s': 79676, 'p99_wait_big_s': 826756, 'max_wait_s': 884189, 'task_s': 82.4}
+{'run': 'Backfill (exact runtime, upper bound)', 'predictor': 'exact', 'lam': '-', 'jobs': 25416, 'avg_jct_s': 20714, 'avg_wait_s': 9127, 'wait_1gpu_s': 3400, 'wait_multi_s': 16814, 'queued_jobs': 7129, 'p99_wait_s': 162994, 'big_jobs': 7384, 'wait_big_s': 23456, 'p99_wait_big_s': 365323, 'max_wait_s': 652392, 'task_s': 67.2}
+{'run': 'Kueue-style BestEffortFIFO', 'predictor': 'none', 'lam': '-', 'jobs': 25416, 'avg_jct_s': 21383, 'avg_wait_s': 9795, 'wait_1gpu_s': 2189, 'wait_multi_s': 20007, 'queued_jobs': 5237, 'p99_wait_s': 144610, 'big_jobs': 7384, 'wait_big_s': 29012, 'p99_wait_big_s': 518864, 'max_wait_s': 1708268, 'task_s': 60.4}
+{'run': 'PBF', 'predictor': 'GBDT q=0.75', 'lam': 0.0, 'jobs': 25416, 'avg_jct_s': 21983, 'avg_wait_s': 10396, 'wait_1gpu_s': 2074, 'wait_multi_s': 21568, 'queued_jobs': 5422, 'p99_wait_s': 178329, 'big_jobs': 7384, 'wait_big_s': 30967, 'p99_wait_big_s': 639085, 'max_wait_s': 2515105, 'task_s': 145.8}
+{'run': 'QSSF', 'predictor': 'GBDT q=0.75', 'lam': 0.0, 'jobs': 25416, 'avg_jct_s': 22093, 'avg_wait_s': 10506, 'wait_1gpu_s': 2074, 'wait_multi_s': 21825, 'queued_jobs': 5428, 'p99_wait_s': 178329, 'big_jobs': 7384, 'wait_big_s': 31345, 'p99_wait_big_s': 639085, 'max_wait_s': 2515105, 'task_s': 133.1}
+E12 check FIFO: equal
+E12 check Backfill (exact runtime, upper bound): equal
+E12 check PBF: equal
+E12 check QSSF: equal
+done in 150 s with 5 workers

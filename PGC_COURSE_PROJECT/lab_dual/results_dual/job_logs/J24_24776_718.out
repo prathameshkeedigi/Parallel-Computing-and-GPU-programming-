@@ -1,0 +1,1 @@
+{"job": "J24", "model": "mlp", "batch": 128, "iters": 2449, "gpus": 1, "dp_mode": "single", "ms_per_iter": 1.718, "peak_mem_mb": 180.1, "device": "NVIDIA RTX 4500 Ada Generation", "t_start": 1797156679.745, "t_end": 1797156686.501, "wall_s": 6.756}
