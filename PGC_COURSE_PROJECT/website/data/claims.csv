@@ -1,0 +1,14 @@
+kind,text,readme_section
+can,a tested simulator checked on two real GPU set-ups (13.5 % and 6.4 % avg JCT error; 18/18 ranking pairs),8
+can,P12 SJF reproduced within 2 %,8
+can,PBF designed and tested fairly with held-out tuning over 4 months; Kueue-style BestEffortFIFO beat it (a negative result),8
+can,"In the fair dual-GPU lab rerun (10 seeds, pre-registered rule), PBF had lower avg JCT than Kueue-style BestEffortFIFO on 10/10 seeds; PBF and QSSF were not significantly different",8
+cannot,"""PBF beats SJF in the lab"" (not significant, biased test; SJF was not in the fair rerun)",8
+cannot,"""backfill improves on QSSF"" (5/5 split)",8
+cannot,"""PBF is better than BestEffortFIFO"" in general (Helios says the opposite)",8
+cannot,"""the difference is caused by prediction accuracy"" (not tested)",8
+cannot,"one combined lab ranking of all six policies (the two lab runs ran at different machine speeds, 6.4)",8
+cannot,"""our method beats industry or P12""",8
+cannot,"""results hold across Helios"" (one cluster)",8
+cannot,"""we measured parallel speed-up""",8
+cannot,"""ML was used in the lab"" (R18 only)",8

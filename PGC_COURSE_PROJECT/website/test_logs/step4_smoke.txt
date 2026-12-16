@@ -1,0 +1,2 @@
+lab frames 87
+t = 0 s: A arrives (needs 2 GPUs). t = 0 s: B arrives (needs 4 GPUs). t = 0 s: C arrives (needs 2 GPUs). t = 0 s: D arrives (needs 1 GPU). t = 0 s: A starts on GPU 0+1. t = 0 s: C starts on GPU 2+3. C started ahead of B, which was ahead of it in the queue.

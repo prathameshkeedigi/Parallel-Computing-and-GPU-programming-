@@ -1,0 +1,2984 @@
+{
+ "key": "compare",
+ "figure": {
+  "data": [
+   {
+    "base": [
+     0.0,
+     0.0,
+     4.0,
+     4.0,
+     4.0,
+     4.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0
+    ],
+    "hoverinfo": "text",
+    "hovertext": [
+     "A: 0–4 s",
+     "A: 0–4 s",
+     "B: 4–5 s",
+     "B: 4–5 s",
+     "B: 4–5 s",
+     "B: 4–5 s",
+     "C: 5–11 s",
+     "C: 5–11 s",
+     "D: 5–8 s",
+     "E: 5–7 s"
+    ],
+    "insidetextanchor": "middle",
+    "marker": {
+     "color": "#257de0",
+     "line": {
+      "color": [
+       "#17172A",
+       "#17172A",
+       "#FFFFFF",
+       "#FFFFFF",
+       "#FFFFFF",
+       "#FFFFFF",
+       "#FFFFFF",
+       "#FFFFFF",
+       "#FFFFFF",
+       "#FFFFFF"
+      ],
+      "width": [
+       3,
+       3,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    "orientation": "h",
+    "showlegend": false,
+    "text": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "textfont": {
+     "color": "#17172A",
+     "family": "\"Source Code Pro\", monospace"
+    },
+    "textposition": "inside",
+    "x": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     "GPU 0",
+     "GPU 1",
+     "GPU 0",
+     "GPU 1",
+     "GPU 2",
+     "GPU 3",
+     "GPU 0",
+     "GPU 1",
+     "GPU 2",
+     "GPU 3"
+    ],
+    "type": "bar",
+    "xaxis": "x",
+    "yaxis": "y"
+   },
+   {
+    "base": [
+     7.0,
+     7.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     0.0,
+     0.0,
+     0.0,
+     2.0
+    ],
+    "hoverinfo": "text",
+    "hovertext": [
+     "A: 7–11 s",
+     "A: 7–11 s",
+     "B: 6–7 s",
+     "B: 6–7 s",
+     "B: 6–7 s",
+     "B: 6–7 s",
+     "C: 0–6 s",
+     "C: 0–6 s",
+     "D: 0–3 s",
+     "E: 2–4 s"
+    ],
+    "insidetextanchor": "middle",
+    "marker": {
+     "color": "#ee7fac",
+     "line": {
+      "color": [
+       "#FFFFFF",
+       "#FFFFFF",
+       "#FFFFFF",
+       "#FFFFFF",
+       "#FFFFFF",
+       "#FFFFFF",
+       "#17172A",
+       "#17172A",
+       "#17172A",
+       "#FFFFFF"
+      ],
+      "width": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       3,
+       3,
+       3,
+       1
+      ]
+     }
+    },
+    "orientation": "h",
+    "showlegend": false,
+    "text": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "textfont": {
+     "color": "#17172A",
+     "family": "\"Source Code Pro\", monospace"
+    },
+    "textposition": "inside",
+    "x": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "y": [
+     "GPU 0",
+     "GPU 1",
+     "GPU 0",
+     "GPU 1",
+     "GPU 2",
+     "GPU 3",
+     "GPU 1",
+     "GPU 2",
+     "GPU 0",
+     "GPU 3"
+    ],
+    "type": "bar",
+    "xaxis": "x2",
+    "yaxis": "y2"
+   }
+  ],
+  "layout": {
+   "template": {
+    "data": {
+     "scatter": [
+      {
+       "type": "scatter"
+      }
+     ]
+    }
+   },
+   "xaxis": {
+    "anchor": "y",
+    "domain": [
+     0.0,
+     1.0
+    ],
+    "matches": "x2",
+    "showticklabels": false,
+    "title": {
+     "text": "Time (s)"
+    },
+    "range": [
+     0,
+     11.22
+    ],
+    "gridcolor": "#DCDCE8",
+    "zeroline": false
+   },
+   "yaxis": {
+    "anchor": "x",
+    "domain": [
+     0.56,
+     1.0
+    ],
+    "autorange": "reversed",
+    "gridcolor": "#DCDCE8"
+   },
+   "xaxis2": {
+    "anchor": "y2",
+    "domain": [
+     0.0,
+     1.0
+    ],
+    "title": {
+     "text": "Time (s)"
+    },
+    "range": [
+     0,
+     11.22
+    ],
+    "gridcolor": "#DCDCE8",
+    "zeroline": false
+   },
+   "yaxis2": {
+    "anchor": "x2",
+    "domain": [
+     0.0,
+     0.44
+    ],
+    "autorange": "reversed",
+    "gridcolor": "#DCDCE8"
+   },
+   "annotations": [
+    {
+     "font": {
+      "size": 16
+     },
+     "showarrow": false,
+     "text": "FIFO",
+     "x": 0.5,
+     "xanchor": "center",
+     "xref": "paper",
+     "y": 1.0,
+     "yanchor": "bottom",
+     "yref": "paper"
+    },
+    {
+     "font": {
+      "size": 16
+     },
+     "showarrow": false,
+     "text": "PBF (ours)",
+     "x": 0.5,
+     "xanchor": "center",
+     "xref": "paper",
+     "y": 0.44,
+     "yanchor": "bottom",
+     "yref": "paper"
+    }
+   ],
+   "title": {
+    "text": "t = 0 s"
+   },
+   "shapes": [
+    {
+     "line": {
+      "color": "#4A4A63",
+      "dash": "dot",
+      "width": 1
+     },
+     "type": "line",
+     "x0": 0.0,
+     "x1": 0.0,
+     "xref": "x",
+     "y0": 0,
+     "y1": 1,
+     "yref": "y domain"
+    },
+    {
+     "line": {
+      "color": "#4A4A63",
+      "dash": "dot",
+      "width": 1
+     },
+     "type": "line",
+     "x0": 0.0,
+     "x1": 0.0,
+     "xref": "x2",
+     "y0": 0,
+     "y1": 1,
+     "yref": "y2 domain"
+    }
+   ],
+   "sliders": [
+    {
+     "active": 0,
+     "currentvalue": {
+      "prefix": "t = ",
+      "suffix": " s"
+     },
+     "pad": {
+      "t": 40
+     },
+     "steps": [
+      {
+       "args": [
+        [
+         "0"
+        ],
+        {
+         "mode": "immediate",
+         "frame": {
+          "duration": 0,
+          "redraw": true
+         },
+         "transition": {
+          "duration": 0
+         }
+        }
+       ],
+       "label": "0",
+       "method": "animate"
+      },
+      {
+       "args": [
+        [
+         "2"
+        ],
+        {
+         "mode": "immediate",
+         "frame": {
+          "duration": 0,
+          "redraw": true
+         },
+         "transition": {
+          "duration": 0
+         }
+        }
+       ],
+       "label": "2",
+       "method": "animate"
+      },
+      {
+       "args": [
+        [
+         "3"
+        ],
+        {
+         "mode": "immediate",
+         "frame": {
+          "duration": 0,
+          "redraw": true
+         },
+         "transition": {
+          "duration": 0
+         }
+        }
+       ],
+       "label": "3",
+       "method": "animate"
+      },
+      {
+       "args": [
+        [
+         "4"
+        ],
+        {
+         "mode": "immediate",
+         "frame": {
+          "duration": 0,
+          "redraw": true
+         },
+         "transition": {
+          "duration": 0
+         }
+        }
+       ],
+       "label": "4",
+       "method": "animate"
+      },
+      {
+       "args": [
+        [
+         "5"
+        ],
+        {
+         "mode": "immediate",
+         "frame": {
+          "duration": 0,
+          "redraw": true
+         },
+         "transition": {
+          "duration": 0
+         }
+        }
+       ],
+       "label": "5",
+       "method": "animate"
+      },
+      {
+       "args": [
+        [
+         "6"
+        ],
+        {
+         "mode": "immediate",
+         "frame": {
+          "duration": 0,
+          "redraw": true
+         },
+         "transition": {
+          "duration": 0
+         }
+        }
+       ],
+       "label": "6",
+       "method": "animate"
+      },
+      {
+       "args": [
+        [
+         "7"
+        ],
+        {
+         "mode": "immediate",
+         "frame": {
+          "duration": 0,
+          "redraw": true
+         },
+         "transition": {
+          "duration": 0
+         }
+        }
+       ],
+       "label": "7",
+       "method": "animate"
+      },
+      {
+       "args": [
+        [
+         "8"
+        ],
+        {
+         "mode": "immediate",
+         "frame": {
+          "duration": 0,
+          "redraw": true
+         },
+         "transition": {
+          "duration": 0
+         }
+        }
+       ],
+       "label": "8",
+       "method": "animate"
+      },
+      {
+       "args": [
+        [
+         "11"
+        ],
+        {
+         "mode": "immediate",
+         "frame": {
+          "duration": 0,
+          "redraw": true
+         },
+         "transition": {
+          "duration": 0
+         }
+        }
+       ],
+       "label": "11",
+       "method": "animate"
+      }
+     ]
+    }
+   ],
+   "updatemenus": [
+    {
+     "buttons": [
+      {
+       "args": [
+        null,
+        {
+         "frame": {
+          "duration": 800,
+          "redraw": true
+         },
+         "transition": {
+          "duration": 300,
+          "easing": "cubic-in-out"
+         },
+         "fromcurrent": true
+        }
+       ],
+       "label": "Play",
+       "method": "animate"
+      },
+      {
+       "args": [
+        [
+         null
+        ],
+        {
+         "mode": "immediate",
+         "frame": {
+          "duration": 0,
+          "redraw": false
+         },
+         "transition": {
+          "duration": 0
+         }
+        }
+       ],
+       "label": "Pause",
+       "method": "animate"
+      }
+     ],
+     "direction": "left",
+     "showactive": false,
+     "type": "buttons",
+     "x": 0,
+     "xanchor": "left",
+     "y": -0.12,
+     "yanchor": "top"
+    }
+   ],
+   "font": {
+    "color": "#17172A",
+    "size": 14,
+    "family": "\"Source Sans 3\", sans-serif"
+   },
+   "margin": {
+    "l": 16,
+    "r": 16,
+    "t": 64,
+    "b": 96
+   },
+   "showlegend": false,
+   "paper_bgcolor": "#FFFFFF",
+   "plot_bgcolor": "#FFFFFF",
+   "bargap": 0.3
+  },
+  "frames": [
+   {
+    "data": [
+     {
+      "base": [
+       0.0,
+       0.0,
+       4.0,
+       4.0,
+       4.0,
+       4.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0
+      ],
+      "hoverinfo": "text",
+      "hovertext": [
+       "A: 0–4 s",
+       "A: 0–4 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "C: 5–11 s",
+       "C: 5–11 s",
+       "D: 5–8 s",
+       "E: 5–7 s"
+      ],
+      "insidetextanchor": "middle",
+      "marker": {
+       "color": "#257de0",
+       "line": {
+        "color": [
+         "#17172A",
+         "#17172A",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF"
+        ],
+        "width": [
+         3,
+         3,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      "orientation": "h",
+      "showlegend": false,
+      "text": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "textfont": {
+       "color": "#17172A",
+       "family": "\"Source Code Pro\", monospace"
+      },
+      "textposition": "inside",
+      "x": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "y": [
+       "GPU 0",
+       "GPU 1",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3"
+      ],
+      "type": "bar"
+     },
+     {
+      "base": [
+       7.0,
+       7.0,
+       6.0,
+       6.0,
+       6.0,
+       6.0,
+       0.0,
+       0.0,
+       0.0,
+       2.0
+      ],
+      "hoverinfo": "text",
+      "hovertext": [
+       "A: 7–11 s",
+       "A: 7–11 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "C: 0–6 s",
+       "C: 0–6 s",
+       "D: 0–3 s",
+       "E: 2–4 s"
+      ],
+      "insidetextanchor": "middle",
+      "marker": {
+       "color": "#ee7fac",
+       "line": {
+        "color": [
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#17172A",
+         "#17172A",
+         "#17172A",
+         "#FFFFFF"
+        ],
+        "width": [
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         3,
+         3,
+         3,
+         1
+        ]
+       }
+      },
+      "orientation": "h",
+      "showlegend": false,
+      "text": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "textfont": {
+       "color": "#17172A",
+       "family": "\"Source Code Pro\", monospace"
+      },
+      "textposition": "inside",
+      "x": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "y": [
+       "GPU 0",
+       "GPU 1",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3",
+       "GPU 1",
+       "GPU 2",
+       "GPU 0",
+       "GPU 3"
+      ],
+      "type": "bar"
+     }
+    ],
+    "layout": {
+     "shapes": [
+      {
+       "line": {
+        "color": "#4A4A63",
+        "dash": "dot",
+        "width": 1
+       },
+       "type": "line",
+       "x0": 0.0,
+       "x1": 0.0,
+       "xref": "x",
+       "y0": 0,
+       "y1": 1,
+       "yref": "y domain"
+      },
+      {
+       "line": {
+        "color": "#4A4A63",
+        "dash": "dot",
+        "width": 1
+       },
+       "type": "line",
+       "x0": 0.0,
+       "x1": 0.0,
+       "xref": "x2",
+       "y0": 0,
+       "y1": 1,
+       "yref": "y2 domain"
+      }
+     ],
+     "title": {
+      "text": "t = 0 s"
+     }
+    },
+    "name": "0"
+   },
+   {
+    "data": [
+     {
+      "base": [
+       0.0,
+       0.0,
+       4.0,
+       4.0,
+       4.0,
+       4.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0
+      ],
+      "hoverinfo": "text",
+      "hovertext": [
+       "A: 0–4 s",
+       "A: 0–4 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "C: 5–11 s",
+       "C: 5–11 s",
+       "D: 5–8 s",
+       "E: 5–7 s"
+      ],
+      "insidetextanchor": "middle",
+      "marker": {
+       "color": "#257de0",
+       "line": {
+        "color": [
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF"
+        ],
+        "width": [
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      "orientation": "h",
+      "showlegend": false,
+      "text": [
+       "A",
+       "A",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "textfont": {
+       "color": "#17172A",
+       "family": "\"Source Code Pro\", monospace"
+      },
+      "textposition": "inside",
+      "x": [
+       2.0,
+       2.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "y": [
+       "GPU 0",
+       "GPU 1",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3"
+      ],
+      "type": "bar"
+     },
+     {
+      "base": [
+       7.0,
+       7.0,
+       6.0,
+       6.0,
+       6.0,
+       6.0,
+       0.0,
+       0.0,
+       0.0,
+       2.0
+      ],
+      "hoverinfo": "text",
+      "hovertext": [
+       "A: 7–11 s",
+       "A: 7–11 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "C: 0–6 s",
+       "C: 0–6 s",
+       "D: 0–3 s",
+       "E: 2–4 s"
+      ],
+      "insidetextanchor": "middle",
+      "marker": {
+       "color": "#ee7fac",
+       "line": {
+        "color": [
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#17172A"
+        ],
+        "width": [
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         3
+        ]
+       }
+      },
+      "orientation": "h",
+      "showlegend": false,
+      "text": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "C",
+       "C",
+       "D",
+       ""
+      ],
+      "textfont": {
+       "color": "#17172A",
+       "family": "\"Source Code Pro\", monospace"
+      },
+      "textposition": "inside",
+      "x": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       2.0,
+       2.0,
+       2.0,
+       0.0
+      ],
+      "y": [
+       "GPU 0",
+       "GPU 1",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3",
+       "GPU 1",
+       "GPU 2",
+       "GPU 0",
+       "GPU 3"
+      ],
+      "type": "bar"
+     }
+    ],
+    "layout": {
+     "shapes": [
+      {
+       "line": {
+        "color": "#4A4A63",
+        "dash": "dot",
+        "width": 1
+       },
+       "type": "line",
+       "x0": 2.0,
+       "x1": 2.0,
+       "xref": "x",
+       "y0": 0,
+       "y1": 1,
+       "yref": "y domain"
+      },
+      {
+       "line": {
+        "color": "#4A4A63",
+        "dash": "dot",
+        "width": 1
+       },
+       "type": "line",
+       "x0": 2.0,
+       "x1": 2.0,
+       "xref": "x2",
+       "y0": 0,
+       "y1": 1,
+       "yref": "y2 domain"
+      }
+     ],
+     "title": {
+      "text": "t = 2 s"
+     }
+    },
+    "name": "2"
+   },
+   {
+    "data": [
+     {
+      "base": [
+       0.0,
+       0.0,
+       4.0,
+       4.0,
+       4.0,
+       4.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0
+      ],
+      "hoverinfo": "text",
+      "hovertext": [
+       "A: 0–4 s",
+       "A: 0–4 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "C: 5–11 s",
+       "C: 5–11 s",
+       "D: 5–8 s",
+       "E: 5–7 s"
+      ],
+      "insidetextanchor": "middle",
+      "marker": {
+       "color": "#257de0",
+       "line": {
+        "color": [
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF"
+        ],
+        "width": [
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      "orientation": "h",
+      "showlegend": false,
+      "text": [
+       "A",
+       "A",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "textfont": {
+       "color": "#17172A",
+       "family": "\"Source Code Pro\", monospace"
+      },
+      "textposition": "inside",
+      "x": [
+       3.0,
+       3.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "y": [
+       "GPU 0",
+       "GPU 1",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3"
+      ],
+      "type": "bar"
+     },
+     {
+      "base": [
+       7.0,
+       7.0,
+       6.0,
+       6.0,
+       6.0,
+       6.0,
+       0.0,
+       0.0,
+       0.0,
+       2.0
+      ],
+      "hoverinfo": "text",
+      "hovertext": [
+       "A: 7–11 s",
+       "A: 7–11 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "C: 0–6 s",
+       "C: 0–6 s",
+       "D: 0–3 s",
+       "E: 2–4 s"
+      ],
+      "insidetextanchor": "middle",
+      "marker": {
+       "color": "#ee7fac",
+       "line": {
+        "color": [
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#17172A",
+         "#FFFFFF"
+        ],
+        "width": [
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         3,
+         1
+        ]
+       }
+      },
+      "orientation": "h",
+      "showlegend": false,
+      "text": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "C",
+       "C",
+       "D",
+       "E"
+      ],
+      "textfont": {
+       "color": "#17172A",
+       "family": "\"Source Code Pro\", monospace"
+      },
+      "textposition": "inside",
+      "x": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       3.0,
+       3.0,
+       3.0,
+       1.0
+      ],
+      "y": [
+       "GPU 0",
+       "GPU 1",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3",
+       "GPU 1",
+       "GPU 2",
+       "GPU 0",
+       "GPU 3"
+      ],
+      "type": "bar"
+     }
+    ],
+    "layout": {
+     "shapes": [
+      {
+       "line": {
+        "color": "#4A4A63",
+        "dash": "dot",
+        "width": 1
+       },
+       "type": "line",
+       "x0": 3.0,
+       "x1": 3.0,
+       "xref": "x",
+       "y0": 0,
+       "y1": 1,
+       "yref": "y domain"
+      },
+      {
+       "line": {
+        "color": "#4A4A63",
+        "dash": "dot",
+        "width": 1
+       },
+       "type": "line",
+       "x0": 3.0,
+       "x1": 3.0,
+       "xref": "x2",
+       "y0": 0,
+       "y1": 1,
+       "yref": "y2 domain"
+      }
+     ],
+     "title": {
+      "text": "t = 3 s"
+     }
+    },
+    "name": "3"
+   },
+   {
+    "data": [
+     {
+      "base": [
+       0.0,
+       0.0,
+       4.0,
+       4.0,
+       4.0,
+       4.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0
+      ],
+      "hoverinfo": "text",
+      "hovertext": [
+       "A: 0–4 s",
+       "A: 0–4 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "C: 5–11 s",
+       "C: 5–11 s",
+       "D: 5–8 s",
+       "E: 5–7 s"
+      ],
+      "insidetextanchor": "middle",
+      "marker": {
+       "color": "#257de0",
+       "line": {
+        "color": [
+         "#17172A",
+         "#17172A",
+         "#17172A",
+         "#17172A",
+         "#17172A",
+         "#17172A",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF"
+        ],
+        "width": [
+         3,
+         3,
+         3,
+         3,
+         3,
+         3,
+         1,
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      "orientation": "h",
+      "showlegend": false,
+      "text": [
+       "A",
+       "A",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "textfont": {
+       "color": "#17172A",
+       "family": "\"Source Code Pro\", monospace"
+      },
+      "textposition": "inside",
+      "x": [
+       4.0,
+       4.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "y": [
+       "GPU 0",
+       "GPU 1",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3"
+      ],
+      "type": "bar"
+     },
+     {
+      "base": [
+       7.0,
+       7.0,
+       6.0,
+       6.0,
+       6.0,
+       6.0,
+       0.0,
+       0.0,
+       0.0,
+       2.0
+      ],
+      "hoverinfo": "text",
+      "hovertext": [
+       "A: 7–11 s",
+       "A: 7–11 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "C: 0–6 s",
+       "C: 0–6 s",
+       "D: 0–3 s",
+       "E: 2–4 s"
+      ],
+      "insidetextanchor": "middle",
+      "marker": {
+       "color": "#ee7fac",
+       "line": {
+        "color": [
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#17172A"
+        ],
+        "width": [
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         3
+        ]
+       }
+      },
+      "orientation": "h",
+      "showlegend": false,
+      "text": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "C",
+       "C",
+       "D",
+       "E"
+      ],
+      "textfont": {
+       "color": "#17172A",
+       "family": "\"Source Code Pro\", monospace"
+      },
+      "textposition": "inside",
+      "x": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       4.0,
+       4.0,
+       3.0,
+       2.0
+      ],
+      "y": [
+       "GPU 0",
+       "GPU 1",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3",
+       "GPU 1",
+       "GPU 2",
+       "GPU 0",
+       "GPU 3"
+      ],
+      "type": "bar"
+     }
+    ],
+    "layout": {
+     "shapes": [
+      {
+       "line": {
+        "color": "#4A4A63",
+        "dash": "dot",
+        "width": 1
+       },
+       "type": "line",
+       "x0": 4.0,
+       "x1": 4.0,
+       "xref": "x",
+       "y0": 0,
+       "y1": 1,
+       "yref": "y domain"
+      },
+      {
+       "line": {
+        "color": "#4A4A63",
+        "dash": "dot",
+        "width": 1
+       },
+       "type": "line",
+       "x0": 4.0,
+       "x1": 4.0,
+       "xref": "x2",
+       "y0": 0,
+       "y1": 1,
+       "yref": "y2 domain"
+      }
+     ],
+     "title": {
+      "text": "t = 4 s"
+     }
+    },
+    "name": "4"
+   },
+   {
+    "data": [
+     {
+      "base": [
+       0.0,
+       0.0,
+       4.0,
+       4.0,
+       4.0,
+       4.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0
+      ],
+      "hoverinfo": "text",
+      "hovertext": [
+       "A: 0–4 s",
+       "A: 0–4 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "C: 5–11 s",
+       "C: 5–11 s",
+       "D: 5–8 s",
+       "E: 5–7 s"
+      ],
+      "insidetextanchor": "middle",
+      "marker": {
+       "color": "#257de0",
+       "line": {
+        "color": [
+         "#FFFFFF",
+         "#FFFFFF",
+         "#17172A",
+         "#17172A",
+         "#17172A",
+         "#17172A",
+         "#17172A",
+         "#17172A",
+         "#17172A",
+         "#17172A"
+        ],
+        "width": [
+         1,
+         1,
+         3,
+         3,
+         3,
+         3,
+         3,
+         3,
+         3,
+         3
+        ]
+       }
+      },
+      "orientation": "h",
+      "showlegend": false,
+      "text": [
+       "A",
+       "A",
+       "B",
+       "B",
+       "B",
+       "B",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "textfont": {
+       "color": "#17172A",
+       "family": "\"Source Code Pro\", monospace"
+      },
+      "textposition": "inside",
+      "x": [
+       4.0,
+       4.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "y": [
+       "GPU 0",
+       "GPU 1",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3"
+      ],
+      "type": "bar"
+     },
+     {
+      "base": [
+       7.0,
+       7.0,
+       6.0,
+       6.0,
+       6.0,
+       6.0,
+       0.0,
+       0.0,
+       0.0,
+       2.0
+      ],
+      "hoverinfo": "text",
+      "hovertext": [
+       "A: 7–11 s",
+       "A: 7–11 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "C: 0–6 s",
+       "C: 0–6 s",
+       "D: 0–3 s",
+       "E: 2–4 s"
+      ],
+      "insidetextanchor": "middle",
+      "marker": {
+       "color": "#ee7fac",
+       "line": {
+        "color": [
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF"
+        ],
+        "width": [
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      "orientation": "h",
+      "showlegend": false,
+      "text": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "C",
+       "C",
+       "D",
+       "E"
+      ],
+      "textfont": {
+       "color": "#17172A",
+       "family": "\"Source Code Pro\", monospace"
+      },
+      "textposition": "inside",
+      "x": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       5.0,
+       5.0,
+       3.0,
+       2.0
+      ],
+      "y": [
+       "GPU 0",
+       "GPU 1",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3",
+       "GPU 1",
+       "GPU 2",
+       "GPU 0",
+       "GPU 3"
+      ],
+      "type": "bar"
+     }
+    ],
+    "layout": {
+     "shapes": [
+      {
+       "line": {
+        "color": "#4A4A63",
+        "dash": "dot",
+        "width": 1
+       },
+       "type": "line",
+       "x0": 5.0,
+       "x1": 5.0,
+       "xref": "x",
+       "y0": 0,
+       "y1": 1,
+       "yref": "y domain"
+      },
+      {
+       "line": {
+        "color": "#4A4A63",
+        "dash": "dot",
+        "width": 1
+       },
+       "type": "line",
+       "x0": 5.0,
+       "x1": 5.0,
+       "xref": "x2",
+       "y0": 0,
+       "y1": 1,
+       "yref": "y2 domain"
+      }
+     ],
+     "title": {
+      "text": "t = 5 s"
+     }
+    },
+    "name": "5"
+   },
+   {
+    "data": [
+     {
+      "base": [
+       0.0,
+       0.0,
+       4.0,
+       4.0,
+       4.0,
+       4.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0
+      ],
+      "hoverinfo": "text",
+      "hovertext": [
+       "A: 0–4 s",
+       "A: 0–4 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "C: 5–11 s",
+       "C: 5–11 s",
+       "D: 5–8 s",
+       "E: 5–7 s"
+      ],
+      "insidetextanchor": "middle",
+      "marker": {
+       "color": "#257de0",
+       "line": {
+        "color": [
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF"
+        ],
+        "width": [
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      "orientation": "h",
+      "showlegend": false,
+      "text": [
+       "A",
+       "A",
+       "B",
+       "B",
+       "B",
+       "B",
+       "C",
+       "C",
+       "D",
+       "E"
+      ],
+      "textfont": {
+       "color": "#17172A",
+       "family": "\"Source Code Pro\", monospace"
+      },
+      "textposition": "inside",
+      "x": [
+       4.0,
+       4.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "y": [
+       "GPU 0",
+       "GPU 1",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3"
+      ],
+      "type": "bar"
+     },
+     {
+      "base": [
+       7.0,
+       7.0,
+       6.0,
+       6.0,
+       6.0,
+       6.0,
+       0.0,
+       0.0,
+       0.0,
+       2.0
+      ],
+      "hoverinfo": "text",
+      "hovertext": [
+       "A: 7–11 s",
+       "A: 7–11 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "C: 0–6 s",
+       "C: 0–6 s",
+       "D: 0–3 s",
+       "E: 2–4 s"
+      ],
+      "insidetextanchor": "middle",
+      "marker": {
+       "color": "#ee7fac",
+       "line": {
+        "color": [
+         "#FFFFFF",
+         "#FFFFFF",
+         "#17172A",
+         "#17172A",
+         "#17172A",
+         "#17172A",
+         "#17172A",
+         "#17172A",
+         "#FFFFFF",
+         "#FFFFFF"
+        ],
+        "width": [
+         1,
+         1,
+         3,
+         3,
+         3,
+         3,
+         3,
+         3,
+         1,
+         1
+        ]
+       }
+      },
+      "orientation": "h",
+      "showlegend": false,
+      "text": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "C",
+       "C",
+       "D",
+       "E"
+      ],
+      "textfont": {
+       "color": "#17172A",
+       "family": "\"Source Code Pro\", monospace"
+      },
+      "textposition": "inside",
+      "x": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       6.0,
+       6.0,
+       3.0,
+       2.0
+      ],
+      "y": [
+       "GPU 0",
+       "GPU 1",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3",
+       "GPU 1",
+       "GPU 2",
+       "GPU 0",
+       "GPU 3"
+      ],
+      "type": "bar"
+     }
+    ],
+    "layout": {
+     "shapes": [
+      {
+       "line": {
+        "color": "#4A4A63",
+        "dash": "dot",
+        "width": 1
+       },
+       "type": "line",
+       "x0": 6.0,
+       "x1": 6.0,
+       "xref": "x",
+       "y0": 0,
+       "y1": 1,
+       "yref": "y domain"
+      },
+      {
+       "line": {
+        "color": "#4A4A63",
+        "dash": "dot",
+        "width": 1
+       },
+       "type": "line",
+       "x0": 6.0,
+       "x1": 6.0,
+       "xref": "x2",
+       "y0": 0,
+       "y1": 1,
+       "yref": "y2 domain"
+      }
+     ],
+     "title": {
+      "text": "t = 6 s"
+     }
+    },
+    "name": "6"
+   },
+   {
+    "data": [
+     {
+      "base": [
+       0.0,
+       0.0,
+       4.0,
+       4.0,
+       4.0,
+       4.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0
+      ],
+      "hoverinfo": "text",
+      "hovertext": [
+       "A: 0–4 s",
+       "A: 0–4 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "C: 5–11 s",
+       "C: 5–11 s",
+       "D: 5–8 s",
+       "E: 5–7 s"
+      ],
+      "insidetextanchor": "middle",
+      "marker": {
+       "color": "#257de0",
+       "line": {
+        "color": [
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#17172A"
+        ],
+        "width": [
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         3
+        ]
+       }
+      },
+      "orientation": "h",
+      "showlegend": false,
+      "text": [
+       "A",
+       "A",
+       "B",
+       "B",
+       "B",
+       "B",
+       "C",
+       "C",
+       "D",
+       "E"
+      ],
+      "textfont": {
+       "color": "#17172A",
+       "family": "\"Source Code Pro\", monospace"
+      },
+      "textposition": "inside",
+      "x": [
+       4.0,
+       4.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       2.0,
+       2.0,
+       2.0,
+       2.0
+      ],
+      "y": [
+       "GPU 0",
+       "GPU 1",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3"
+      ],
+      "type": "bar"
+     },
+     {
+      "base": [
+       7.0,
+       7.0,
+       6.0,
+       6.0,
+       6.0,
+       6.0,
+       0.0,
+       0.0,
+       0.0,
+       2.0
+      ],
+      "hoverinfo": "text",
+      "hovertext": [
+       "A: 7–11 s",
+       "A: 7–11 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "C: 0–6 s",
+       "C: 0–6 s",
+       "D: 0–3 s",
+       "E: 2–4 s"
+      ],
+      "insidetextanchor": "middle",
+      "marker": {
+       "color": "#ee7fac",
+       "line": {
+        "color": [
+         "#17172A",
+         "#17172A",
+         "#17172A",
+         "#17172A",
+         "#17172A",
+         "#17172A",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF"
+        ],
+        "width": [
+         3,
+         3,
+         3,
+         3,
+         3,
+         3,
+         1,
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      "orientation": "h",
+      "showlegend": false,
+      "text": [
+       "",
+       "",
+       "B",
+       "B",
+       "B",
+       "B",
+       "C",
+       "C",
+       "D",
+       "E"
+      ],
+      "textfont": {
+       "color": "#17172A",
+       "family": "\"Source Code Pro\", monospace"
+      },
+      "textposition": "inside",
+      "x": [
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       6.0,
+       6.0,
+       3.0,
+       2.0
+      ],
+      "y": [
+       "GPU 0",
+       "GPU 1",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3",
+       "GPU 1",
+       "GPU 2",
+       "GPU 0",
+       "GPU 3"
+      ],
+      "type": "bar"
+     }
+    ],
+    "layout": {
+     "shapes": [
+      {
+       "line": {
+        "color": "#4A4A63",
+        "dash": "dot",
+        "width": 1
+       },
+       "type": "line",
+       "x0": 7.0,
+       "x1": 7.0,
+       "xref": "x",
+       "y0": 0,
+       "y1": 1,
+       "yref": "y domain"
+      },
+      {
+       "line": {
+        "color": "#4A4A63",
+        "dash": "dot",
+        "width": 1
+       },
+       "type": "line",
+       "x0": 7.0,
+       "x1": 7.0,
+       "xref": "x2",
+       "y0": 0,
+       "y1": 1,
+       "yref": "y2 domain"
+      }
+     ],
+     "title": {
+      "text": "t = 7 s"
+     }
+    },
+    "name": "7"
+   },
+   {
+    "data": [
+     {
+      "base": [
+       0.0,
+       0.0,
+       4.0,
+       4.0,
+       4.0,
+       4.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0
+      ],
+      "hoverinfo": "text",
+      "hovertext": [
+       "A: 0–4 s",
+       "A: 0–4 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "C: 5–11 s",
+       "C: 5–11 s",
+       "D: 5–8 s",
+       "E: 5–7 s"
+      ],
+      "insidetextanchor": "middle",
+      "marker": {
+       "color": "#257de0",
+       "line": {
+        "color": [
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#17172A",
+         "#FFFFFF"
+        ],
+        "width": [
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         3,
+         1
+        ]
+       }
+      },
+      "orientation": "h",
+      "showlegend": false,
+      "text": [
+       "A",
+       "A",
+       "B",
+       "B",
+       "B",
+       "B",
+       "C",
+       "C",
+       "D",
+       "E"
+      ],
+      "textfont": {
+       "color": "#17172A",
+       "family": "\"Source Code Pro\", monospace"
+      },
+      "textposition": "inside",
+      "x": [
+       4.0,
+       4.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       3.0,
+       3.0,
+       3.0,
+       2.0
+      ],
+      "y": [
+       "GPU 0",
+       "GPU 1",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3"
+      ],
+      "type": "bar"
+     },
+     {
+      "base": [
+       7.0,
+       7.0,
+       6.0,
+       6.0,
+       6.0,
+       6.0,
+       0.0,
+       0.0,
+       0.0,
+       2.0
+      ],
+      "hoverinfo": "text",
+      "hovertext": [
+       "A: 7–11 s",
+       "A: 7–11 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "C: 0–6 s",
+       "C: 0–6 s",
+       "D: 0–3 s",
+       "E: 2–4 s"
+      ],
+      "insidetextanchor": "middle",
+      "marker": {
+       "color": "#ee7fac",
+       "line": {
+        "color": [
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF"
+        ],
+        "width": [
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      "orientation": "h",
+      "showlegend": false,
+      "text": [
+       "A",
+       "A",
+       "B",
+       "B",
+       "B",
+       "B",
+       "C",
+       "C",
+       "D",
+       "E"
+      ],
+      "textfont": {
+       "color": "#17172A",
+       "family": "\"Source Code Pro\", monospace"
+      },
+      "textposition": "inside",
+      "x": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       6.0,
+       6.0,
+       3.0,
+       2.0
+      ],
+      "y": [
+       "GPU 0",
+       "GPU 1",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3",
+       "GPU 1",
+       "GPU 2",
+       "GPU 0",
+       "GPU 3"
+      ],
+      "type": "bar"
+     }
+    ],
+    "layout": {
+     "shapes": [
+      {
+       "line": {
+        "color": "#4A4A63",
+        "dash": "dot",
+        "width": 1
+       },
+       "type": "line",
+       "x0": 8.0,
+       "x1": 8.0,
+       "xref": "x",
+       "y0": 0,
+       "y1": 1,
+       "yref": "y domain"
+      },
+      {
+       "line": {
+        "color": "#4A4A63",
+        "dash": "dot",
+        "width": 1
+       },
+       "type": "line",
+       "x0": 8.0,
+       "x1": 8.0,
+       "xref": "x2",
+       "y0": 0,
+       "y1": 1,
+       "yref": "y2 domain"
+      }
+     ],
+     "title": {
+      "text": "t = 8 s"
+     }
+    },
+    "name": "8"
+   },
+   {
+    "data": [
+     {
+      "base": [
+       0.0,
+       0.0,
+       4.0,
+       4.0,
+       4.0,
+       4.0,
+       5.0,
+       5.0,
+       5.0,
+       5.0
+      ],
+      "hoverinfo": "text",
+      "hovertext": [
+       "A: 0–4 s",
+       "A: 0–4 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "B: 4–5 s",
+       "C: 5–11 s",
+       "C: 5–11 s",
+       "D: 5–8 s",
+       "E: 5–7 s"
+      ],
+      "insidetextanchor": "middle",
+      "marker": {
+       "color": "#257de0",
+       "line": {
+        "color": [
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#17172A",
+         "#17172A",
+         "#FFFFFF",
+         "#FFFFFF"
+        ],
+        "width": [
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         3,
+         3,
+         1,
+         1
+        ]
+       }
+      },
+      "orientation": "h",
+      "showlegend": false,
+      "text": [
+       "A",
+       "A",
+       "B",
+       "B",
+       "B",
+       "B",
+       "C",
+       "C",
+       "D",
+       "E"
+      ],
+      "textfont": {
+       "color": "#17172A",
+       "family": "\"Source Code Pro\", monospace"
+      },
+      "textposition": "inside",
+      "x": [
+       4.0,
+       4.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       6.0,
+       6.0,
+       3.0,
+       2.0
+      ],
+      "y": [
+       "GPU 0",
+       "GPU 1",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3"
+      ],
+      "type": "bar"
+     },
+     {
+      "base": [
+       7.0,
+       7.0,
+       6.0,
+       6.0,
+       6.0,
+       6.0,
+       0.0,
+       0.0,
+       0.0,
+       2.0
+      ],
+      "hoverinfo": "text",
+      "hovertext": [
+       "A: 7–11 s",
+       "A: 7–11 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "B: 6–7 s",
+       "C: 0–6 s",
+       "C: 0–6 s",
+       "D: 0–3 s",
+       "E: 2–4 s"
+      ],
+      "insidetextanchor": "middle",
+      "marker": {
+       "color": "#ee7fac",
+       "line": {
+        "color": [
+         "#17172A",
+         "#17172A",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF",
+         "#FFFFFF"
+        ],
+        "width": [
+         3,
+         3,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1
+        ]
+       }
+      },
+      "orientation": "h",
+      "showlegend": false,
+      "text": [
+       "A",
+       "A",
+       "B",
+       "B",
+       "B",
+       "B",
+       "C",
+       "C",
+       "D",
+       "E"
+      ],
+      "textfont": {
+       "color": "#17172A",
+       "family": "\"Source Code Pro\", monospace"
+      },
+      "textposition": "inside",
+      "x": [
+       4.0,
+       4.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       6.0,
+       6.0,
+       3.0,
+       2.0
+      ],
+      "y": [
+       "GPU 0",
+       "GPU 1",
+       "GPU 0",
+       "GPU 1",
+       "GPU 2",
+       "GPU 3",
+       "GPU 1",
+       "GPU 2",
+       "GPU 0",
+       "GPU 3"
+      ],
+      "type": "bar"
+     }
+    ],
+    "layout": {
+     "shapes": [
+      {
+       "line": {
+        "color": "#4A4A63",
+        "dash": "dot",
+        "width": 1
+       },
+       "type": "line",
+       "x0": 11.0,
+       "x1": 11.0,
+       "xref": "x",
+       "y0": 0,
+       "y1": 1,
+       "yref": "y domain"
+      },
+      {
+       "line": {
+        "color": "#4A4A63",
+        "dash": "dot",
+        "width": 1
+       },
+       "type": "line",
+       "x0": 11.0,
+       "x1": 11.0,
+       "xref": "x2",
+       "y0": 0,
+       "y1": 1,
+       "yref": "y2 domain"
+      }
+     ],
+     "title": {
+      "text": "t = 11 s"
+     }
+    },
+    "name": "11"
+   }
+  ]
+ },
+ "times": [
+  "0",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "11"
+ ],
+ "heads": [
+  "t = 0 s",
+  "t = 2 s",
+  "t = 3 s",
+  "t = 4 s",
+  "t = 5 s",
+  "t = 6 s",
+  "t = 7 s",
+  "t = 8 s",
+  "t = 11 s"
+ ],
+ "captions": [
+  [
+   "FIFO: t = 0 s: A arrives (needs 2 GPUs).",
+   "FIFO: t = 0 s: B arrives (needs 4 GPUs).",
+   "FIFO: t = 0 s: C arrives (needs 2 GPUs).",
+   "FIFO: t = 0 s: D arrives (needs 1 GPU).",
+   "FIFO: t = 0 s: A starts on GPU 0+1.",
+   "PBF (ours): t = 0 s: A arrives (needs 2 GPUs).",
+   "PBF (ours): t = 0 s: B arrives (needs 4 GPUs).",
+   "PBF (ours): t = 0 s: C arrives (needs 2 GPUs).",
+   "PBF (ours): t = 0 s: D arrives (needs 1 GPU).",
+   "PBF (ours): t = 0 s: D starts on GPU 0.",
+   "PBF (ours): t = 0 s: C starts on GPU 1+2.",
+   "PBF (ours): C started ahead of B, which was ahead of it in the queue."
+  ],
+  [
+   "FIFO: t = 2 s: E arrives (needs 1 GPU).",
+   "PBF (ours): t = 2 s: E arrives (needs 1 GPU).",
+   "PBF (ours): t = 2 s: E starts on GPU 3."
+  ],
+  [
+   "PBF (ours): t = 3 s: D finishes."
+  ],
+  [
+   "FIFO: t = 4 s: A finishes.",
+   "FIFO: t = 4 s: B starts on GPU 0+1+2+3.",
+   "PBF (ours): t = 4 s: E finishes."
+  ],
+  [
+   "FIFO: t = 5 s: B finishes.",
+   "FIFO: t = 5 s: C starts on GPU 0+1.",
+   "FIFO: t = 5 s: D starts on GPU 2.",
+   "FIFO: t = 5 s: E starts on GPU 3."
+  ],
+  [
+   "PBF (ours): t = 6 s: C finishes.",
+   "PBF (ours): t = 6 s: B starts on GPU 0+1+2+3.",
+   "PBF (ours): B was reserved for t = 3 s and started 3 s later."
+  ],
+  [
+   "FIFO: t = 7 s: E finishes.",
+   "PBF (ours): t = 7 s: B finishes.",
+   "PBF (ours): t = 7 s: A starts on GPU 0+1.",
+   "PBF (ours): A was reserved for t = 7 s and started 0 s later."
+  ],
+  [
+   "FIFO: t = 8 s: D finishes."
+  ],
+  [
+   "FIFO: t = 11 s: C finishes.",
+   "PBF (ours): t = 11 s: A finishes."
+  ]
+ ],
+ "tables": [
+  {
+   "title": "FIFO",
+   "table": {
+    "key": "compare_fifo",
+    "columns": [
+     {
+      "name": "Job",
+      "numeric": false,
+      "code": true
+     },
+     {
+      "name": "GPUs",
+      "numeric": false,
+      "code": false
+     },
+     {
+      "name": "Arrived (s)",
+      "numeric": true,
+      "code": false
+     },
+     {
+      "name": "Started (s)",
+      "numeric": true,
+      "code": false
+     },
+     {
+      "name": "Finished (s)",
+      "numeric": true,
+      "code": false
+     }
+    ],
+    "rows": [
+     [
+      "A",
+      "0+1",
+      "0.00",
+      "0.00",
+      "4.00"
+     ],
+     [
+      "B",
+      "0+1+2+3",
+      "0.00",
+      "4.00",
+      "5.00"
+     ],
+     [
+      "C",
+      "0+1",
+      "0.00",
+      "5.00",
+      "11.00"
+     ],
+     [
+      "D",
+      "2",
+      "0.00",
+      "5.00",
+      "8.00"
+     ],
+     [
+      "E",
+      "3",
+      "2.00",
+      "5.00",
+      "7.00"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "PBF (ours)",
+   "table": {
+    "key": "compare_pbf",
+    "columns": [
+     {
+      "name": "Job",
+      "numeric": false,
+      "code": true
+     },
+     {
+      "name": "GPUs",
+      "numeric": false,
+      "code": false
+     },
+     {
+      "name": "Arrived (s)",
+      "numeric": true,
+      "code": false
+     },
+     {
+      "name": "Started (s)",
+      "numeric": true,
+      "code": false
+     },
+     {
+      "name": "Finished (s)",
+      "numeric": true,
+      "code": false
+     }
+    ],
+    "rows": [
+     [
+      "A",
+      "0+1",
+      "0.00",
+      "7.00",
+      "11.00"
+     ],
+     [
+      "B",
+      "0+1+2+3",
+      "0.00",
+      "6.00",
+      "7.00"
+     ],
+     [
+      "C",
+      "1+2",
+      "0.00",
+      "0.00",
+      "6.00"
+     ],
+     [
+      "D",
+      "0",
+      "0.00",
+      "0.00",
+      "3.00"
+     ],
+     [
+      "E",
+      "3",
+      "2.00",
+      "2.00",
+      "4.00"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "doc_title": "GPU cluster scheduling simulator",
+ "title": "GPU cluster scheduling simulator",
+ "problem": {
+  "lead": null,
+  "text": "Deep-learning jobs wait in a queue for shared GPUs, and the gang rule holds: a job starts only when all its GPUs are free at once. The scheduler decides which job starts next, and that choice changes how long every job waits. This project compares scheduling policies in a simulator, on a real cluster trace and on real GPUs."
+ },
+ "link": {
+  "to": "/schedulers",
+  "text": "See how each scheduler works"
+ },
+ "cards": [
+  {
+   "key": "fair",
+   "kind": "highlight",
+   "title": "Main measured result",
+   "label": {
+    "id": "measured",
+    "words": "Measured on real GPUs"
+   },
+   "body": [
+    {
+     "lead": null,
+     "text": "lower avg JCT on 10 of 10 seeds (sign test p = 0.002)"
+    }
+   ],
+   "tables": [],
+   "chart": null,
+   "limits": "Limits: 30 synthetic jobs per seed from 8 model/batch combinations, 2 GPUs, one machine"
+  },
+  {
+   "key": "helios",
+   "kind": "card",
+   "title": "Result on the Helios trace",
+   "label": {
+    "id": "helios",
+    "words": "Simulated on real trace (Helios)"
+   },
+   "body": [
+    {
+     "lead": null,
+     "text": "Kueue-style BestEffortFIFO had lower avg JCT than PBF in 4 of 4 test months"
+    }
+   ],
+   "tables": [],
+   "chart": null,
+   "limits": "Limits: one cluster; the interval is too narrow (jobs are not independent)"
+  },
+  {
+   "key": "conclusion",
+   "kind": "note",
+   "title": null,
+   "label": null,
+   "body": [
+    {
+     "lead": "Conclusion: open.",
+     "text": "Two results point in opposite directions: the lab (PBF beats BestEffortFIFO) and Helios (BestEffortFIFO beats PBF) disagree. A likely explanation is prediction quality, but this was not tested; it is a hypothesis."
+    }
+   ],
+   "tables": [],
+   "chart": null,
+   "limits": null
+  }
+ ],
+ "nav": [
+  {
+   "to": "/schedulers",
+   "title": "How schedulers work",
+   "text": "Step through each policy on a small example."
+  },
+  {
+   "to": "/lab",
+   "title": "Lab results",
+   "text": "The fair rerun on real GPUs, then the first lab run."
+  },
+  {
+   "to": null,
+   "title": "Findings and limits",
+   "text": "What the project can and cannot claim. Coming in phase two."
+  }
+ ]
+}

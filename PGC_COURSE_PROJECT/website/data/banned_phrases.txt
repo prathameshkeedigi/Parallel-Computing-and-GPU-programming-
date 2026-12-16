@@ -1,0 +1,3 @@
+# regex, case-insensitive (WG9). "Kueue" must be "Kueue-style" (R30).
+\bKueue\b(?!-style)
+beats industry

@@ -1,0 +1,6 @@
+1 error in 2.93s
+ FAIL  src/sim.test.ts [ src/sim.test.ts ]
+Error: Failed to resolve import "./sim" from "src/sim.test.ts". Does the file exist?
+ FAIL  src/pages/Simulator.test.tsx [ src/pages/Simulator.test.tsx ]
+Error: Failed to resolve import "../fixtures/setup.json" from "src/pages/Simulator.test.tsx". Does the file exist?
+      Tests  6 passed (6)

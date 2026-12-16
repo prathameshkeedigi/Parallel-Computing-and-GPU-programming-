@@ -1,0 +1,6 @@
+id,arrival,ngpu,duration,user
+A,0,2,4,user_A
+B,0,4,1,user_B
+C,0,2,6,user_C
+D,0,1,3,user_D
+E,2,1,2,user_E

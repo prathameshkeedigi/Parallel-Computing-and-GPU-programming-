@@ -1,0 +1,717 @@
+{
+ "layout": {
+  "home@1440": {
+   "page_width": 980,
+   "lefts": [
+    380
+   ],
+   "text_not_left": 0,
+   "numeric_cells": 0,
+   "numeric_not_right": 0,
+   "card_padding": [
+    "24px/24px"
+   ],
+   "gaps_between_blocks": [
+    24,
+    18,
+    18,
+    24,
+    24,
+    24
+   ],
+   "min_font_px": 14,
+   "min_weight": 400,
+   "body_font_px": [
+    "16px"
+   ],
+   "max_chars_per_line": 65,
+   "tables": 0,
+   "tables_without_tabular_nums": 0,
+   "id_seed_fonts": [],
+   "buttons": 0,
+   "buttons_under_44": [],
+   "controls_under_44": [],
+   "under_24": 0,
+   "wrapped_button_labels": [],
+   "outside_right_edge": [],
+   "page_sideways_scroll": 0
+  },
+  "home@1024": {
+   "page_width": 564,
+   "lefts": [
+    380
+   ],
+   "text_not_left": 0,
+   "numeric_cells": 0,
+   "numeric_not_right": 0,
+   "card_padding": [
+    "24px/24px"
+   ],
+   "gaps_between_blocks": [
+    24,
+    18,
+    18,
+    24,
+    24,
+    24
+   ],
+   "min_font_px": 14,
+   "min_weight": 400,
+   "body_font_px": [
+    "16px"
+   ],
+   "max_chars_per_line": 65,
+   "tables": 0,
+   "tables_without_tabular_nums": 0,
+   "id_seed_fonts": [],
+   "buttons": 0,
+   "buttons_under_44": [],
+   "controls_under_44": [],
+   "under_24": 0,
+   "wrapped_button_labels": [],
+   "outside_right_edge": [],
+   "page_sideways_scroll": 0
+  },
+  "home@768": {
+   "page_width": 736,
+   "lefts": [
+    16
+   ],
+   "text_not_left": 0,
+   "numeric_cells": 0,
+   "numeric_not_right": 0,
+   "card_padding": [
+    "24px/24px"
+   ],
+   "gaps_between_blocks": [
+    24,
+    18,
+    18,
+    24,
+    24,
+    24
+   ],
+   "min_font_px": 14,
+   "min_weight": 400,
+   "body_font_px": [
+    "16px"
+   ],
+   "max_chars_per_line": 65,
+   "tables": 0,
+   "tables_without_tabular_nums": 0,
+   "id_seed_fonts": [],
+   "buttons": 0,
+   "buttons_under_44": [],
+   "controls_under_44": [],
+   "under_24": 0,
+   "wrapped_button_labels": [],
+   "outside_right_edge": [],
+   "page_sideways_scroll": 0
+  },
+  "home@390": {
+   "page_width": 358,
+   "lefts": [
+    16
+   ],
+   "text_not_left": 0,
+   "numeric_cells": 0,
+   "numeric_not_right": 0,
+   "card_padding": [
+    "24px/24px"
+   ],
+   "gaps_between_blocks": [
+    24,
+    18,
+    18,
+    24,
+    24,
+    24
+   ],
+   "min_font_px": 14,
+   "min_weight": 400,
+   "body_font_px": [
+    "16px"
+   ],
+   "max_chars_per_line": 46,
+   "tables": 0,
+   "tables_without_tabular_nums": 0,
+   "id_seed_fonts": [],
+   "buttons": 0,
+   "buttons_under_44": [],
+   "controls_under_44": [],
+   "under_24": 0,
+   "wrapped_button_labels": [],
+   "outside_right_edge": [],
+   "page_sideways_scroll": 0
+  },
+  "schedulers@1440": {
+   "page_width": 980,
+   "lefts": [
+    380
+   ],
+   "text_not_left": 0,
+   "numeric_cells": 38,
+   "numeric_not_right": 0,
+   "card_padding": [
+    "24px/24px"
+   ],
+   "gaps_between_blocks": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "min_font_px": 14,
+   "min_weight": 400,
+   "body_font_px": [
+    "16px"
+   ],
+   "max_chars_per_line": 67,
+   "tables": 3,
+   "tables_without_tabular_nums": 0,
+   "id_seed_fonts": [
+    "\"Source Code Pro\", monospace"
+   ],
+   "buttons": 9,
+   "buttons_under_44": [],
+   "controls_under_44": [],
+   "under_24": 0,
+   "wrapped_button_labels": [],
+   "outside_right_edge": [],
+   "page_sideways_scroll": 0
+  },
+  "schedulers@1024": {
+   "page_width": 564,
+   "lefts": [
+    380
+   ],
+   "text_not_left": 0,
+   "numeric_cells": 38,
+   "numeric_not_right": 0,
+   "card_padding": [
+    "24px/24px"
+   ],
+   "gaps_between_blocks": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "min_font_px": 14,
+   "min_weight": 400,
+   "body_font_px": [
+    "16px"
+   ],
+   "max_chars_per_line": 67,
+   "tables": 3,
+   "tables_without_tabular_nums": 0,
+   "id_seed_fonts": [
+    "\"Source Code Pro\", monospace"
+   ],
+   "buttons": 10,
+   "buttons_under_44": [],
+   "controls_under_44": [],
+   "under_24": 1,
+   "wrapped_button_labels": [],
+   "outside_right_edge": [],
+   "page_sideways_scroll": 0
+  },
+  "schedulers@768": {
+   "page_width": 736,
+   "lefts": [
+    16
+   ],
+   "text_not_left": 0,
+   "numeric_cells": 38,
+   "numeric_not_right": 0,
+   "card_padding": [
+    "24px/24px"
+   ],
+   "gaps_between_blocks": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "min_font_px": 14,
+   "min_weight": 400,
+   "body_font_px": [
+    "16px"
+   ],
+   "max_chars_per_line": 67,
+   "tables": 3,
+   "tables_without_tabular_nums": 0,
+   "id_seed_fonts": [
+    "\"Source Code Pro\", monospace"
+   ],
+   "buttons": 9,
+   "buttons_under_44": [],
+   "controls_under_44": [],
+   "under_24": 0,
+   "wrapped_button_labels": [],
+   "outside_right_edge": [],
+   "page_sideways_scroll": 0
+  },
+  "schedulers@390": {
+   "page_width": 358,
+   "lefts": [
+    16
+   ],
+   "text_not_left": 0,
+   "numeric_cells": 38,
+   "numeric_not_right": 0,
+   "card_padding": [
+    "24px/24px"
+   ],
+   "gaps_between_blocks": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "min_font_px": 14,
+   "min_weight": 400,
+   "body_font_px": [
+    "16px"
+   ],
+   "max_chars_per_line": 39,
+   "tables": 3,
+   "tables_without_tabular_nums": 0,
+   "id_seed_fonts": [
+    "\"Source Code Pro\", monospace"
+   ],
+   "buttons": 10,
+   "buttons_under_44": [],
+   "controls_under_44": [],
+   "under_24": 1,
+   "wrapped_button_labels": [],
+   "outside_right_edge": [],
+   "page_sideways_scroll": 1
+  },
+  "lab@1440": {
+   "page_width": 980,
+   "lefts": [
+    380
+   ],
+   "text_not_left": 0,
+   "numeric_cells": 22,
+   "numeric_not_right": 0,
+   "card_padding": [
+    "24px/24px"
+   ],
+   "gaps_between_blocks": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24
+   ],
+   "min_font_px": 14,
+   "min_weight": 400,
+   "body_font_px": [
+    "16px",
+    "14px"
+   ],
+   "max_chars_per_line": 52,
+   "tables": 3,
+   "tables_without_tabular_nums": 0,
+   "id_seed_fonts": [],
+   "buttons": 2,
+   "buttons_under_44": [],
+   "controls_under_44": [],
+   "under_24": 0,
+   "wrapped_button_labels": [],
+   "outside_right_edge": [],
+   "page_sideways_scroll": 0
+  },
+  "lab@1024": {
+   "page_width": 564,
+   "lefts": [
+    380
+   ],
+   "text_not_left": 0,
+   "numeric_cells": 22,
+   "numeric_not_right": 0,
+   "card_padding": [
+    "24px/24px"
+   ],
+   "gaps_between_blocks": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24
+   ],
+   "min_font_px": 14,
+   "min_weight": 400,
+   "body_font_px": [
+    "16px",
+    "14px"
+   ],
+   "max_chars_per_line": 52,
+   "tables": 3,
+   "tables_without_tabular_nums": 0,
+   "id_seed_fonts": [],
+   "buttons": 2,
+   "buttons_under_44": [],
+   "controls_under_44": [],
+   "under_24": 0,
+   "wrapped_button_labels": [],
+   "outside_right_edge": [],
+   "page_sideways_scroll": 0
+  },
+  "lab@768": {
+   "page_width": 736,
+   "lefts": [
+    16
+   ],
+   "text_not_left": 0,
+   "numeric_cells": 22,
+   "numeric_not_right": 0,
+   "card_padding": [
+    "24px/24px"
+   ],
+   "gaps_between_blocks": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24
+   ],
+   "min_font_px": 14,
+   "min_weight": 400,
+   "body_font_px": [
+    "16px",
+    "14px"
+   ],
+   "max_chars_per_line": 52,
+   "tables": 3,
+   "tables_without_tabular_nums": 0,
+   "id_seed_fonts": [],
+   "buttons": 2,
+   "buttons_under_44": [],
+   "controls_under_44": [],
+   "under_24": 0,
+   "wrapped_button_labels": [],
+   "outside_right_edge": [],
+   "page_sideways_scroll": 0
+  },
+  "lab@390": {
+   "page_width": 358,
+   "lefts": [
+    16
+   ],
+   "text_not_left": 0,
+   "numeric_cells": 22,
+   "numeric_not_right": 0,
+   "card_padding": [
+    "24px/24px"
+   ],
+   "gaps_between_blocks": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24
+   ],
+   "min_font_px": 14,
+   "min_weight": 400,
+   "body_font_px": [
+    "16px",
+    "14px"
+   ],
+   "max_chars_per_line": 47,
+   "tables": 3,
+   "tables_without_tabular_nums": 0,
+   "id_seed_fonts": [],
+   "buttons": 2,
+   "buttons_under_44": [],
+   "controls_under_44": [],
+   "under_24": 0,
+   "wrapped_button_labels": [],
+   "outside_right_edge": [],
+   "page_sideways_scroll": 0
+  }
+ },
+ "focus": {
+  "home": [
+   {
+    "tag": "A",
+    "text": "home\n\nHome",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "none"
+   },
+   {
+    "tag": "A",
+    "text": "play_circle\n\nHow schedulers wo",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "none"
+   },
+   {
+    "tag": "A",
+    "text": "memory\n\nLab results",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "none"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "Deploy",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "rgba(38, 39, 48, 0.2) 0px 0px 0px 3.2px"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "Main menu",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "rgba(38, 39, 48, 0.2) 0px 0px 0px 3.2px"
+   },
+   {
+    "tag": "SECTION",
+    "text": "GPU cluster scheduling simulat",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "none"
+   },
+   {
+    "tag": "A",
+    "text": "Link to heading",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "rgba(67, 56, 202, 0.5) 0px 0px 0px 3.2px"
+   },
+   {
+    "tag": "A",
+    "text": "play_circle\n\nSee how each sche",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "none"
+   },
+   {
+    "tag": "A",
+    "text": "Link to heading",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "rgba(67, 56, 202, 0.5) 0px 0px 0px 3.2px"
+   },
+   {
+    "tag": "A",
+    "text": "Link to heading",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "rgba(67, 56, 202, 0.5) 0px 0px 0px 3.2px"
+   },
+   {
+    "tag": "A",
+    "text": "arrow_forward\n\nOpen",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "none"
+   },
+   {
+    "tag": "A",
+    "text": "arrow_forward\n\nOpen",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "none"
+   }
+  ],
+  "schedulers": [
+   {
+    "tag": "A",
+    "text": "home\n\nHome",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "none"
+   },
+   {
+    "tag": "A",
+    "text": "play_circle\n\nHow schedulers wo",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "none"
+   },
+   {
+    "tag": "A",
+    "text": "memory\n\nLab results",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "none"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "Deploy",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "rgba(38, 39, 48, 0.2) 0px 0px 0px 3.2px"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "Main menu",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "rgba(38, 39, 48, 0.2) 0px 0px 0px 3.2px"
+   },
+   {
+    "tag": "SECTION",
+    "text": "How the schedulers work\nThe ex",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "none"
+   },
+   {
+    "tag": "A",
+    "text": "Link to heading",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "rgba(67, 56, 202, 0.5) 0px 0px 0px 3.2px"
+   },
+   {
+    "tag": "A",
+    "text": "Link to heading",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "rgba(67, 56, 202, 0.5) 0px 0px 0px 3.2px"
+   },
+   {
+    "tag": "INPUT",
+    "text": "Show the upper bound (SJF and ",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "none"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "FIFO",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "none"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "chevron_right\n\nNext",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "rgba(67, 56, 202, 0.5) 0px 0px 0px 3.2px"
+   },
+   {
+    "tag": "SUMMARY",
+    "text": "keyboard_arrow_right\n\nTable vi",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "rgba(67, 56, 202, 0.5) 0px 0px 0px 3.2px"
+   }
+  ],
+  "lab": [
+   {
+    "tag": "A",
+    "text": "home\n\nHome",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "none"
+   },
+   {
+    "tag": "A",
+    "text": "play_circle\n\nHow schedulers wo",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "none"
+   },
+   {
+    "tag": "A",
+    "text": "memory\n\nLab results",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "none"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "Stop",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "rgba(38, 39, 48, 0.2) 0px 0px 0px 3.2px"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "Deploy",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "rgba(38, 39, 48, 0.2) 0px 0px 0px 3.2px"
+   },
+   {
+    "tag": "BUTTON",
+    "text": "Main menu",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "rgba(38, 39, 48, 0.2) 0px 0px 0px 3.2px"
+   },
+   {
+    "tag": "SECTION",
+    "text": "Lab results on real GPUs\n\nThe ",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "none"
+   },
+   {
+    "tag": "A",
+    "text": "Link to heading",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "rgba(67, 56, 202, 0.5) 0px 0px 0px 3.2px"
+   },
+   {
+    "tag": "A",
+    "text": "Link to heading",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "rgba(67, 56, 202, 0.5) 0px 0px 0px 3.2px"
+   },
+   {
+    "tag": "A",
+    "text": "Link to heading",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "rgba(67, 56, 202, 0.5) 0px 0px 0px 3.2px"
+   },
+   {
+    "tag": "A",
+    "text": "Link to heading",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "rgba(67, 56, 202, 0.5) 0px 0px 0px 3.2px"
+   },
+   {
+    "tag": "A",
+    "text": "Link to heading",
+    "visible": true,
+    "outline": "solid 2px",
+    "shadow": "rgba(67, 56, 202, 0.5) 0px 0px 0px 3.2px"
+   }
+  ]
+ },
+ "A7": {
+  "slider_at_load": 0,
+  "slider_after_4s": 0,
+  "caption_changed_on_next": true,
+  "slider_after_next": 1,
+  "caption_back_on_previous": true,
+  "slider_after_play": 6,
+  "slider_3s_later": 6
+ },
+ "A8": {
+  "fps_idle": 60.5,
+  "fps_during_play": 53.2
+ }
+}

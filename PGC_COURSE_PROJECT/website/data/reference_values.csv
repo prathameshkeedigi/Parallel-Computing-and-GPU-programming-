@@ -1,0 +1,10 @@
+id,value,unit,source_file,source_line,note
+P12_FIFO,64702,s,simulator/RESULTS_v3.md,26,P12 Table 3 (published value; not our run)
+P12_SJF,21095,s,simulator/RESULTS_v3.md,26,P12 Table 3 (published value; not our run)
+P12_QSSF,18349,s,simulator/RESULTS_v3.md,26,P12 Table 3 (published value; not our run)
+AGEING_PBF,44120,s,simulator/RESULTS_v3.md,78,script not saved; cannot be re-run
+ISOLATION_UNDER,15793,s,simulator/RESULTS_v3.md,89,script not saved; cannot be re-run
+TESTS_SIM,83,tests,README.md,54,run 2026-12-16
+TESTS_SIM_BLIND,69,tests,README.md,54,run 2026-12-16
+TESTS_LAB,52,tests,README.md,55,run 2026-12-16
+TESTS_LAB_BLIND,63,tests,README.md,55,run 2026-12-16

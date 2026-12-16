@@ -1,0 +1,90 @@
+{
+ "n_gpus": 4,
+ "records": [
+  {
+   "id": "A",
+   "user": "user_A",
+   "arrival": 0.0,
+   "start": 0.0,
+   "end": 4.0,
+   "ngpu": 2,
+   "gpus": [
+    0,
+    1
+   ],
+   "pred": 4.0,
+   "dur": 4.0,
+   "wait": 0.0,
+   "jct": 4.0
+  },
+  {
+   "id": "B",
+   "user": "user_B",
+   "arrival": 0.0,
+   "start": 4.0,
+   "end": 5.0,
+   "ngpu": 4,
+   "gpus": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "pred": 1.0,
+   "dur": 1.0,
+   "wait": 4.0,
+   "jct": 5.0
+  },
+  {
+   "id": "C",
+   "user": "user_C",
+   "arrival": 0.0,
+   "start": 5.0,
+   "end": 11.0,
+   "ngpu": 2,
+   "gpus": [
+    0,
+    1
+   ],
+   "pred": 6.0,
+   "dur": 6.0,
+   "wait": 5.0,
+   "jct": 11.0
+  },
+  {
+   "id": "D",
+   "user": "user_D",
+   "arrival": 0.0,
+   "start": 5.0,
+   "end": 8.0,
+   "ngpu": 1,
+   "gpus": [
+    2
+   ],
+   "pred": 3.0,
+   "dur": 3.0,
+   "wait": 5.0,
+   "jct": 8.0
+  },
+  {
+   "id": "E",
+   "user": "user_E",
+   "arrival": 2.0,
+   "start": 5.0,
+   "end": 7.0,
+   "ngpu": 1,
+   "gpus": [
+    3
+   ],
+   "pred": 2.0,
+   "dur": 2.0,
+   "wait": 3.0,
+   "jct": 5.0
+  }
+ ],
+ "rejected": [],
+ "means": {
+  "jct": 6.6,
+  "wait": 3.4
+ }
+}

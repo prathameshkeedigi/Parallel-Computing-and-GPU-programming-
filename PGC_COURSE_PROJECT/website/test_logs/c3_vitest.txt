@@ -1,0 +1,9 @@
+
+ RUN  v5.1.2 C:/Users/Asus/Desktop/CC_PGC/CC_PGC_labs/pgc_github/PGC_COURSE_PROJECT/website/web
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  02:08:33
+   Duration  4.02s (environment 69%, setup 13%, import 9%, tests 6%, transform 2%, worker 1%)
+

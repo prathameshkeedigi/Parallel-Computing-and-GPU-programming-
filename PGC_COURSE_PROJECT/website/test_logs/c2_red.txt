@@ -1,0 +1,667 @@
+.........................F........FFFFFFFFFFFFFFFFFFFFFFFFFFFFF          [100%]
+================================== FAILURES ===================================
+______________________ test_S1_only_simulate_takes_post _______________________
+
+    def test_S1_only_simulate_takes_post():
+        post = {r.path for r in app.routes if "POST" in (getattr(r, "methods", set()) or set())}
+        methods = {m for r in app.routes for m in getattr(r, "methods", set()) or set()}
+>       assert post == {"/api/simulate"} and methods <= {"GET", "HEAD", "POST"}, (post, methods)
+E       AssertionError: (set(), {'GET'})
+E       assert (set() == {'/api/simulate'}
+E         
+E         Extra items in the right set:
+E         '/api/simulate'
+E         Use -v to get more diff)
+
+tests\api_tests\test_api.py:235: AssertionError
+___________ test_V1_setup_lists_six_policies_with_rules_and_limits ____________
+
+    def test_V1_setup_lists_six_policies_with_rules_and_limits():
+        s = C.get("/api/setup").json()
+>       assert [p["id"] for p in s["policies"]] == list(SIX)
+                                 ^^^^^^^^^^^^^
+E       KeyError: 'policies'
+
+tests\api_tests\test_simulate.py:40: KeyError
+_________________ test_V4_records_carry_view_fields_and_means _________________
+
+    def test_V4_records_carry_view_fields_and_means():
+>       out = run(body([job(1, 0, 2, 4), job(2, 0, 4, 1), job(3, 1, 1, 2, "new_user")], "sjf"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\api_tests\test_simulate.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+b = {'servers': 1, 'gpus_per_server': 4, 'policy': 'sjf', 'jobs': [{'id': 'J1', 'user': 'u1', 'arrival': 0, 'ngpu': 2, ......d': 'J2', 'user': 'u1', 'arrival': 0, 'ngpu': 4, ...}, {'id': 'J3', 'user': 'new_user', 'arrival': 1, 'ngpu': 1, ...}]}
+
+    def run(b):
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 200
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:26: AssertionError
+__________________ test_V4_rejected_jobs_listed_with_reason ___________________
+
+    def test_V4_rejected_jobs_listed_with_reason():
+>       out = run(body([job(1, 0, 3, 2), job(2, 0, 6, 2)], servers=2, gpus=4))   # 6 GPUs: not one server, not whole servers
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\api_tests\test_simulate.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+b = {'servers': 2, 'gpus_per_server': 4, 'policy': 'fifo', 'jobs': [{'id': 'J1', 'user': 'u1', 'arrival': 0, 'ngpu': 3, ...}, {'id': 'J2', 'user': 'u1', 'arrival': 0, 'ngpu': 6, ...}]}
+
+    def run(b):
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 200
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:26: AssertionError
+________________ test_V7_api_equals_direct_simulator_run[fifo] ________________
+
+policy = 'fifo'
+
+    @pytest.mark.parametrize("policy", SIX)
+    def test_V7_api_equals_direct_simulator_run(policy):
+        rng = random.Random(7)
+        jobs = random_jobs(rng, 12)
+>       out = run(body(jobs, policy, servers=2, gpus=4))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\api_tests\test_simulate.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+b = {'servers': 2, 'gpus_per_server': 4, 'policy': 'fifo', 'jobs': [{'id': 'J0', 'user': 'c', 'arrival': 1.0, 'ngpu': 2, ....': 'J4', 'user': 'c', 'arrival': 2.0, 'ngpu': 2, ...}, {'id': 'J5', 'user': 'a', 'arrival': 4.0, 'ngpu': 1, ...}, ...]}
+
+    def run(b):
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 200
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:26: AssertionError
+________________ test_V7_api_equals_direct_simulator_run[sjf] _________________
+
+policy = 'sjf'
+
+    @pytest.mark.parametrize("policy", SIX)
+    def test_V7_api_equals_direct_simulator_run(policy):
+        rng = random.Random(7)
+        jobs = random_jobs(rng, 12)
+>       out = run(body(jobs, policy, servers=2, gpus=4))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\api_tests\test_simulate.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+b = {'servers': 2, 'gpus_per_server': 4, 'policy': 'sjf', 'jobs': [{'id': 'J0', 'user': 'c', 'arrival': 1.0, 'ngpu': 2, .....': 'J4', 'user': 'c', 'arrival': 2.0, 'ngpu': 2, ...}, {'id': 'J5', 'user': 'a', 'arrival': 4.0, 'ngpu': 1, ...}, ...]}
+
+    def run(b):
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 200
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:26: AssertionError
+______________ test_V7_api_equals_direct_simulator_run[backfill] ______________
+
+policy = 'backfill'
+
+    @pytest.mark.parametrize("policy", SIX)
+    def test_V7_api_equals_direct_simulator_run(policy):
+        rng = random.Random(7)
+        jobs = random_jobs(rng, 12)
+>       out = run(body(jobs, policy, servers=2, gpus=4))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\api_tests\test_simulate.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+b = {'servers': 2, 'gpus_per_server': 4, 'policy': 'backfill', 'jobs': [{'id': 'J0', 'user': 'c', 'arrival': 1.0, 'ngpu': ...': 'J4', 'user': 'c', 'arrival': 2.0, 'ngpu': 2, ...}, {'id': 'J5', 'user': 'a', 'arrival': 4.0, 'ngpu': 1, ...}, ...]}
+
+    def run(b):
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 200
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:26: AssertionError
+________________ test_V7_api_equals_direct_simulator_run[qssf] ________________
+
+policy = 'qssf'
+
+    @pytest.mark.parametrize("policy", SIX)
+    def test_V7_api_equals_direct_simulator_run(policy):
+        rng = random.Random(7)
+        jobs = random_jobs(rng, 12)
+>       out = run(body(jobs, policy, servers=2, gpus=4))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\api_tests\test_simulate.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+b = {'servers': 2, 'gpus_per_server': 4, 'policy': 'qssf', 'jobs': [{'id': 'J0', 'user': 'c', 'arrival': 1.0, 'ngpu': 2, ....': 'J4', 'user': 'c', 'arrival': 2.0, 'ngpu': 2, ...}, {'id': 'J5', 'user': 'a', 'arrival': 4.0, 'ngpu': 1, ...}, ...]}
+
+    def run(b):
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 200
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:26: AssertionError
+________________ test_V7_api_equals_direct_simulator_run[pbf] _________________
+
+policy = 'pbf'
+
+    @pytest.mark.parametrize("policy", SIX)
+    def test_V7_api_equals_direct_simulator_run(policy):
+        rng = random.Random(7)
+        jobs = random_jobs(rng, 12)
+>       out = run(body(jobs, policy, servers=2, gpus=4))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\api_tests\test_simulate.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+b = {'servers': 2, 'gpus_per_server': 4, 'policy': 'pbf', 'jobs': [{'id': 'J0', 'user': 'c', 'arrival': 1.0, 'ngpu': 2, .....': 'J4', 'user': 'c', 'arrival': 2.0, 'ngpu': 2, ...}, {'id': 'J5', 'user': 'a', 'arrival': 4.0, 'ngpu': 1, ...}, ...]}
+
+    def run(b):
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 200
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:26: AssertionError
+_______________ test_V7_api_equals_direct_simulator_run[befifo] _______________
+
+policy = 'befifo'
+
+    @pytest.mark.parametrize("policy", SIX)
+    def test_V7_api_equals_direct_simulator_run(policy):
+        rng = random.Random(7)
+        jobs = random_jobs(rng, 12)
+>       out = run(body(jobs, policy, servers=2, gpus=4))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\api_tests\test_simulate.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+b = {'servers': 2, 'gpus_per_server': 4, 'policy': 'befifo', 'jobs': [{'id': 'J0', 'user': 'c', 'arrival': 1.0, 'ngpu': 2,...': 'J4', 'user': 'c', 'arrival': 2.0, 'ngpu': 2, ...}, {'id': 'J5', 'user': 'a', 'arrival': 4.0, 'ngpu': 1, ...}, ...]}
+
+    def run(b):
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 200
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:26: AssertionError
+______________ test_V6_adding_a_job_never_changes_the_past[fifo] ______________
+
+policy = 'fifo'
+
+    @pytest.mark.parametrize("policy", SIX)
+    def test_V6_adding_a_job_never_changes_the_past(policy):
+        rng = random.Random(hash(policy) % 1000)
+        for case in range(25):
+            jobs = random_jobs(rng, rng.randint(2, 10))
+            servers, gpus = rng.choice([(1, 2), (1, 4), (2, 4)])
+>           before = {x["id"]: x for x in run(body(jobs, policy, servers, gpus))["records"]}
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\api_tests\test_simulate.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+b = {'servers': 1, 'gpus_per_server': 4, 'policy': 'fifo', 'jobs': [{'id': 'J0', 'user': 'b', 'arrival': 0.0, 'ngpu': 2, ....': 'J4', 'user': 'b', 'arrival': 3.0, 'ngpu': 4, ...}, {'id': 'J5', 'user': 'b', 'arrival': 6.5, 'ngpu': 1, ...}, ...]}
+
+    def run(b):
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 200
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:26: AssertionError
+______________ test_V6_adding_a_job_never_changes_the_past[sjf] _______________
+
+policy = 'sjf'
+
+    @pytest.mark.parametrize("policy", SIX)
+    def test_V6_adding_a_job_never_changes_the_past(policy):
+        rng = random.Random(hash(policy) % 1000)
+        for case in range(25):
+            jobs = random_jobs(rng, rng.randint(2, 10))
+            servers, gpus = rng.choice([(1, 2), (1, 4), (2, 4)])
+>           before = {x["id"]: x for x in run(body(jobs, policy, servers, gpus))["records"]}
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\api_tests\test_simulate.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+b = {'servers': 1, 'gpus_per_server': 2, 'policy': 'sjf', 'jobs': [{'id': 'J0', 'user': 'c', 'arrival': 0.0, 'ngpu': 3, .....': 'J4', 'user': 'c', 'arrival': 7.0, 'ngpu': 1, ...}, {'id': 'J5', 'user': 'c', 'arrival': 7.0, 'ngpu': 3, ...}, ...]}
+
+    def run(b):
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 200
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:26: AssertionError
+____________ test_V6_adding_a_job_never_changes_the_past[backfill] ____________
+
+policy = 'backfill'
+
+    @pytest.mark.parametrize("policy", SIX)
+    def test_V6_adding_a_job_never_changes_the_past(policy):
+        rng = random.Random(hash(policy) % 1000)
+        for case in range(25):
+            jobs = random_jobs(rng, rng.randint(2, 10))
+            servers, gpus = rng.choice([(1, 2), (1, 4), (2, 4)])
+>           before = {x["id"]: x for x in run(body(jobs, policy, servers, gpus))["records"]}
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\api_tests\test_simulate.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+b = {'servers': 2, 'gpus_per_server': 4, 'policy': 'backfill', 'jobs': [{'id': 'J0', 'user': 'a', 'arrival': 3.5, 'ngpu': ... {'id': 'J3', 'user': 'b', 'arrival': 4.5, 'ngpu': 2, ...}, {'id': 'J4', 'user': 'a', 'arrival': 4.5, 'ngpu': 1, ...}]}
+
+    def run(b):
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 200
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:26: AssertionError
+______________ test_V6_adding_a_job_never_changes_the_past[qssf] ______________
+
+policy = 'qssf'
+
+    @pytest.mark.parametrize("policy", SIX)
+    def test_V6_adding_a_job_never_changes_the_past(policy):
+        rng = random.Random(hash(policy) % 1000)
+        for case in range(25):
+            jobs = random_jobs(rng, rng.randint(2, 10))
+            servers, gpus = rng.choice([(1, 2), (1, 4), (2, 4)])
+>           before = {x["id"]: x for x in run(body(jobs, policy, servers, gpus))["records"]}
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\api_tests\test_simulate.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+b = {'servers': 2, 'gpus_per_server': 4, 'policy': 'qssf', 'jobs': [{'id': 'J0', 'user': 'b', 'arrival': 0.0, 'ngpu': 1, .... {'id': 'J1', 'user': 'a', 'arrival': 0.0, 'ngpu': 1, ...}, {'id': 'J2', 'user': 'b', 'arrival': 0.0, 'ngpu': 1, ...}]}
+
+    def run(b):
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 200
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:26: AssertionError
+______________ test_V6_adding_a_job_never_changes_the_past[pbf] _______________
+
+policy = 'pbf'
+
+    @pytest.mark.parametrize("policy", SIX)
+    def test_V6_adding_a_job_never_changes_the_past(policy):
+        rng = random.Random(hash(policy) % 1000)
+        for case in range(25):
+            jobs = random_jobs(rng, rng.randint(2, 10))
+            servers, gpus = rng.choice([(1, 2), (1, 4), (2, 4)])
+>           before = {x["id"]: x for x in run(body(jobs, policy, servers, gpus))["records"]}
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\api_tests\test_simulate.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+b = {'servers': 2, 'gpus_per_server': 4, 'policy': 'pbf', 'jobs': [{'id': 'J0', 'user': 'b', 'arrival': 3.5, 'ngpu': 1, .....'id': 'J4', 'user': 'a', 'arrival': 12.5, 'ngpu': 2, ...}, {'id': 'J5', 'user': 'a', 'arrival': 14.5, 'ngpu': 4, ...}]}
+
+    def run(b):
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 200
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:26: AssertionError
+_____________ test_V6_adding_a_job_never_changes_the_past[befifo] _____________
+
+policy = 'befifo'
+
+    @pytest.mark.parametrize("policy", SIX)
+    def test_V6_adding_a_job_never_changes_the_past(policy):
+        rng = random.Random(hash(policy) % 1000)
+        for case in range(25):
+            jobs = random_jobs(rng, rng.randint(2, 10))
+            servers, gpus = rng.choice([(1, 2), (1, 4), (2, 4)])
+>           before = {x["id"]: x for x in run(body(jobs, policy, servers, gpus))["records"]}
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\api_tests\test_simulate.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+b = {'servers': 2, 'gpus_per_server': 4, 'policy': 'befifo', 'jobs': [{'id': 'J0', 'user': 'c', 'arrival': 0.0, 'ngpu': 1,... {'id': 'J3', 'user': 'b', 'arrival': 1.0, 'ngpu': 3, ...}, {'id': 'J4', 'user': 'a', 'arrival': 1.0, 'ngpu': 3, ...}]}
+
+    def run(b):
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 200, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 200
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:26: AssertionError
+_________________ test_V8_bad_input_is_refused_with_422[bad0] _________________
+
+bad = {'servers': 5}
+
+    @pytest.mark.parametrize("bad", [
+        {"servers": 5}, {"servers": 0}, {"gpus_per_server": 9}, {"policy": "random"},
+        {"jobs": [job(i, 0, 1, 1) for i in range(51)]},
+        {"jobs": [job(1, 0, 1, 0)]}, {"jobs": [job(1, 0, 1, 3601)]}, {"jobs": [job(1, -1, 1, 1)]},
+        {"jobs": [job(1, 0, 0, 1)]}, {"jobs": [job(1, 0, 33, 1)]}, {"jobs": [job(1, 0, 1, 1, "u" * 21)]},
+        {"jobs": [job(1, 0, 1, 1), job(1, 1, 1, 1)]},                                         # duplicate id
+    ])
+    def test_V8_bad_input_is_refused_with_422(bad):
+        b = body([job(1, 0, 1, 1)])
+        b.update(bad)
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 422
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:104: AssertionError
+_________________ test_V8_bad_input_is_refused_with_422[bad1] _________________
+
+bad = {'servers': 0}
+
+    @pytest.mark.parametrize("bad", [
+        {"servers": 5}, {"servers": 0}, {"gpus_per_server": 9}, {"policy": "random"},
+        {"jobs": [job(i, 0, 1, 1) for i in range(51)]},
+        {"jobs": [job(1, 0, 1, 0)]}, {"jobs": [job(1, 0, 1, 3601)]}, {"jobs": [job(1, -1, 1, 1)]},
+        {"jobs": [job(1, 0, 0, 1)]}, {"jobs": [job(1, 0, 33, 1)]}, {"jobs": [job(1, 0, 1, 1, "u" * 21)]},
+        {"jobs": [job(1, 0, 1, 1), job(1, 1, 1, 1)]},                                         # duplicate id
+    ])
+    def test_V8_bad_input_is_refused_with_422(bad):
+        b = body([job(1, 0, 1, 1)])
+        b.update(bad)
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 422
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:104: AssertionError
+_________________ test_V8_bad_input_is_refused_with_422[bad2] _________________
+
+bad = {'gpus_per_server': 9}
+
+    @pytest.mark.parametrize("bad", [
+        {"servers": 5}, {"servers": 0}, {"gpus_per_server": 9}, {"policy": "random"},
+        {"jobs": [job(i, 0, 1, 1) for i in range(51)]},
+        {"jobs": [job(1, 0, 1, 0)]}, {"jobs": [job(1, 0, 1, 3601)]}, {"jobs": [job(1, -1, 1, 1)]},
+        {"jobs": [job(1, 0, 0, 1)]}, {"jobs": [job(1, 0, 33, 1)]}, {"jobs": [job(1, 0, 1, 1, "u" * 21)]},
+        {"jobs": [job(1, 0, 1, 1), job(1, 1, 1, 1)]},                                         # duplicate id
+    ])
+    def test_V8_bad_input_is_refused_with_422(bad):
+        b = body([job(1, 0, 1, 1)])
+        b.update(bad)
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 422
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:104: AssertionError
+_________________ test_V8_bad_input_is_refused_with_422[bad3] _________________
+
+bad = {'policy': 'random'}
+
+    @pytest.mark.parametrize("bad", [
+        {"servers": 5}, {"servers": 0}, {"gpus_per_server": 9}, {"policy": "random"},
+        {"jobs": [job(i, 0, 1, 1) for i in range(51)]},
+        {"jobs": [job(1, 0, 1, 0)]}, {"jobs": [job(1, 0, 1, 3601)]}, {"jobs": [job(1, -1, 1, 1)]},
+        {"jobs": [job(1, 0, 0, 1)]}, {"jobs": [job(1, 0, 33, 1)]}, {"jobs": [job(1, 0, 1, 1, "u" * 21)]},
+        {"jobs": [job(1, 0, 1, 1), job(1, 1, 1, 1)]},                                         # duplicate id
+    ])
+    def test_V8_bad_input_is_refused_with_422(bad):
+        b = body([job(1, 0, 1, 1)])
+        b.update(bad)
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 422
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:104: AssertionError
+_________________ test_V8_bad_input_is_refused_with_422[bad4] _________________
+
+bad = {'jobs': [{'id': 'J0', 'user': 'u1', 'arrival': 0, 'ngpu': 1, ...}, {'id': 'J1', 'user': 'u1', 'arrival': 0, 'ngpu': 1...id': 'J4', 'user': 'u1', 'arrival': 0, 'ngpu': 1, ...}, {'id': 'J5', 'user': 'u1', 'arrival': 0, 'ngpu': 1, ...}, ...]}
+
+    @pytest.mark.parametrize("bad", [
+        {"servers": 5}, {"servers": 0}, {"gpus_per_server": 9}, {"policy": "random"},
+        {"jobs": [job(i, 0, 1, 1) for i in range(51)]},
+        {"jobs": [job(1, 0, 1, 0)]}, {"jobs": [job(1, 0, 1, 3601)]}, {"jobs": [job(1, -1, 1, 1)]},
+        {"jobs": [job(1, 0, 0, 1)]}, {"jobs": [job(1, 0, 33, 1)]}, {"jobs": [job(1, 0, 1, 1, "u" * 21)]},
+        {"jobs": [job(1, 0, 1, 1), job(1, 1, 1, 1)]},                                         # duplicate id
+    ])
+    def test_V8_bad_input_is_refused_with_422(bad):
+        b = body([job(1, 0, 1, 1)])
+        b.update(bad)
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 422
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:104: AssertionError
+_________________ test_V8_bad_input_is_refused_with_422[bad5] _________________
+
+bad = {'jobs': [{'id': 'J1', 'user': 'u1', 'arrival': 0, 'ngpu': 1, ...}]}
+
+    @pytest.mark.parametrize("bad", [
+        {"servers": 5}, {"servers": 0}, {"gpus_per_server": 9}, {"policy": "random"},
+        {"jobs": [job(i, 0, 1, 1) for i in range(51)]},
+        {"jobs": [job(1, 0, 1, 0)]}, {"jobs": [job(1, 0, 1, 3601)]}, {"jobs": [job(1, -1, 1, 1)]},
+        {"jobs": [job(1, 0, 0, 1)]}, {"jobs": [job(1, 0, 33, 1)]}, {"jobs": [job(1, 0, 1, 1, "u" * 21)]},
+        {"jobs": [job(1, 0, 1, 1), job(1, 1, 1, 1)]},                                         # duplicate id
+    ])
+    def test_V8_bad_input_is_refused_with_422(bad):
+        b = body([job(1, 0, 1, 1)])
+        b.update(bad)
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 422
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:104: AssertionError
+_________________ test_V8_bad_input_is_refused_with_422[bad6] _________________
+
+bad = {'jobs': [{'id': 'J1', 'user': 'u1', 'arrival': 0, 'ngpu': 1, ...}]}
+
+    @pytest.mark.parametrize("bad", [
+        {"servers": 5}, {"servers": 0}, {"gpus_per_server": 9}, {"policy": "random"},
+        {"jobs": [job(i, 0, 1, 1) for i in range(51)]},
+        {"jobs": [job(1, 0, 1, 0)]}, {"jobs": [job(1, 0, 1, 3601)]}, {"jobs": [job(1, -1, 1, 1)]},
+        {"jobs": [job(1, 0, 0, 1)]}, {"jobs": [job(1, 0, 33, 1)]}, {"jobs": [job(1, 0, 1, 1, "u" * 21)]},
+        {"jobs": [job(1, 0, 1, 1), job(1, 1, 1, 1)]},                                         # duplicate id
+    ])
+    def test_V8_bad_input_is_refused_with_422(bad):
+        b = body([job(1, 0, 1, 1)])
+        b.update(bad)
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 422
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:104: AssertionError
+_________________ test_V8_bad_input_is_refused_with_422[bad7] _________________
+
+bad = {'jobs': [{'id': 'J1', 'user': 'u1', 'arrival': -1, 'ngpu': 1, ...}]}
+
+    @pytest.mark.parametrize("bad", [
+        {"servers": 5}, {"servers": 0}, {"gpus_per_server": 9}, {"policy": "random"},
+        {"jobs": [job(i, 0, 1, 1) for i in range(51)]},
+        {"jobs": [job(1, 0, 1, 0)]}, {"jobs": [job(1, 0, 1, 3601)]}, {"jobs": [job(1, -1, 1, 1)]},
+        {"jobs": [job(1, 0, 0, 1)]}, {"jobs": [job(1, 0, 33, 1)]}, {"jobs": [job(1, 0, 1, 1, "u" * 21)]},
+        {"jobs": [job(1, 0, 1, 1), job(1, 1, 1, 1)]},                                         # duplicate id
+    ])
+    def test_V8_bad_input_is_refused_with_422(bad):
+        b = body([job(1, 0, 1, 1)])
+        b.update(bad)
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 422
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:104: AssertionError
+_________________ test_V8_bad_input_is_refused_with_422[bad8] _________________
+
+bad = {'jobs': [{'id': 'J1', 'user': 'u1', 'arrival': 0, 'ngpu': 0, ...}]}
+
+    @pytest.mark.parametrize("bad", [
+        {"servers": 5}, {"servers": 0}, {"gpus_per_server": 9}, {"policy": "random"},
+        {"jobs": [job(i, 0, 1, 1) for i in range(51)]},
+        {"jobs": [job(1, 0, 1, 0)]}, {"jobs": [job(1, 0, 1, 3601)]}, {"jobs": [job(1, -1, 1, 1)]},
+        {"jobs": [job(1, 0, 0, 1)]}, {"jobs": [job(1, 0, 33, 1)]}, {"jobs": [job(1, 0, 1, 1, "u" * 21)]},
+        {"jobs": [job(1, 0, 1, 1), job(1, 1, 1, 1)]},                                         # duplicate id
+    ])
+    def test_V8_bad_input_is_refused_with_422(bad):
+        b = body([job(1, 0, 1, 1)])
+        b.update(bad)
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 422
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:104: AssertionError
+_________________ test_V8_bad_input_is_refused_with_422[bad9] _________________
+
+bad = {'jobs': [{'id': 'J1', 'user': 'u1', 'arrival': 0, 'ngpu': 33, ...}]}
+
+    @pytest.mark.parametrize("bad", [
+        {"servers": 5}, {"servers": 0}, {"gpus_per_server": 9}, {"policy": "random"},
+        {"jobs": [job(i, 0, 1, 1) for i in range(51)]},
+        {"jobs": [job(1, 0, 1, 0)]}, {"jobs": [job(1, 0, 1, 3601)]}, {"jobs": [job(1, -1, 1, 1)]},
+        {"jobs": [job(1, 0, 0, 1)]}, {"jobs": [job(1, 0, 33, 1)]}, {"jobs": [job(1, 0, 1, 1, "u" * 21)]},
+        {"jobs": [job(1, 0, 1, 1), job(1, 1, 1, 1)]},                                         # duplicate id
+    ])
+    def test_V8_bad_input_is_refused_with_422(bad):
+        b = body([job(1, 0, 1, 1)])
+        b.update(bad)
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 422
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:104: AssertionError
+________________ test_V8_bad_input_is_refused_with_422[bad10] _________________
+
+bad = {'jobs': [{'id': 'J1', 'user': 'uuuuuuuuuuuuuuuuuuuuu', 'arrival': 0, 'ngpu': 1, ...}]}
+
+    @pytest.mark.parametrize("bad", [
+        {"servers": 5}, {"servers": 0}, {"gpus_per_server": 9}, {"policy": "random"},
+        {"jobs": [job(i, 0, 1, 1) for i in range(51)]},
+        {"jobs": [job(1, 0, 1, 0)]}, {"jobs": [job(1, 0, 1, 3601)]}, {"jobs": [job(1, -1, 1, 1)]},
+        {"jobs": [job(1, 0, 0, 1)]}, {"jobs": [job(1, 0, 33, 1)]}, {"jobs": [job(1, 0, 1, 1, "u" * 21)]},
+        {"jobs": [job(1, 0, 1, 1), job(1, 1, 1, 1)]},                                         # duplicate id
+    ])
+    def test_V8_bad_input_is_refused_with_422(bad):
+        b = body([job(1, 0, 1, 1)])
+        b.update(bad)
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 422
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:104: AssertionError
+________________ test_V8_bad_input_is_refused_with_422[bad11] _________________
+
+bad = {'jobs': [{'id': 'J1', 'user': 'u1', 'arrival': 0, 'ngpu': 1, ...}, {'id': 'J1', 'user': 'u1', 'arrival': 1, 'ngpu': 1, ...}]}
+
+    @pytest.mark.parametrize("bad", [
+        {"servers": 5}, {"servers": 0}, {"gpus_per_server": 9}, {"policy": "random"},
+        {"jobs": [job(i, 0, 1, 1) for i in range(51)]},
+        {"jobs": [job(1, 0, 1, 0)]}, {"jobs": [job(1, 0, 1, 3601)]}, {"jobs": [job(1, -1, 1, 1)]},
+        {"jobs": [job(1, 0, 0, 1)]}, {"jobs": [job(1, 0, 33, 1)]}, {"jobs": [job(1, 0, 1, 1, "u" * 21)]},
+        {"jobs": [job(1, 0, 1, 1), job(1, 1, 1, 1)]},                                         # duplicate id
+    ])
+    def test_V8_bad_input_is_refused_with_422(bad):
+        b = body([job(1, 0, 1, 1)])
+        b.update(bad)
+        r = C.post("/api/simulate", json=b)
+>       assert r.status_code == 422, r.text
+E       AssertionError: {"detail":"Method Not Allowed"}
+E       assert 405 == 422
+E        +  where 405 = <Response [405 Method Not Allowed]>.status_code
+
+tests\api_tests\test_simulate.py:104: AssertionError
+_________________________ test_V8_slow_run_is_stopped _________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000144A4FF3950>
+
+    def test_V8_slow_run_is_stopped(monkeypatch):
+        import time
+        from api import main
+>       monkeypatch.setattr(main, "SIM_TIMEOUT_S", 0.2)
+E       AttributeError: <module 'api.main' from 'C:\\Users\\Asus\\Desktop\\CC_PGC\\CC_PGC_labs\\pgc_github\\PGC_COURSE_PROJECT\\website\\api\\main.py'> has no attribute 'SIM_TIMEOUT_S'
+
+tests\api_tests\test_simulate.py:110: AttributeError
+_________________ test_V9_results_page_serves_measured_views __________________
+
+    def test_V9_results_page_serves_measured_views():
+        r = C.get("/api/results").json()
+>       assert r["home"] == C.get("/api/home").json() and r["lab"] == C.get("/api/lab").json()
+               ^^^^^^^^^
+E       KeyError: 'home'
+
+tests\api_tests\test_simulate.py:117: KeyError
+=========================== short test summary info ===========================
+FAILED tests/api_tests/test_api.py::test_S1_only_simulate_takes_post - Assert...
+FAILED tests/api_tests/test_simulate.py::test_V1_setup_lists_six_policies_with_rules_and_limits
+FAILED tests/api_tests/test_simulate.py::test_V4_records_carry_view_fields_and_means
+FAILED tests/api_tests/test_simulate.py::test_V4_rejected_jobs_listed_with_reason
+FAILED tests/api_tests/test_simulate.py::test_V7_api_equals_direct_simulator_run[fifo]
+FAILED tests/api_tests/test_simulate.py::test_V7_api_equals_direct_simulator_run[sjf]
+FAILED tests/api_tests/test_simulate.py::test_V7_api_equals_direct_simulator_run[backfill]
+FAILED tests/api_tests/test_simulate.py::test_V7_api_equals_direct_simulator_run[qssf]
+FAILED tests/api_tests/test_simulate.py::test_V7_api_equals_direct_simulator_run[pbf]
+FAILED tests/api_tests/test_simulate.py::test_V7_api_equals_direct_simulator_run[befifo]
+FAILED tests/api_tests/test_simulate.py::test_V6_adding_a_job_never_changes_the_past[fifo]
+FAILED tests/api_tests/test_simulate.py::test_V6_adding_a_job_never_changes_the_past[sjf]
+FAILED tests/api_tests/test_simulate.py::test_V6_adding_a_job_never_changes_the_past[backfill]
+FAILED tests/api_tests/test_simulate.py::test_V6_adding_a_job_never_changes_the_past[qssf]
+FAILED tests/api_tests/test_simulate.py::test_V6_adding_a_job_never_changes_the_past[pbf]
+FAILED tests/api_tests/test_simulate.py::test_V6_adding_a_job_never_changes_the_past[befifo]
+FAILED tests/api_tests/test_simulate.py::test_V8_bad_input_is_refused_with_422[bad0]
+FAILED tests/api_tests/test_simulate.py::test_V8_bad_input_is_refused_with_422[bad1]
+FAILED tests/api_tests/test_simulate.py::test_V8_bad_input_is_refused_with_422[bad2]
+FAILED tests/api_tests/test_simulate.py::test_V8_bad_input_is_refused_with_422[bad3]
+FAILED tests/api_tests/test_simulate.py::test_V8_bad_input_is_refused_with_422[bad4]
+FAILED tests/api_tests/test_simulate.py::test_V8_bad_input_is_refused_with_422[bad5]
+FAILED tests/api_tests/test_simulate.py::test_V8_bad_input_is_refused_with_422[bad6]
+FAILED tests/api_tests/test_simulate.py::test_V8_bad_input_is_refused_with_422[bad7]
+FAILED tests/api_tests/test_simulate.py::test_V8_bad_input_is_refused_with_422[bad8]
+FAILED tests/api_tests/test_simulate.py::test_V8_bad_input_is_refused_with_422[bad9]
+FAILED tests/api_tests/test_simulate.py::test_V8_bad_input_is_refused_with_422[bad10]
+FAILED tests/api_tests/test_simulate.py::test_V8_bad_input_is_refused_with_422[bad11]
+FAILED tests/api_tests/test_simulate.py::test_V8_slow_run_is_stopped - Attrib...
+FAILED tests/api_tests/test_simulate.py::test_V9_results_page_serves_measured_views
+30 failed, 33 passed in 9.52s

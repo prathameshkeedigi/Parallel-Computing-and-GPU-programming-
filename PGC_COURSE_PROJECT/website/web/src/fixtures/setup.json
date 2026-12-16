@@ -1,0 +1,148 @@
+{
+ "text": {
+  "doc_title": "Simulator · GPU cluster scheduling simulator",
+  "site": "GPU cluster scheduling simulator",
+  "nav": [
+   {
+    "to": "/",
+    "text": "Simulator"
+   },
+   {
+    "to": "/results",
+    "text": "Results"
+   }
+  ],
+  "title": "Scheduling simulator",
+  "intro": "Choose a cluster and a scheduling policy, add jobs, then play the schedule. Every change re-runs the project's simulator (gpusim) on your jobs; this page only draws its result.",
+  "label": {
+   "id": "simulated",
+   "words": "Simulated"
+  },
+  "words": {
+   "setup": "Cluster and policy",
+   "servers": "Servers",
+   "gpus_per_server": "GPUs per server",
+   "policy": "Policy",
+   "jobs": "Jobs",
+   "user": "User",
+   "ngpu": "GPUs",
+   "duration": "Run time (s)",
+   "add": "Add job",
+   "example": "Load example jobs",
+   "clear": "Clear jobs",
+   "play": "Play",
+   "pause": "Pause",
+   "step": "Step",
+   "reset": "Reset",
+   "speed": "Speed",
+   "speed_unit": "×",
+   "clock": "Time",
+   "unit": "s",
+   "cluster": "Schedule",
+   "server": "Server",
+   "gpu": "GPU",
+   "idle": "idle",
+   "queue": "Waiting",
+   "running": "Running",
+   "finished": "Finished",
+   "upcoming": "Not arrived yet",
+   "rejected": "Rejected",
+   "none": "None",
+   "empty": "No jobs yet. Add a job or load the example jobs.",
+   "col_job": "Job",
+   "col_user": "User",
+   "col_gpus": "GPUs",
+   "col_arrival": "Arrival (s)",
+   "col_pred": "Predicted run time (s)",
+   "col_dur": "True run time (s)",
+   "col_start": "Start (s)",
+   "col_end": "End (s)",
+   "col_wait": "Wait (s)",
+   "col_jct": "JCT (s)",
+   "col_gpu_ids": "GPU ids",
+   "col_reason": "Reason",
+   "mean_jct": "Average JCT, all jobs (s)",
+   "mean_wait": "Average wait, all jobs (s)",
+   "pred_note": "SJF, Backfill, QSSF and PBF order jobs by predicted run time. A prediction uses the user's past jobs of the same size, else all past jobs of that size, else all past jobs; past jobs start from the example history and grow as jobs finish.",
+   "add_note": "A new job arrives at the current time."
+  }
+ },
+ "policies": [
+  {
+   "id": "fifo",
+   "name": "FIFO",
+   "rule": "Arrival order. A blocked first job blocks everyone behind it."
+  },
+  {
+   "id": "sjf",
+   "name": "SJF",
+   "rule": "Shortest (predicted) runtime first."
+  },
+  {
+   "id": "backfill",
+   "name": "EASY backfill",
+   "rule": "Arrival order. The blocked first job gets a reservation; later jobs may jump ahead only if they are predicted to end before it."
+  },
+  {
+   "id": "qssf",
+   "name": "QSSF",
+   "rule": "Smallest predicted GPU-time (GPUs × predicted runtime) first, without backfill."
+  },
+  {
+   "id": "pbf",
+   "name": "PBF (ours)",
+   "rule": "Smallest predicted GPU-time first, then backfill on the predictions."
+  },
+  {
+   "id": "befifo",
+   "name": "Kueue-style BestEffortFIFO",
+   "rule": "Arrival order. If the first job does not fit, every later job that fits starts. No runtime, no reservation."
+  }
+ ],
+ "limits": {
+  "jobs": 50,
+  "servers": 4,
+  "gpus_per_server": 8,
+  "job_gpus": 32,
+  "duration_s": 3600.0,
+  "user_chars": 20,
+  "seconds": 5.0
+ },
+ "example": [
+  {
+   "id": "A",
+   "user": "user_A",
+   "arrival": 0.0,
+   "ngpu": 2,
+   "duration": 4.0
+  },
+  {
+   "id": "B",
+   "user": "user_B",
+   "arrival": 0.0,
+   "ngpu": 4,
+   "duration": 1.0
+  },
+  {
+   "id": "C",
+   "user": "user_C",
+   "arrival": 0.0,
+   "ngpu": 2,
+   "duration": 6.0
+  },
+  {
+   "id": "D",
+   "user": "user_D",
+   "arrival": 0.0,
+   "ngpu": 1,
+   "duration": 3.0
+  },
+  {
+   "id": "E",
+   "user": "user_E",
+   "arrival": 2.0,
+   "ngpu": 1,
+   "duration": 2.0
+  }
+ ]
+}

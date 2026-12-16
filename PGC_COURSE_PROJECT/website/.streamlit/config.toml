@@ -1,0 +1,20 @@
+# Theme = design/tokens.py (checked by tests/unit/test_tokens.py, D17)
+[theme]
+base = "light"
+primaryColor = "#4338CA"
+backgroundColor = "#F7F7FB"
+secondaryBackgroundColor = "#EEEEF6"
+textColor = "#17172A"
+linkColor = "#4338CA"
+borderColor = "#76768F"
+showWidgetBorder = true
+baseRadius = "12px"
+buttonRadius = "8px"
+baseFontSize = 16
+headingFontSizes = ["40px", "28px", "22px"]
+font = "sans-serif"
+codeFont = "monospace"
+chartCategoricalColors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2"]
+
+[browser]
+gatherUsageStats = false

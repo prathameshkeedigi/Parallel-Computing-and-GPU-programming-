@@ -1,0 +1,75 @@
+........................................................................ [ 22%]
+........................................................................ [ 45%]
+........................................................................ [ 67%]
+........................................................................ [ 90%]
+.FFFF..........................                                          [100%]
+================================== FAILURES ===================================
+_____________ test_Q6_blind_tests_written_from_requirements_only ______________
+
+    def test_Q6_blind_tests_written_from_requirements_only():                  # done in build step 6
+>       assert list((WEB / "tests_blind").glob("test_*.py")) and (WEB / "AMBIGUITIES_WEB.md").exists()
+E       AssertionError: assert ([])
+E        +  where [] = list(<map object at 0x000001E6FC847BE0>)
+E        +    where <map object at 0x000001E6FC847BE0> = glob('test_*.py')
+E        +      where glob = (WindowsPath('C:/Users/Asus/Desktop/CC_PGC/CC_PGC_labs/pgc_github/PGC_COURSE_PROJECT/website') / 'tests_blind').glob
+
+tests\unit\test_process.py:29: AssertionError
+___________________________ test_Q7_review_recorded ___________________________
+
+    def test_Q7_review_recorded():                                              # done in build step 6
+>       assert (WEB / "REVIEW_WEB.md").exists()
+E       AssertionError: assert False
+E        +  where False = exists()
+E        +    where exists = (WindowsPath('C:/Users/Asus/Desktop/CC_PGC/CC_PGC_labs/pgc_github/PGC_COURSE_PROJECT/website') / 'REVIEW_WEB.md').exists
+
+tests\unit\test_process.py:33: AssertionError
+__________ test_Q9_D3_D5_D8_D9_D10_manual_browser_checklist_complete __________
+
+    def test_Q9_D3_D5_D8_D9_D10_manual_browser_checklist_complete():           # done in build step 6
+>       sheet = (LOGS / "manual_checklist.md").read_text(encoding="utf-8")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_process.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\Python313\Lib\pathlib\_local.py:546: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python313\Lib\pathlib\_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/Asus/Desktop/CC_PGC/CC_PGC_labs/pgc_github/PGC_COURSE_PROJECT/website/test_logs/manual_checklist.md')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Asus\\Desktop\\CC_PGC\\CC_PGC_labs\\pgc_github\\PGC_COURSE_PROJECT\\website\\test_logs\\manual_checklist.md'
+
+C:\Program Files\Python313\Lib\pathlib\_local.py:537: FileNotFoundError
+___________________ test_Q10_readme_updated_for_the_website ___________________
+
+    def test_Q10_readme_updated_for_the_website():                              # done in build step 6
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        row = next(l for l in readme.splitlines() if l.startswith("| `website/`"))
+>       assert "No code yet" not in row and "phase 1" in row
+E       AssertionError: assert ('No code yet' not in '| `website/...o code yet |'
+E         
+E         'No code yet' is contained here:
+E           ion.txt`. No code yet |)
+
+tests\unit\test_process.py:46: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_process.py::test_Q6_blind_tests_written_from_requirements_only
+FAILED tests/unit/test_process.py::test_Q7_review_recorded - AssertionError: ...
+FAILED tests/unit/test_process.py::test_Q9_D3_D5_D8_D9_D10_manual_browser_checklist_complete
+FAILED tests/unit/test_process.py::test_Q10_readme_updated_for_the_website - ...
+4 failed, 315 passed in 46.27s

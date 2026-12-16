@@ -1,0 +1,15 @@
+id,text,source_file
+FAIR_HW,"2 × NVIDIA RTX 4500 Ada, driver 582.16, PyTorch 2.11.0+cu128, 2-GPU mode DataParallel",README.md
+FAIR_FAIRNESS,QSSF and PBF both used only the R18 predictor; BestEffortFIFO uses no runtime. No policy was given the true or profiled runtime (the flaw of 6.2 is removed).,README.md
+FAIR_RULE,win = lower on ≥ 9 of 10 seeds,README.md
+FAIR_SCOPE,"30 synthetic jobs per seed from 8 model/batch combinations, 2 GPUs, one machine",README.md
+FAIR_LIMITS,"30 synthetic jobs per seed from 8 model/batch combinations, 2 GPUs, one machine; GPU 0 also drove the display (969 MiB in use at start, same for all policies); sign test treats seeds as independent; each seed × policy ran once (run-to-run noise not measured; it may explain part of the PBF vs QSSF 5–5 split).",README.md
+SLOWDOWN_RULE,Consequence: absolute numbers from 6.2 and 6.4 must not be compared or merged into one ranking.,README.md
+FIRST_REASON,SJF and backfill had profiled runtimes,README.md
+HELIOS_LIMIT,one cluster; the interval is too narrow (jobs are not independent),README.md
+HYPOTHESIS,"A likely explanation is prediction quality, but this was not tested; it is a hypothesis.",README.md
+CONCLUSION_OPEN,the lab (PBF beats BestEffortFIFO) and Helios (BestEffortFIFO beats PBF) disagree,README.md
+EXAMPLE_LIMIT,"They are simulated teaching values, never results of the project.",website/DESIGN_WEB.md
+GANG_RULE,a job starts only when all its GPUs are free at once,README.md
+SLOWDOWN_NOTE,The machine was slower than in the first run,README.md
+SLOWDOWN_SAME,Inside the fair rerun the slowdown hit all policies almost equally,README.md

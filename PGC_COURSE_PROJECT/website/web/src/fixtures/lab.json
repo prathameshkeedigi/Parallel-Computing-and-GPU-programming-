@@ -1,0 +1,698 @@
+{
+ "doc_title": "Lab results on real GPUs · GPU cluster scheduling simulator",
+ "title": "Lab results on real GPUs",
+ "intro": "The fair rerun comes first. The first lab run follows; it is not compared with the fair rerun.",
+ "cards": [
+  {
+   "key": "fair_setup",
+   "kind": "card",
+   "title": "Fair rerun: setup",
+   "label": {
+    "id": "measured",
+    "words": "Measured on real GPUs"
+   },
+   "body": [
+    {
+     "lead": null,
+     "text": "30 runs (3 policies × 10 seeds), 92.1 min"
+    },
+    {
+     "lead": null,
+     "text": "2 × NVIDIA RTX 4500 Ada, driver 582.16, PyTorch 2.11.0+cu128, 2-GPU mode DataParallel"
+    },
+    {
+     "lead": null,
+     "text": "QSSF and PBF both used only the R18 predictor; BestEffortFIFO uses no runtime. No policy was given the true or profiled runtime (the flaw of 6.2 is removed)."
+    }
+   ],
+   "tables": [],
+   "chart": null,
+   "limits": "Limits: 30 synthetic jobs per seed from 8 model/batch combinations, 2 GPUs, one machine"
+  },
+  {
+   "key": "fair_verdicts",
+   "kind": "card",
+   "title": "Pre-registered questions",
+   "label": {
+    "id": "measured",
+    "words": "Measured on real GPUs"
+   },
+   "body": [
+    {
+     "lead": null,
+     "text": "Rule: win = lower on ≥ 9 of 10 seeds."
+    }
+   ],
+   "tables": [
+    {
+     "key": "fair_verdicts",
+     "columns": [
+      {
+       "name": "Pair",
+       "numeric": false,
+       "code": false
+      },
+      {
+       "name": "Seeds PBF lower",
+       "numeric": true,
+       "code": false
+      },
+      {
+       "name": "Seeds other lower",
+       "numeric": true,
+       "code": false
+      },
+      {
+       "name": "Ties",
+       "numeric": true,
+       "code": false
+      },
+      {
+       "name": "Mean difference (s)",
+       "numeric": true,
+       "code": false
+      },
+      {
+       "name": "Sign test p",
+       "numeric": true,
+       "code": false
+      },
+      {
+       "name": "Verdict",
+       "numeric": false,
+       "code": false
+      }
+     ],
+     "rows": [
+      [
+       "PBF vs Kueue-style BestEffortFIFO",
+       "10",
+       "0",
+       "0",
+       "6.10",
+       "0.002",
+       "pbf wins"
+      ],
+      [
+       "PBF vs QSSF",
+       "5",
+       "5",
+       "0",
+       "1.22",
+       "1",
+       "no significant difference"
+      ]
+     ]
+    }
+   ],
+   "chart": null,
+   "limits": "Limits: 30 synthetic jobs per seed from 8 model/batch combinations, 2 GPUs, one machine"
+  },
+  {
+   "key": "fair_extra",
+   "kind": "card",
+   "title": "Extra results",
+   "label": {
+    "id": "measured",
+    "words": "Measured on real GPUs"
+   },
+   "body": [
+    {
+     "lead": null,
+     "text": "These comparisons were not pre-registered."
+    },
+    {
+     "lead": null,
+     "text": "BestEffortFIFO had lower makespan than PBF on 10 of 10 seeds and lower max wait on 9 of 10."
+    },
+    {
+     "lead": null,
+     "text": "QSSF lower than BestEffortFIFO on 9 of 10 seeds (p = 0.0215), not pre-registered"
+    }
+   ],
+   "tables": [],
+   "chart": null,
+   "limits": "Limits: 30 synthetic jobs per seed from 8 model/batch combinations, 2 GPUs, one machine"
+  },
+  {
+   "key": "fair_means",
+   "kind": "card",
+   "title": "Mean over all seeds",
+   "label": {
+    "id": "measured",
+    "words": "Measured on real GPUs"
+   },
+   "body": [],
+   "tables": [
+    {
+     "key": "fair_means",
+     "columns": [
+      {
+       "name": "Policy",
+       "numeric": false,
+       "code": false
+      },
+      {
+       "name": "Avg JCT (s)",
+       "numeric": true,
+       "code": false
+      },
+      {
+       "name": "Avg wait of 2-GPU jobs (s)",
+       "numeric": true,
+       "code": false
+      },
+      {
+       "name": "Max wait (s)",
+       "numeric": true,
+       "code": false
+      },
+      {
+       "name": "Makespan (s)",
+       "numeric": true,
+       "code": false
+      }
+     ],
+     "rows": [
+      [
+       "Kueue-style BestEffortFIFO",
+       "42.46",
+       "73.33",
+       "96.58",
+       "179.49"
+      ],
+      [
+       "QSSF",
+       "37.58",
+       "56.12",
+       "130.78",
+       "186.93"
+      ],
+      [
+       "PBF (ours)",
+       "36.36",
+       "53.78",
+       "129.45",
+       "185.64"
+      ]
+     ]
+    }
+   ],
+   "chart": {
+    "data": [
+     {
+      "hoverinfo": "x+y",
+      "marker": {
+       "color": [
+        "#008a17",
+        "#f2a600",
+        "#ee7fac"
+       ]
+      },
+      "text": [
+       "42.46",
+       "37.58",
+       "36.36"
+      ],
+      "textfont": {
+       "color": "#17172A"
+      },
+      "textposition": "outside",
+      "x": [
+       "Kueue-style BestEffortFIFO",
+       "QSSF",
+       "PBF (ours)"
+      ],
+      "y": {
+       "dtype": "f8",
+       "bdata": "exSuR+E6RUAK16NwPcpCQK5H4XoULkJA"
+      },
+      "type": "bar"
+     }
+    ],
+    "layout": {
+     "template": {
+      "data": {
+       "scatter": [
+        {
+         "type": "scatter"
+        }
+       ]
+      }
+     },
+     "font": {
+      "color": "#17172A",
+      "size": 14,
+      "family": "\"Source Sans 3\", sans-serif"
+     },
+     "margin": {
+      "l": 16,
+      "r": 16,
+      "t": 32,
+      "b": 16
+     },
+     "yaxis": {
+      "title": {
+       "text": "Avg JCT (s)"
+      },
+      "gridcolor": "#DCDCE8"
+     },
+     "showlegend": false,
+     "paper_bgcolor": "#FFFFFF",
+     "plot_bgcolor": "#FFFFFF",
+     "bargap": 0.5
+    }
+   },
+   "limits": "Limits: 30 synthetic jobs per seed from 8 model/batch combinations, 2 GPUs, one machine"
+  },
+  {
+   "key": "fair_seeds",
+   "kind": "card",
+   "title": "Every seed",
+   "label": {
+    "id": "measured",
+    "words": "Measured on real GPUs"
+   },
+   "body": [],
+   "tables": [
+    {
+     "key": "fair_seeds",
+     "columns": [
+      {
+       "name": "Seed",
+       "numeric": true,
+       "code": true
+      },
+      {
+       "name": "Policy",
+       "numeric": false,
+       "code": false
+      },
+      {
+       "name": "Avg JCT (s)",
+       "numeric": true,
+       "code": false
+      },
+      {
+       "name": "Avg wait of 2-GPU jobs (s)",
+       "numeric": true,
+       "code": false
+      },
+      {
+       "name": "Max wait (s)",
+       "numeric": true,
+       "code": false
+      },
+      {
+       "name": "Makespan (s)",
+       "numeric": true,
+       "code": false
+      }
+     ],
+     "rows": [
+      [
+       "1",
+       "Kueue-style BestEffortFIFO",
+       "43.42",
+       "78.03",
+       "115.88",
+       "205.13"
+      ],
+      [
+       "1",
+       "QSSF",
+       "40.96",
+       "67.26",
+       "128.83",
+       "209.43"
+      ],
+      [
+       "1",
+       "PBF (ours)",
+       "35.44",
+       "58.11",
+       "126.39",
+       "207.04"
+      ],
+      [
+       "2",
+       "Kueue-style BestEffortFIFO",
+       "33.55",
+       "37.79",
+       "61.24",
+       "154.32"
+      ],
+      [
+       "2",
+       "QSSF",
+       "37.19",
+       "52.44",
+       "107.03",
+       "168.07"
+      ],
+      [
+       "2",
+       "PBF (ours)",
+       "29.47",
+       "39.17",
+       "97.77",
+       "158.48"
+      ],
+      [
+       "3",
+       "Kueue-style BestEffortFIFO",
+       "49.95",
+       "90.26",
+       "103.85",
+       "204.36"
+      ],
+      [
+       "3",
+       "QSSF",
+       "43.26",
+       "69.70",
+       "153.91",
+       "213.88"
+      ],
+      [
+       "3",
+       "PBF (ours)",
+       "43.09",
+       "69.36",
+       "153.05",
+       "213.06"
+      ],
+      [
+       "4",
+       "Kueue-style BestEffortFIFO",
+       "55.47",
+       "111.98",
+       "124.25",
+       "206.34"
+      ],
+      [
+       "4",
+       "QSSF",
+       "54.78",
+       "71.66",
+       "152.05",
+       "215.56"
+      ],
+      [
+       "4",
+       "PBF (ours)",
+       "54.81",
+       "71.71",
+       "151.98",
+       "215.54"
+      ],
+      [
+       "5",
+       "Kueue-style BestEffortFIFO",
+       "62.01",
+       "83.80",
+       "109.17",
+       "207.57"
+      ],
+      [
+       "5",
+       "QSSF",
+       "42.91",
+       "64.80",
+       "165.97",
+       "214.76"
+      ],
+      [
+       "5",
+       "PBF (ours)",
+       "43.09",
+       "65.04",
+       "166.17",
+       "215.18"
+      ],
+      [
+       "6",
+       "Kueue-style BestEffortFIFO",
+       "22.04",
+       "35.51",
+       "48.42",
+       "141.68"
+      ],
+      [
+       "6",
+       "QSSF",
+       "18.74",
+       "27.37",
+       "66.57",
+       "142.66"
+      ],
+      [
+       "6",
+       "PBF (ours)",
+       "20.05",
+       "29.71",
+       "68.53",
+       "144.72"
+      ],
+      [
+       "7",
+       "Kueue-style BestEffortFIFO",
+       "32.86",
+       "73.44",
+       "93.35",
+       "161.17"
+      ],
+      [
+       "7",
+       "QSSF",
+       "24.27",
+       "50.15",
+       "112.89",
+       "165.52"
+      ],
+      [
+       "7",
+       "PBF (ours)",
+       "23.91",
+       "47.91",
+       "110.45",
+       "163.42"
+      ],
+      [
+       "8",
+       "Kueue-style BestEffortFIFO",
+       "51.47",
+       "67.81",
+       "83.35",
+       "194.78"
+      ],
+      [
+       "8",
+       "QSSF",
+       "48.51",
+       "62.36",
+       "165.84",
+       "205.20"
+      ],
+      [
+       "8",
+       "PBF (ours)",
+       "48.76",
+       "62.65",
+       "166.29",
+       "205.50"
+      ],
+      [
+       "9",
+       "Kueue-style BestEffortFIFO",
+       "39.70",
+       "85.85",
+       "106.78",
+       "155.03"
+      ],
+      [
+       "9",
+       "QSSF",
+       "34.98",
+       "61.09",
+       "140.61",
+       "168.11"
+      ],
+      [
+       "9",
+       "PBF (ours)",
+       "35.01",
+       "59.93",
+       "140.62",
+       "167.87"
+      ],
+      [
+       "10",
+       "Kueue-style BestEffortFIFO",
+       "34.11",
+       "68.86",
+       "119.55",
+       "164.54"
+      ],
+      [
+       "10",
+       "QSSF",
+       "30.17",
+       "34.42",
+       "114.14",
+       "166.06"
+      ],
+      [
+       "10",
+       "PBF (ours)",
+       "29.93",
+       "34.18",
+       "113.28",
+       "165.54"
+      ]
+     ]
+    }
+   ],
+   "chart": null,
+   "limits": "Limits: 30 synthetic jobs per seed from 8 model/batch combinations, 2 GPUs, one machine"
+  },
+  {
+   "key": "replay",
+   "kind": "card",
+   "title": "Replay a measured run",
+   "label": {
+    "id": "measured",
+    "words": "Measured on real GPUs"
+   },
+   "body": [],
+   "tables": [],
+   "chart": null,
+   "limits": "Limits: 30 synthetic jobs per seed from 8 model/batch combinations, 2 GPUs, one machine"
+  },
+  {
+   "key": "fair_limits",
+   "kind": "card",
+   "title": "Limits of the fair rerun",
+   "label": {
+    "id": "measured",
+    "words": "Measured on real GPUs"
+   },
+   "body": [
+    {
+     "lead": null,
+     "text": "The machine was slower than in the first run: jobs took 1.32–1.48× their profiled time in the fair rerun, against 1.10–1.14× in the first run. Cause: Not captured. Inside the fair rerun the slowdown hit all policies almost equally, so the comparison inside the fair rerun holds."
+    }
+   ],
+   "tables": [],
+   "chart": null,
+   "limits": "Limits: 30 synthetic jobs per seed from 8 model/batch combinations, 2 GPUs, one machine; GPU 0 also drove the display (969 MiB in use at start, same for all policies); sign test treats seeds as independent; each seed × policy ran once (run-to-run noise not measured; it may explain part of the PBF vs QSSF 5–5 split).; 79.7 % of PBF predictions within 2× of the actual run time, 17.0 % under half (n = 300 jobs); jobs took 1.32–1.48× their profiled time in the fair rerun, against 1.10–1.14× in the first run; Consequence: absolute numbers from 6.2 and 6.4 must not be compared or merged into one ranking."
+  }
+ ],
+ "replay": {
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "policies": [
+   {
+    "id": "befifo",
+    "name": "Kueue-style BestEffortFIFO"
+   },
+   {
+    "id": "qssf",
+    "name": "QSSF"
+   },
+   {
+    "id": "pbf",
+    "name": "PBF (ours)"
+   }
+  ],
+  "default": [
+   "befifo",
+   "qssf",
+   "pbf"
+  ],
+  "max": 3,
+  "seed_label": "Seed",
+  "policy_label": "Policies (up to three)",
+  "empty": "Choose at least one policy."
+ },
+ "first": {
+  "key": "first",
+  "kind": "card",
+  "title": "First lab run",
+  "label": {
+   "id": "not_fair",
+   "words": "Not fair (first lab run)"
+  },
+  "body": [
+   {
+    "lead": null,
+    "text": "Not a fair comparison: SJF and backfill had profiled runtimes. The rows keep a fixed order and are not ranked."
+   }
+  ],
+  "tables": [
+   {
+    "key": "first",
+    "columns": [
+     {
+      "name": "Policy",
+      "numeric": false,
+      "code": false
+     },
+     {
+      "name": "Runtime seen",
+      "numeric": false,
+      "code": false
+     },
+     {
+      "name": "Avg JCT (s)",
+      "numeric": true,
+      "code": false
+     },
+     {
+      "name": "Avg wait of 2-GPU jobs (s)",
+      "numeric": true,
+      "code": false
+     }
+    ],
+    "rows": [
+     [
+      "FIFO",
+      "none",
+      "37.40",
+      "34.61"
+     ],
+     [
+      "SJF",
+      "exact profiled runtime (upper bound)",
+      "25.48",
+      "31.31"
+     ],
+     [
+      "EASY backfill",
+      "exact profiled runtime (upper bound)",
+      "33.40",
+      "32.55"
+     ],
+     [
+      "PBF (ours)",
+      "predicted (R18)",
+      "26.17",
+      "40.90"
+     ]
+    ]
+   }
+  ],
+  "chart": null,
+  "limits": "Limits: Consequence: absolute numbers from 6.2 and 6.4 must not be compared or merged into one ranking."
+ }
+}

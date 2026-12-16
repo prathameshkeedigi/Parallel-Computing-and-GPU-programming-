@@ -1,0 +1,19 @@
+........................................................F                [100%]
+================================== FAILURES ===================================
+____________________ test_Q3_every_phase1_rule_has_a_test _____________________
+
+    def test_Q3_every_phase1_rule_has_a_test():
+        req = (WEB / "REQUIREMENTS_WEB.md").read_text(encoding="utf-8")
+        ids = set(re.findall(r"\*\*((?:WP|WG|W|A|D|Q)\d+(?:\.\d+)?)", req))
+        scope = {i for i in ids if not i.startswith(LATER) and not i.startswith("WP")}
+        names = " ".join(re.findall(r"def (test_\w+)", " ".join(
+            f.read_text(encoding="utf-8") for f in (WEB / "tests").rglob("test_*.py"))))
+        missing = sorted(i for i in scope if not re.search(rf"test_(\w*_)?{i.replace('.', '_')}(_|$)", names))
+>       assert not missing, missing
+E       AssertionError: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', ...]
+E       assert not ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', ...]
+
+tests\unit\test_traceability.py:15: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_traceability.py::test_Q3_every_phase1_rule_has_a_test
+1 failed, 56 passed in 2.15s

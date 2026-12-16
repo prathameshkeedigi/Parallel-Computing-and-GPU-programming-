@@ -1,0 +1,27 @@
+
+=================================== ERRORS ====================================
+__________________ ERROR collecting tests/unit/test_paths.py __________________
+ImportError while importing test module 'C:\Users\Asus\Desktop\CC_PGC\CC_PGC_labs\pgc_github\PGC_COURSE_PROJECT\website\tests\unit\test_paths.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_paths.py:3: in <module>
+    from core import paths
+E   ModuleNotFoundError: No module named 'core'
+_________________ ERROR collecting tests/unit/test_tokens.py __________________
+ImportError while importing test module 'C:\Users\Asus\Desktop\CC_PGC\CC_PGC_labs\pgc_github\PGC_COURSE_PROJECT\website\tests\unit\test_tokens.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\unit\test_tokens.py:4: in <module>
+    from design import tokens as T
+E   ImportError: cannot import name 'tokens' from 'design' (unknown location)
+=========================== short test summary info ===========================
+ERROR tests/unit/test_paths.py
+ERROR tests/unit/test_tokens.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!
+2 errors in 0.36s

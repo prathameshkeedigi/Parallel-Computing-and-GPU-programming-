@@ -1,0 +1,26 @@
+# Output of dataviz validate_palette.js, run 2026-12-17 (DESIGN_WEB.md 6.3)
+# validated palette (slots 1-6): #257de0,#f47230,#00b894,#f2a600,#ee7fac,#008a17
+## slots 1-6, adjacent pairs
+
+Palette (light, surface #ffffff, categorical): 6 slots
+  [PASS] Lightness band         all 6 inside L 0.43–0.78
+  [PASS] Chroma floor           all 6 >= 0.1
+  [PASS] CVD separation         worst adjacent #f2a600↔#00b894 ΔE 11.8 (protan) · tritan 5.6
+  [PASS] Normal-vision floor    worst adjacent #ee7fac↔#f2a600 ΔE 20.5 (normal)
+  [WARN] Contrast vs surface    below 3:1 — relief required (visible labels or table view): [["#f47230",2.88],["#00b894",2.54],["#f2a600",2.05],["#ee7fac",2.54]]
+
+  → ALL CHECKS PASS  (CVD in the 6–8 floor band is legal ONLY with secondary encoding: direct labels, gaps, or texture)
+  scope: categorical palettes only. For a lone status/text color check text contrast with this script's apca() or contrast(); for a sequential ramp, lightness monotonicity.
+
+## fair-rerun policies (slots 6,4,5), all pairs
+
+Palette (light, surface #ffffff, categorical): 3 slots
+  [PASS] Lightness band         all 3 inside L 0.43–0.78
+  [PASS] Chroma floor           all 3 >= 0.1
+  [PASS] CVD separation         worst all-pairs #f2a600↔#008a17 ΔE 15.6 (protan) · tritan 5.6
+  [PASS] Normal-vision floor    worst all-pairs #ee7fac↔#f2a600 ΔE 20.5 (normal)
+  [WARN] Contrast vs surface    below 3:1 — relief required (visible labels or table view): [["#f2a600",2.05],["#ee7fac",2.54]]
+
+  → ALL CHECKS PASS  (CVD in the 6–8 floor band is legal ONLY with secondary encoding: direct labels, gaps, or texture)
+  scope: categorical palettes only. For a lone status/text color check text contrast with this script's apca() or contrast(); for a sequential ramp, lightness monotonicity.
+
