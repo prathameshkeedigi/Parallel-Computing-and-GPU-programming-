@@ -249,8 +249,35 @@ Questions fixed before the run (R27, D15; metric avg JCT; win = lower on ≥ 9 o
   no measurable gain over QSSF. BestEffortFIFO protects the worst-waiting job and finishes the batch slightly sooner.
 - **Contrast with Helios (6.3, E14):** there BestEffortFIFO beat PBF. Lab predictions were 79.7 % within 2×, Helios
   about 53 %. A likely explanation is prediction quality, but this was **not tested**; it is a hypothesis.
+- **Script check (2026-12-16):** all 30 raw files re-checked independently of `analyse_fair.py`: same job set and
+  arrival times as the traces, JCT/wait arithmetic, gang rule, no GPU used by two jobs at once, BestEffortFIFO rule
+  (0 violations in 1,493 checks), QSSF order (0 in 1,383), no reservations for BestEffortFIFO/QSSF, all 120 summary
+  values and the p-values. **No errors found.** PBF backfill does not count start-up twice (`decide(..., startup=0)`,
+  R20). Design limits, not bugs: 181 of 250 PBF reservations were missed by > 1 s (prediction error); QSSF leaves a
+  GPU idle when the first job needs 2; predictions differ slightly per policy (R18 learns from finished jobs).
+- **The machine was slower than in the first run (6.2).** Jobs took 1.32–1.48× their profiled time (first run:
+  1.10–1.14×). The same jobs (seeds 1–3) had the same median compute speed per iteration (ratio about 1.00), but
+  start-up took about 1 s longer and some 2-GPU jobs ran up to 2× slower; e.g. PBF seed 3 avg JCT 22.57 s (first run)
+  vs 43.08 s (fair rerun) on an identical job list. Cause: **Not captured.** Inside the fair rerun the slowdown hit
+  all policies almost equally (1-GPU jobs: PBF and QSSF 1.41×, BestEffortFIFO 1.48×), so the within-run comparison
+  holds. **Consequence: absolute numbers from 6.2 and 6.4 must not be compared or merged into one ranking.**
+  Computed from `end_s − start_s` vs `est_s` in the `sched_*.csv` files of both runs.
 - **Limits:** 30 synthetic jobs per seed from 8 model/batch combinations, 2 GPUs, one machine; GPU 0 also drove the
-  display (969 MiB in use at start, same for all policies); sign test treats seeds as independent.
+  display (969 MiB in use at start, same for all policies); sign test treats seeds as independent; each seed ×
+  policy ran once (run-to-run noise not measured; it may explain part of the PBF vs QSSF 5–5 split).
+
+### 6.5 Ranking by average JCT, per data set (lower is better)
+No single data set ran all six policies fairly, so there is one ranking per data set.
+
+| Data set | Ranking | Valid? |
+|---|---|---|
+| Fair lab rerun (6.4; 10 seeds) | PBF 36.36 ≈ QSSF 37.58 > BestEffortFIFO 42.46 s | Yes (FIFO, SJF, backfill not run) |
+| First lab run (6.2; 3 seeds) | SJF 25.48 > PBF 26.17 > backfill 33.40 > FIFO 37.40 s | No: SJF and backfill had profiled runtimes |
+| Helios Venus, September (E12 + E13) | BestEffortFIFO 21,383 > PBF (GBDT) 21,983 > QSSF (GBDT) 22,093 > SJF online 43,010 > backfill online 48,963 > FIFO 73,652 s | Yes (all use predictions or none); reference with true runtimes: backfill 20,714, SJF 21,514 s |
+| Helios, 4 test months (E14) | BestEffortFIFO first and PBF second in every month (SJF and QSSF not in E14) | Yes |
+
+Sources: `lab_dual/results_fair/fair_summary.csv`, 6.2 table, `simulator/e12_results_sep.csv`,
+`simulator/e13_results_sep.csv`, `simulator/e14_results.csv`.
 
 ---
 
@@ -263,7 +290,7 @@ Questions fixed before the run (R27, D15; metric avg JCT; win = lower on ≥ 9 o
 | D3 | Helios Venus cluster; Philly trace not used (0.98 GB JSON) | Our choice | Size; Venus is the P12 reference |
 | D4 | Per-VC queues, quota of the month's first day; VCs with quota < 8 skipped (E10 onward) | Our choice (as P12 §4.2.3 for queues) | `simulator/REQUIREMENTS.md` |
 | D5 | PBF = R18 predictor + GPU-time order + EASY backfill on predictions | Our design | P12 left backfill as future work (`REQUIREMENTS_POLICY.md`, Motivation) |
-| D6 | Lab users: noise σ = 0.8 to match Helios accuracy (~56 % within 2×) | Our choice | Achieved 84–86 % instead (limit, 6.2) |
+| D6 | Lab users: noise σ = 0.8 to match Helios accuracy (target 56.4 % within 2×, an early Session 29 measurement; the later E10 analysis `rca_pbf.csv` gives 53.3 %) | Our choice | Achieved 84–86 % (first run) and 79.7 % (fair rerun) instead (limit, 6.2, 6.4) |
 | D7 | In the first lab run SJF/backfill got profiled runtimes | Our choice then; now a known flaw | Fixed by the fair rerun (section 8) |
 | D8 | E11: λ = 0.5 and q chosen on September | Our choice then; not held out | Replaced by E12 held-out tuning |
 | D9 | E12 grid q ∈ {0.5, 0.75, 0.9} × λ ∈ {0, 0.5, 1}; ties → smaller q, larger λ | Fixed before the run | `run_e12.py` |
@@ -305,7 +332,8 @@ Questions fixed before the run (R27, D15; metric avg JCT; win = lower on ≥ 9 o
   lower avg JCT than Kueue-style BestEffortFIFO on 10/10 seeds; PBF and QSSF were not significantly different.
 - **Cannot:** "PBF beats SJF in the lab" (not significant, biased test; SJF was not in the fair rerun); "backfill
   improves on QSSF" (5/5 split); "PBF is better than BestEffortFIFO" in general (Helios says the opposite); "the
-  difference is caused by prediction accuracy" (not tested); "our method beats industry or P12";
+  difference is caused by prediction accuracy" (not tested); one combined lab ranking of all six policies (the two
+  lab runs ran at different machine speeds, 6.4); "our method beats industry or P12";
   "results hold across Helios" (one cluster); "we measured parallel speed-up"; "ML was used in the lab" (R18 only).
 
 ---
@@ -314,6 +342,8 @@ Questions fixed before the run (R27, D15; metric avg JCT; win = lower on ≥ 9 o
 - 2026-12-16: first version (single source of truth for the team).
 - 2026-12-16: corrected the source of the 15,793 s isolation result (6.3).
 - 2026-12-16: fair lab rerun results added (sections 1, 2, 3, 5, 6.4, 7 D19–D20, 8).
+- 2026-12-16: script check and machine-slowdown finding added to 6.4; new 6.5 rankings per data set; D6 accuracy
+  figures sourced (56.4 % target vs 53.3 % E10).
 
 ---
 
