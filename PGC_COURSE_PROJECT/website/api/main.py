@@ -7,8 +7,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, PlainTextResponse
 from pydantic import BaseModel, Field, field_validator
 
-from api import views
-from core import sim_runner, tables
+from api import industry, views
+from core import sim_runner, tables, venus
 from core.paths import Job
 from core.policies import POLICIES
 
@@ -45,8 +45,14 @@ class SimIn(BaseModel):
             raise ValueError("job ids must be unique")
         return v
 
+class VenusIn(BaseModel):
+    day: str
+    vc: str
+    policy: str
+
+
 DIST = Path(__file__).resolve().parents[1] / "web" / "dist"
-PAGES = ("", "results", "schedulers", "lab")   # schedulers, lab leave the router in C5                     # page URLs (React routes)
+PAGES = ("", "simulator", "results", "industry", "sandbox", "schedulers", "lab")   # v4: 4 pages + sandbox; old URLs redirect                    # page URLs (React routes)
 
 
 def _bad(msg):
@@ -94,6 +100,25 @@ def create_app(dist=DIST):
     def simulate(b: SimIn):
         jobs = [Job(j.id, j.arrival, j.ngpu, j.duration, user=j.user) for j in b.jobs]
         fut = POOL.submit(sim_runner.run_custom, jobs, b.servers, b.gpus_per_server, b.policy)
+        try:
+            return fut.result(timeout=SIM_TIMEOUT_S)
+        except FutureTimeout:
+            raise HTTPException(status_code=503, detail="simulation took too long")
+
+    @app.get("/api/industry")
+    def industry_page():
+        return industry.industry()
+
+    @app.get("/api/venus/days")
+    def venus_days():
+        return venus.days()
+
+    @app.post("/api/venus/replay")
+    def venus_replay(b: VenusIn):
+        ok = {d["day"]: d["vcs"] for d in venus.days()}
+        if b.day not in ok or b.vc not in ok[b.day] or b.policy not in tables.SIX:
+            _bad("unknown day, team queue or policy")
+        fut = POOL.submit(venus.replay, b.day, b.vc, b.policy)
         try:
             return fut.result(timeout=SIM_TIMEOUT_S)
         except FutureTimeout:

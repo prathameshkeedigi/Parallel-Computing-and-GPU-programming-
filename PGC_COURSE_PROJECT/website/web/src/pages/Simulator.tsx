@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Eraser, ListPlus, Pause, Play, Plus, RotateCcw, StepForward } from "lucide-react";
 import { getSetup, simulate } from "../api";
-import { DataTable, Header, Label, Status, useTitle } from "../components";
+import { DataTable, Label, Status, useTitle } from "../components";
 import { fmt } from "../format";
 import { eventTimes, nextEvent, viewAt } from "../sim";
 import type { JobIn, JobRec, Setup, SimOut, Table } from "../types";
@@ -105,7 +105,6 @@ export default function Simulator() {
 
   return (
     <>
-      <Header site={setup.text.site} links={setup.text.nav} />
       <main className="page">
         <div className="page-intro">
           <div className="card-head"><h1>{setup.text.title}</h1><Label label={setup.text.label} /></div>

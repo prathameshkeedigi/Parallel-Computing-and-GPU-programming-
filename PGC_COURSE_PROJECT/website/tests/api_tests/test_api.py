@@ -229,10 +229,10 @@ def test_D18_every_page_has_its_own_title():
 
 
 # ---------- web stack (S1, S3, S4) and read-only (WG4) ----------
-def test_S1_only_simulate_takes_post():
+def test_S1_only_simulate_and_venus_replay_take_post():
     post = {r.path for r in app.routes if "POST" in (getattr(r, "methods", set()) or set())}
     methods = {m for r in app.routes for m in getattr(r, "methods", set()) or set()}
-    assert post == {"/api/simulate"} and methods <= {"GET", "HEAD", "POST"}, (post, methods)
+    assert post == {"/api/simulate", "/api/venus/replay"} and methods <= {"GET", "HEAD", "POST"}, (post, methods)
 
 
 def snapshot():

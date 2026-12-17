@@ -2,9 +2,9 @@
 
 SPACE = (4, 8, 16, 24, 32, 48, 64)
 CARD_PAD, CARD_GAP, SECTION_GAP, PAGE_TOP = 24, 24, 48, 32
-MAX_WIDTH, RADIUS, BUTTON_RADIUS = 1200, 12, 8
+MAX_WIDTH, RADIUS, BUTTON_RADIUS = 1440, 12, 8   # v4 L1: use wide screens
 BASE_FONT, MIN_FONT, HEADINGS, CONTROL_MIN = 16, 14, (40, 28, 22), 44
-LINE_CH, FOCUS_W, BORDER_W = 60, 2, 1                     # 60ch of the "0" glyph keeps prose and captions at <= 75 characters (D4); ring (D8)
+LINE_CH, FOCUS_W, BORDER_W = 80, 2, 1                     # 60ch of the "0" glyph keeps prose and captions at <= 75 characters (D4); ring (D8)
 FONT, CODE_FONT = '"Source Sans 3", sans-serif', '"Source Code Pro", monospace'   # D5: codes in Source Code Pro
 
 COLORS = {

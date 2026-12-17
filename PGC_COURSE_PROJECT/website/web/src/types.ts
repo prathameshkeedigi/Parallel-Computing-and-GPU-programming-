@@ -24,3 +24,13 @@ export type JobRec = {
 };
 export type SimOut = { n_gpus: number; records: JobRec[]; rejected: { id: string; reason: string }[]; means: { jct: number; wait: number } };
 export type SimIn = { servers: number; gpus_per_server: number; policy: string; jobs: JobIn[] };
+
+// v4 (REQUIREMENTS.md)
+export type Tab = { id: string; name: string; rule: string; runtime: string; label: Label;
+  animation: { key: string; figure: Figure & { frames: { name: string; data: object[] }[] }; times: number[]; captions: string[] } };
+export type Schedulers = { doc_title: string; title: string; example: Card; tabs: Tab[]; cards: Card[] };
+export type VenusDay = { day: string; vcs: Record<string, number> };
+export type VenusRec = { id: string; user: string; arrival: number; start: number; end: number; ngpu: number; gpus: number[]; dur: number; wait: number; jct: number; real_wait: number };
+export type VenusOut = { day: string; vc: string; policy: string; n_gpus: number; records: VenusRec[]; rejected: { id: string; ngpu: number }[]; means: { jct: number; wait: number; real_wait: number } };
+export type Industry = { doc_title: string; title: string; intro: string; checked: string;
+  tools: { key: string; name: string; what: { text: string; url: string }; rows: { topic: string; text: string; url: string | null }[]; ours: string }[] };

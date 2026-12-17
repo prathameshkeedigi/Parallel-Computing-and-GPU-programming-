@@ -11,13 +11,13 @@
   --card-gap: 24px;
   --section-gap: 48px;
   --page-top: 32px;
-  --max-width: 1200px;
+  --max-width: 1440px;
   --radius: 12px;
   --button-radius: 8px;
   --base-font: 16px;
   --min-font: 14px;
   --control-min: 44px;
-  --line-ch: 60ch;
+  --line-ch: 80ch;
   --focus-w: 2px;
   --border-w: 1px;
   --font: "Source Sans 3", sans-serif;
